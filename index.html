@@ -26,7 +26,18 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="icon" type="image/png" href="fotos/favicon.svg">
+  <link id="favSvg" rel="icon" type="image/svg+xml" href="fotos/favicon.svg">
+  <link rel="alternate icon" type="image/png" href="fotos/favicon.png">
+  <link rel="apple-touch-icon" href="fotos/favicon.png">
+  <script>
+    (function () {
+      var l = document.getElementById('favSvg');
+      if (!l) return;
+      l.addEventListener('error', function () {
+        l.href = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2300FF88'/%3E%3Cstop offset='1' stop-color='%237B2FFF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='32' fill='url(%23g)'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial Black,Arial,sans-serif' font-weight='900' font-size='28' fill='%230A0A0F'%3EJV%3C/text%3E%3C/svg%3E";
+      });
+    })();
+  </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&family=Archivo+Black&family=Fredoka:wght@500;700&family=Big+Shoulders+Display:wght@800;900&family=Alfa+Slab+One&family=Rajdhani:wght@600;700&family=Abril+Fatface&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@0.469.0" defer></script>
@@ -105,14 +116,35 @@
     .hl-3 { background:linear-gradient(90deg,var(--coral),var(--electric)); -webkit-background-clip:text; background-clip:text; color:transparent; margin-left:clamp(0px,18vw,22rem); }
     .hero-sticker { position:absolute; pointer-events:none; }
 
-    /* ===== LOGO STRIP (estático) ===== */
-    .logo-strip { display:grid; grid-template-columns:repeat(4,1fr); pointer-events:none; user-select:none; -webkit-user-select:none; }
-    @media (min-width:900px){ .logo-strip { grid-template-columns:repeat(8,1fr); } }
-    .logo-tile { position:relative; aspect-ratio:1/1; overflow:hidden; background:color-mix(in srgb,var(--c) 16%,#0F0F16); }
-    .logo-tile img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; -webkit-user-drag:none; }
-    .logo-tile.fit img { object-fit:contain; padding:12%; }
+    /* ===== BANNER DE LOGOS (estático, sin color) ===== */
+    .logo-band { padding:clamp(40px,6vw,84px) clamp(20px,5vw,80px); border-bottom:1px solid rgba(255,255,255,.06); pointer-events:none; user-select:none; -webkit-user-select:none; }
+    .logo-cap { display:flex; align-items:center; gap:18px; margin-bottom:clamp(26px,4vw,48px); font:600 10px/1 'Space Grotesk',sans-serif; letter-spacing:.35em; text-transform:uppercase; color:rgba(255,255,255,.35); }
+    .logo-cap i { flex:1; height:1px; background:rgba(255,255,255,.1); }
+    .logo-strip { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:clamp(24px,3.4vw,56px) clamp(28px,4.6vw,76px); }
+    .logo-strip img { height:clamp(34px,4.4vw,58px); width:auto; max-width:30vw; object-fit:contain; filter:grayscale(1) contrast(1.05); opacity:.8; -webkit-user-drag:none; }
+
+    /* ===== TIPOGRAFÍAS DE MARCA: sube los archivos a /fonts (ver nombres) ===== */
+    @font-face { font-family:'MarvinSlab'; src:local('Marvin Slab'), url('fonts/MarvinSlab.woff2') format('woff2'), url('fonts/MarvinSlab.ttf') format('truetype'); font-display:swap; }
+    @font-face { font-family:'Thicker'; src:local('Thicker'), url('fonts/Thicker.woff2') format('woff2'), url('fonts/Thicker.ttf') format('truetype'); font-display:swap; }
+    @font-face { font-family:'BrandCaldero'; src:local('BrandCaldero'), url('fonts/Caldero.woff2') format('woff2'), url('fonts/Caldero.ttf') format('truetype'); font-display:swap; }
+    @font-face { font-family:'BrandAnden'; src:local('BrandAnden'), url('fonts/Anden.woff2') format('woff2'), url('fonts/Anden.ttf') format('truetype'); font-display:swap; }
+    @font-face { font-family:'BrandCodigo'; src:local('BrandCodigo'), url('fonts/CodigoSports.woff2') format('woff2'), url('fonts/CodigoSports.ttf') format('truetype'); font-display:swap; }
 
     /* ===== MOOD BOARDS ===== */
+    .lg { position:absolute; inset:9%; display:grid; place-items:center; }
+    .lg img { position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:contain; -webkit-user-drag:none; }
+    .lbl + .lg { inset:16% 9% 9%; }
+    .lg .fb { display:none; font-size:clamp(1.6rem,4vw,4.4rem); line-height:.95; text-align:center; }
+    .lg.nofile img { display:none; } .lg.nofile .fb { display:block; }
+    .lg svg { position:absolute; inset:0; width:100%; height:100%; }
+    .tri { display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(6px,.8vw,12px); }
+    .tri > div { position:relative; border-radius:var(--r,14px); overflow:hidden; }
+    .rep { display:flex; align-items:center; justify-content:space-around; padding:0 3%; }
+    .rep img, .rep svg { height:62%; width:auto; max-width:17%; object-fit:contain; }
+    .lbl { position:absolute; top:clamp(12px,1.4vw,20px); left:clamp(12px,1.6vw,22px); z-index:2; }
+    .mb-div { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:76px; padding:14px clamp(14px,2vw,28px); border-top:14px solid var(--p); background:var(--n); color:var(--nt); font:700 11px/1.3 'Space Grotesk',sans-serif; letter-spacing:.24em; text-transform:uppercase; }
+    .mb-div b { flex:1; text-align:center; font:800 clamp(1rem,2.4vw,1.9rem)/1 'Syne',sans-serif; letter-spacing:.06em; }
+    .mb-div .arr { font-size:20px; letter-spacing:0; }
     .mb { position:relative; display:grid; gap:clamp(10px,1.1vw,16px); padding:clamp(12px,1.6vw,24px); background:var(--bg); color:var(--ink); overflow:hidden; isolation:isolate; min-height:100vh; min-height:100svh; }
     @media (min-width:1024px){ .mb { height:max(100svh,680px); grid-template-columns:repeat(12,1fr); grid-template-rows:repeat(6,1fr); } }
     @media (max-width:1023px){ .mb { grid-template-columns:repeat(2,1fr); grid-auto-rows:minmax(150px,auto); } }
@@ -134,10 +166,11 @@
     .sws:not(.round):not(.col) { flex-wrap:wrap; } .sws:not(.round):not(.col) > div { flex:1 1 50%; }
     .sws.col { flex-direction:column; } .sws.col > div { align-items:center; justify-content:space-between; }
     .sws.round { align-items:center; justify-content:center; padding:0 6%; }
-    .sws.round > div { flex:none; width:24%; height:auto; font-size:10px; aspect-ratio:1; border-radius:50%; margin-left:-7%; align-items:center; justify-content:center; text-align:center; padding:0; }
+    .sws.round > div { flex:none; width:24%; height:auto; font-size:10px; aspect-ratio:1; border-radius:50%; margin-left:-3%; align-items:center; justify-content:center; text-align:center; padding:0; }
     .sws.round > div:first-child { margin-left:0; }
     .ty { height:100%; display:flex; flex-direction:column; justify-content:space-between; padding:clamp(12px,1.6vw,22px); }
-    .ty b { font-size:clamp(3.4rem,7vw,8rem); line-height:.9; font-weight:400; }
+    .ty b { font-size:clamp(3.4rem,7vw,8rem); line-height:.9; font-weight:400; font-family:inherit; }
+    .ty .al { font-size:clamp(10px,1vw,14px); line-height:1.3; opacity:.8; overflow-wrap:anywhere; }
     .ty small { font:600 11px/1.4 'Space Grotesk',sans-serif; letter-spacing:.16em; text-transform:uppercase; }
     .mb svg.fill { width:100%; height:100%; display:block; }
     .p-rings { background:radial-gradient(circle,transparent 0 10px,var(--a) 10.5px 14px,transparent 14.5px) 0 0/48px 48px, radial-gradient(circle,transparent 0 4px,var(--c) 4.5px 7px,transparent 7.5px) 24px 24px/48px 48px, var(--b); }
@@ -238,23 +271,17 @@
       transition: transform .4s cubic-bezier(.23,1,.32,1);
       will-change: transform;
     }
-    .gallery-item::after {
-      content: ''; position: absolute; inset: -1px; border-radius: 18px; pointer-events: none;
-      box-shadow: 0 0 0 2px var(--c), 0 22px 44px -22px var(--c);
-      opacity: 0; transition: opacity .3s ease;
-    }
-    .gallery-item:hover { z-index: 20; }
-    .gallery-item:hover::after { opacity: 1; }
+    .gallery-item:hover { z-index: 20; border-color: rgba(255,255,255,.4); }
     .card-media {
       position: relative; overflow: hidden; border-radius: 17px 17px 0 0;
-      background: color-mix(in srgb, var(--c) 14%, #0F0F16);
+      background: #14141B;
     }
     .card-media img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.23,1,.32,1); }
     .gallery-item:hover .card-media img { transform: scale(1.04); }
     .card-media .ph {
       position: absolute; inset: 0; display: grid; place-items: center; padding: 1.5rem; text-align: center;
-      background: repeating-linear-gradient(135deg, transparent 0 14px, color-mix(in srgb, var(--c) 10%, transparent) 14px 16px);
-      font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(1.4rem, 3vw, 2.4rem); color: var(--c);
+      background: repeating-linear-gradient(135deg, transparent 0 14px, rgba(255,255,255,.05) 14px 16px);
+      font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(1rem, 3vw, 2.4rem); color: rgba(255,255,255,.7);
     }
     .card-info {
       height: var(--cap, 76px); display: flex; align-items: center; justify-content: space-between; gap: 12px;
@@ -264,10 +291,19 @@
     .card-info .t { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.02rem; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .card-info .s { margin-top: 3px; font-size: .72rem; color: rgba(255,255,255,.5); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .card-info .go {
-      flex: none; width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid var(--c); color: var(--c);
+      flex: none; width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.35); color: #fff;
       display: grid; place-items: center; transition: background .25s, color .25s, transform .35s cubic-bezier(.23,1,.32,1);
     }
-    .gallery-item:hover .go { background: var(--c); color: #0A0A0F; transform: rotate(45deg); }
+    .gallery-item:hover .go { background: #fff; color: #0A0A0F; transform: rotate(45deg); }
+    @media (max-width: 639px) {
+      .gallery-item { border-radius: 12px; }
+      .card-media { border-radius: 11px 11px 0 0; }
+      .card-info { padding: 0 .6rem 0 .75rem; gap: 6px; }
+      .card-info .t { font-size: .8rem; }
+      .card-info .s { font-size: .62rem; }
+      .card-info .go { width: 26px; height: 26px; }
+      .card-info .go svg { width: 12px; height: 12px; }
+    }
     @media (hover: none) { .gallery-item { transform: none !important; } }
 
     /* Category tags */
@@ -581,16 +617,16 @@ html,body{overflow-x:hidden;touch-action:pan-y;}
           <path d="M84 116 L116 84 M92 84 H116 V108" stroke="#0A0A0F" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
 
-        <div class="hero-sticker hidden md:flex w-32 h-32 bottom-2 right-[10%] bg-gradient-to-br from-coral to-electric rounded-full items-center justify-center -rotate-12 pulse-glow">
-          <span class="font-syne font-extrabold text-deepbg text-xs uppercase tracking-widest text-center leading-tight">5+ años<br>creando</span>
-        </div>
       </div>
 
       <div class="mt-8 md:mt-12 flex flex-col md:flex-row md:items-end md:justify-between gap-8">
         <p class="text-white/55 text-lg md:text-xl max-w-xl leading-relaxed font-light">
           Creando experiencias visuales que rompen esquemas. Cada proyecto es una revolución.
         </p>
-        <div class="flex flex-wrap gap-4">
+        <div class="flex flex-wrap items-center gap-4">
+          <div class="hidden md:flex w-28 h-28 mr-4 bg-gradient-to-br from-coral to-electric rounded-full items-center justify-center -rotate-12 shrink-0">
+            <span class="font-syne font-extrabold text-deepbg text-xs uppercase tracking-widest text-center leading-tight">5+ años<br>creando</span>
+          </div>
           <a href="#gallery" class="group inline-flex items-center gap-3 px-7 py-4 bg-neon text-deepbg font-syne font-bold text-sm uppercase tracking-wider rounded-full transition-all duration-300 hover:bg-coral hover:text-white">
             Ver trabajos
             <i data-lucide="arrow-down-right" class="w-4 h-4 transition-transform group-hover:rotate-45"></i>
@@ -623,16 +659,19 @@ html,body{overflow-x:hidden;touch-action:pan-y;}
   </section>
 
   <!-- ==================== BANNER DE LOGOS (estático, sin interacción) ==================== -->
-  <section id="logos" aria-label="Logos principales" class="relative">
+  <section id="logos" aria-label="Logos principales" class="logo-band">
+    <p class="logo-cap"><i></i><span>Selección de marcas</span><i></i></p>
     <div class="logo-strip">
-      <div class="logo-tile" style="--c:#FFD600"><img src="fotos/caldero1.svg" alt="Oreja de Caldero" draggable="false" loading="lazy" decoding="async"></div>
-      <div class="logo-tile" style="--c:#FF3366"><img src="fotos/logo anden.png" alt="Andén Diseñadores" draggable="false" loading="lazy" decoding="async"></div>
-      <div class="logo-tile fit" style="--c:#00E5FF"><img src="fotos/1.svg" alt="Código Sports" draggable="false" loading="lazy" decoding="async"></div>
-      <div class="logo-tile" style="--c:#7B2FFF"><img src="fotos/narval01.png" alt="Narval" draggable="false" loading="lazy" decoding="async"></div>
-      <div class="logo-tile" style="--c:#FFD600"><img src="fotos/logo2.png" alt="La Orilla Médica" draggable="false" loading="lazy" decoding="async"></div>
-      <div class="logo-tile" style="--c:#FF00A0"><img src="fotos/logo3.png" alt="Circles Of The Self" draggable="false" loading="lazy" decoding="async"></div>
-      <div class="logo-tile fit" style="--c:#00FF88"><img src="fotos/vaiven.png" alt="Vaivén" draggable="false" loading="lazy" decoding="async"></div>
-      <div class="logo-tile fit" style="--c:#7B2FFF"><img src="fotos/flush02.png" alt="FLUSH" draggable="false" loading="lazy" decoding="async"></div>
+      <img src="fotos/logo_ñapa.png" alt="Ñapa" draggable="false" loading="lazy" decoding="async">
+      <img src="fotos/logo_cañaña.png" alt="Cañaña" draggable="false" loading="lazy" decoding="async">
+      <img src="fotos/caldero1.svg" alt="Oreja de Caldero" draggable="false" loading="lazy" decoding="async">
+      <img src="fotos/logo anden.png" alt="Andén Diseñadores" draggable="false" loading="lazy" decoding="async">
+      <img src="fotos/1.svg" alt="Código Sports" draggable="false" loading="lazy" decoding="async">
+      <img src="fotos/narval01.png" alt="Narval" draggable="false" loading="lazy" decoding="async">
+      <img src="fotos/logo2.png" alt="La Orilla Médica" draggable="false" loading="lazy" decoding="async">
+      <img src="fotos/logo3.png" alt="Circles Of The Self" draggable="false" loading="lazy" decoding="async">
+      <img src="fotos/vaiven.png" alt="Vaivén" draggable="false" loading="lazy" decoding="async">
+      <img src="fotos/flush02.png" alt="FLUSH" draggable="false" loading="lazy" decoding="async">
     </div>
   </section>
 
@@ -696,118 +735,55 @@ html,body{overflow-x:hidden;touch-action:pan-y;}
     <clipPath id="cp-sole" clipPathUnits="objectBoundingBox"><path d="M.5 0C.8 0 .95 .15 .92 .38C.9 .55 .8 .62 .78 .78C.76 .92 .68 1 .5 1C.32 1 .24 .92 .22 .78C.2 .62 .1 .55 .08 .38C.05 .15 .2 0 .5 0Z"/></clipPath>
     <clipPath id="cp-flag" clipPathUnits="objectBoundingBox"><path d="M0 .06Q.25 -.06 .5 .06T1 .06V.86Q.75 .98 .5 .86T0 .86Z"/></clipPath>
     <clipPath id="cp-pot" clipPathUnits="objectBoundingBox"><path d="M.12 .2H.88C.88 .78 .72 1 .5 1C.28 1 .12 .78 .12 .2Z M0 .28C0 .16 .12 .16 .12 .28V.42C.12 .54 0 .54 0 .42Z M.88 .28C.88 .16 1 .16 1 .28V.42C1 .54 .88 .54 .88 .42Z"/></clipPath>
-    <symbol id="s-flame" viewBox="0 0 100 140"><path d="M50 0C58 22 78 31 76 56C74 70 90 78 88 98C86 124 68 140 50 140C30 140 12 124 12 98C12 80 26 70 28 54C30 36 44 28 50 0Z"/></symbol>
-  </defs></svg>
-  <!-- ============ MOOD BOARD 01 · OREJA DE CALDERO ============ -->
-  <section class="mb" id="moodboards" aria-label="Mood board Oreja de Caldero" style="--bg:#FFFF93;--ink:#520E00;--a:#2A8FE6;--b:#520E00;--c:#FFFFFF;--r:22px">
-    <div class="t mbt bga" style="--g:1/1/3/6;--ms:2;--mh:230px;color:#fff">
-      <small>Mood board 01 / 04</small>
-      <h2 style="font-family:'Fredoka',sans-serif;font-weight:700">Oreja de<br>Caldero</h2>
-    </div>
-    <div class="t ph shp" style="--g:1/6/5/9;--ar:1/1;--ms:2;--mh:260px;--pc:var(--b);clip-path:url(#cp-pot);border-radius:0"><span>Foto · menaje</span></div>
-    <div class="t" style="--g:1/9/3/13;--ms:2;--mh:150px"><div class="sws round">
-      <div style="background:#FFFF93;color:#520E00;box-shadow:inset 0 0 0 3px #fff">#FFFF93</div>
-      <div style="background:#520E00;color:#fff">#520E00</div>
-      <div style="background:#fff;color:#520E00;box-shadow:inset 0 0 0 3px #2A8FE6">#FFFFFF</div>
-      <div style="background:#2A8FE6;color:#fff">#2A8FE6</div>
-    </div></div>
-    <div class="t p-rings" style="--g:3/9/5/13;--ms:1;--mh:190px"></div>
-    <div class="t ph" style="--g:3/1/7/4;--ms:1;--mh:190px;--pc:var(--a);clip-path:circle(closest-side at 50% 50%);border-radius:0"><span>Foto · mote de queso</span></div>
-    <div class="t bgc ty" style="--g:3/4/5/6;--ms:2;--mh:150px">
-      <b style="font-family:'Fredoka',sans-serif;font-weight:700">Aa</b><small>Fredoka · amable y robusta</small>
-    </div>
-    <div class="t bgw" style="--g:5/4/7/9;--ms:2;--mh:200px;border:2px solid var(--ink)">
-      <svg class="fill" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-        <path d="M60 86H260C260 152 222 186 160 186C98 186 60 152 60 86Z" fill="#2A8FE6"/>
-        <rect x="50" y="72" width="220" height="18" rx="9" fill="#520E00"/>
-        <path d="M58 104C30 98 26 132 56 138M262 104C290 98 294 132 264 138" stroke="#520E00" stroke-width="12" fill="none" stroke-linecap="round"/>
-        <path d="M118 58C106 42 134 36 122 16M160 58C148 42 176 36 164 16M202 58C190 42 218 36 206 16" stroke="#520E00" stroke-width="7" fill="none" stroke-linecap="round"/>
-        <circle cx="130" cy="130" r="14" fill="#FFFFFF"/><circle cx="168" cy="144" r="11" fill="#FFFF93"/><circle cx="200" cy="124" r="9" fill="#FFFFFF"/>
-      </svg>
-    </div>
-    <div class="t ph" style="--g:5/9/7/13;--mh:200px;--ms:2;--pc:var(--b);border-radius:999px"><span>Foto · gastronomía caribe</span></div>
+    <symbol id="s-n" viewBox="0 0 100 150"><path d="M8 150V66H34L66 116V82H92V150H66L34 98V150Z"/><path d="M20 66C6 54 12 40 20 30C24 24 20 14 16 10C28 12 34 22 32 32C36 26 38 14 34 0C48 14 52 30 46 42C4  <div class="mb-div" aria-hidden="true" style="--p:#0A0A0F;--n:#FFFF93;--nt:#520E00"><span>Mood board 01 / 04</span><b>Oreja de Caldero</b><span class="arr">↓</span></div>
+  <section class="mb" id="moodboards" aria-label="Mood board Oreja de Caldero" style="--bg:#FFFF93;--ink:#520E00;--a:#2A8FE6;--b:#520E00;--c:#FFFFFF;--r:22px;--f1:'BrandCaldero','Fredoka',sans-serif">
+    <div class="t" style="--g:1/1/4/6;--ms:2;--mh:270px;background:#FFFFFF;color:#520E00"><span class="cap lbl">Mood board 01 / 04</span><span class="lg"><img src="fotos/caldero1.svg" alt="Logotipo Oreja de Caldero" draggable="false" onerror="this.parentNode.classList.add('nofile')"><b class="fb" style="font-family:var(--f1);font-weight:700;color:#fff">Oreja de Caldero</b></span></div>
+    <div class="t ph shp" style="--g:1/6/5/9;--ms:2;--mh:290px;--pc:var(--b);clip-path:url(#cp-pot);border-radius:0;--ar:1/1"><span>Mockup · menaje</span></div>
+    <div class="t" style="--g:1/9/3/13;--ms:2;--mh:150px"><div class="sws round"><div style="background:#FFFF93;color:#520E00;box-shadow:inset 0 0 0 3px #fff">#FFFF93</div><div style="background:#520E00;color:#fff">#520E00</div><div style="background:#fff;color:#520E00;box-shadow:inset 0 0 0 3px #2A8FE6">#FFFFFF</div><div style="background:#2A8FE6;color:#fff">#2A8FE6</div></div></div>
+    <div class="t" style="--g:3/9/5/13;--ms:1;--mh:190px;background:#fff url('fotos/caldero1.svg') 0 0/78px auto repeat"></div>
+    <div class="t ph" style="--g:4/1/7/4;--ms:1;--mh:190px;--pc:var(--b);clip-path:circle(closest-side at 50% 50%);border-radius:0"><span>Mockup · empaque</span></div>
+    <div class="t ty" style="--g:4/4/6/6;--ms:2;--mh:170px;font-family:var(--f1);background:#fff;color:#520E00"><b>Aa</b><small>Tipografía de marca</small><span class="al">ABCDEFGHIJKLMNÑ abcdefghijklmnñ 0123456789</span></div>
+    <div class="t tri" style="--g:5/6/7/10;--ms:2;--mh:170px"><div style="background:#FFFFFF"><span class="lg"><img src="fotos/caldero1.svg" alt="" draggable="false" onerror="this.style.display='none'"></span></div><div style="background:#2A8FE6"><span class="lg"><img src="fotos/caldero1.svg" alt="" draggable="false" onerror="this.style.display='none'"></span></div><div style="background:#520E00"><span class="lg"><img src="fotos/caldero1.svg" alt="" draggable="false" onerror="this.style.display='none'"></span></div></div>
+    <div class="t ph" style="--g:5/10/7/13;--ms:2;--mh:220px;--pc:var(--b);border-radius:999px"><span>Mockup · fachada o menú</span></div>
+    <div class="t rep" style="--g:6/4/7/6;--ms:2;--mh:90px;background:#FFFFFF;color:#000"><img src="fotos/caldero1.svg" alt="" draggable="false" onerror="this.style.display='none'"><img src="fotos/caldero1.svg" alt="" draggable="false" onerror="this.style.display='none'"><img src="fotos/caldero1.svg" alt="" draggable="false" onerror="this.style.display='none'"><img src="fotos/caldero1.svg" alt="" draggable="false" onerror="this.style.display='none'"><img src="fotos/caldero1.svg" alt="" draggable="false" onerror="this.style.display='none'"></div>
   </section>
-  <!-- ============ MOOD BOARD 02 · ANDÉN ============ -->
-  <section class="mb" aria-label="Mood board Andén" style="--bg:#FFFFFF;--ink:#006E7F;--a:#F41300;--b:#14C97D;--c:#F8CB30;--y:#F8CB30;--s:#14C97D;--r:4px">
-    <div class="t mbt bgi" style="--g:1/1/3/7;--ms:2;--mh:230px;color:#FFDE94">
-      <small>Mood board 02 / 04</small>
-      <h2 style="font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:clamp(2.3rem,6vw,8rem);text-transform:uppercase;letter-spacing:.01em">Andén<br><span style="color:#F8CB30">diseñadores</span></h2>
-    </div>
-    <div class="t ph shp" style="--g:1/7/5/10;--ar:3/4;--ms:2;--mh:260px;--pc:var(--a);clip-path:url(#cp-sole);border-radius:0"><span>Foto · chancleta</span></div>
-    <div class="t p-hazard" style="--g:1/10/2/13;--ms:2;--mh:56px"></div>
-    <div class="t" style="--g:2/10/4/13;--ms:1;--mh:230px"><div class="sws col">
-      <div style="background:#F41300;color:#fff"><span>#F41300</span><span>Rojo</span></div>
-      <div style="background:#F04F07;color:#fff"><span>#F04F07</span><span>Naranja</span></div>
-      <div style="background:#F8CB30;color:#006E7F"><span>#F8CB30</span><span>Amarillo</span></div>
-      <div style="background:#006E7F;color:#FFDE94"><span>#006E7F</span><span>Teal</span></div>
-    </div></div>
-    <div class="t p-feet" style="--g:4/10/7/13;--ms:1;--mh:230px"></div>
-    <div class="t ph" style="--g:3/1/7/5;--ms:2;--mh:240px;--pc:var(--b);clip-path:polygon(0 0,100% 6%,100% 100%,0 94%);border-radius:0"><span>Foto · espacio público</span></div>
-    <div class="t bga ty" style="--g:3/5/5/7;--ms:2;--mh:150px;color:#F8CB30">
-      <b style="font-family:'Big Shoulders Display',sans-serif;font-weight:900">Aa</b><small>Angular y rígida</small>
-    </div>
-    <div class="t bgi" style="--g:5/5/7/10;--ms:2;--mh:190px">
-      <svg class="fill" viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <rect y="112" width="400" height="48" fill="#B2272A"/><rect y="104" width="400" height="10" fill="#FFDE94"/>
-        <g fill="#F41300"><path transform="translate(70 18) rotate(-14) scale(.5)" d="M50 0C80 0 95 22 92 57C90 82 80 93 78 117C76 138 68 150 50 150C32 150 24 138 22 117C20 93 10 82 8 57C5 22 20 0 50 0Z"/></g>
-        <g fill="#14C97D"><path transform="translate(190 28) rotate(10) scale(.46)" d="M50 0C80 0 95 22 92 57C90 82 80 93 78 117C76 138 68 150 50 150C32 150 24 138 22 117C20 93 10 82 8 57C5 22 20 0 50 0Z"/></g>
-        <g fill="#F8CB30"><path transform="translate(300 14) rotate(-6) scale(.52)" d="M50 0C80 0 95 22 92 57C90 82 80 93 78 117C76 138 68 150 50 150C32 150 24 138 22 117C20 93 10 82 8 57C5 22 20 0 50 0Z"/></g>
-        <g stroke="#006E7F" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(70 18) rotate(-14) scale(.5)" d="M32 60L50 36L68 60" stroke-width="9"/><path transform="translate(190 28) rotate(10) scale(.46)" d="M32 60L50 36L68 60" stroke-width="9"/><path transform="translate(300 14) rotate(-6) scale(.52)" d="M32 60L50 36L68 60" stroke-width="9"/></g>
-      </svg>
-    </div>
+  <div class="mb-div" aria-hidden="true" style="--p:#FFFF93;--n:#006E7F;--nt:#FFDE94"><span>Mood board 02 / 04</span><b>Andén diseñadores</b><span class="arr">↓</span></div>
+  <section class="mb"  aria-label="Mood board Andén" style="--bg:#FFFFFF;--ink:#006E7F;--a:#F41300;--b:#14C97D;--c:#F8CB30;--r:6px;--f1:'BrandAnden','Big Shoulders Display',sans-serif">
+    <div class="t" style="--g:1/8/4/13;--ms:2;--mh:270px;background:#006E7F;color:#FFDE94"><span class="cap lbl">Mood board 02 / 04</span><span class="lg"><img src="fotos/logo anden.png" alt="Logotipo Andén Diseñadores" draggable="false" onerror="this.parentNode.classList.add('nofile')"><b class="fb" style="font-family:var(--f1);font-weight:900;color:#F8CB30">ANDÉN</b></span></div>
+    <div class="t ph shp" style="--g:1/5/5/8;--ms:2;--mh:290px;--pc:var(--a);clip-path:url(#cp-sole);border-radius:0;--ar:3/4"><span>Mockup · chancleta</span></div>
+    <div class="t" style="--g:1/1/3/5;--ms:2;--mh:150px"><div class="sws col"><div style="background:#F41300;color:#fff"><span>#F41300</span><span>Rojo</span></div><div style="background:#B2272A;color:#fff"><span>#B2272A</span><span>Rojo oscuro</span></div><div style="background:#F04F07;color:#fff"><span>#F04F07</span><span>Naranja</span></div><div style="background:#F8CB30;color:#006E7F"><span>#F8CB30</span><span>Amarillo</span></div></div></div>
+    <div class="t" style="--g:3/1/5/5;--ms:1;--mh:190px;background:#FFDE94 url('fotos/logo anden.png') 0 0/84px auto repeat"></div>
+    <div class="t ph" style="--g:4/10/7/13;--ms:1;--mh:190px;--pc:var(--a);clip-path:polygon(0 0,100% 6%,100% 100%,0 94%);border-radius:0"><span>Mockup · espacio público</span></div>
+    <div class="t ty" style="--g:4/8/6/10;--ms:2;--mh:170px;font-family:var(--f1);background:#F8CB30;color:#006E7F"><b>Aa</b><small>Tipografía de marca</small><span class="al">ABCDEFGHIJKLMNÑ abcdefghijklmnñ 0123456789</span></div>
+    <div class="t tri" style="--g:5/4/7/8;--ms:2;--mh:170px"><div style="background:#F41300"><span class="lg"><img src="fotos/logo anden.png" alt="" draggable="false" onerror="this.style.display='none'"></span></div><div style="background:#14C97D"><span class="lg"><img src="fotos/logo anden.png" alt="" draggable="false" onerror="this.style.display='none'"></span></div><div style="background:#006E7F"><span class="lg"><img src="fotos/logo anden.png" alt="" draggable="false" onerror="this.style.display='none'"></span></div></div>
+    <div class="t ph" style="--g:5/1/7/4;--ms:2;--mh:220px;--pc:var(--a);clip-path:polygon(0 8%,100% 0,100% 92%,0 100%);border-radius:0"><span>Mockup · señalética</span></div>
+    <div class="t rep" style="--g:6/8/7/10;--ms:2;--mh:90px;background:#F41300;color:#000"><img src="fotos/logo anden.png" alt="" draggable="false" onerror="this.style.display='none'"><img src="fotos/logo anden.png" alt="" draggable="false" onerror="this.style.display='none'"><img src="fotos/logo anden.png" alt="" draggable="false" onerror="this.style.display='none'"><img src="fotos/logo anden.png" alt="" draggable="false" onerror="this.style.display='none'"><img src="fotos/logo anden.png" alt="" draggable="false" onerror="this.style.display='none'"></div>
   </section>
-  <!-- ============ MOOD BOARD 03 · CAÑAÑA ============ -->
-  <section class="mb" aria-label="Mood board Cañaña" style="--bg:#5C0A0A;--ink:#F2B705;--a:#F2B705;--b:#5C0A0A;--c:#FFF3D6;--r:26px">
-    <div class="t mbt bga" style="--g:1/1/3/8;--ms:2;--mh:230px;color:#5C0A0A">
-      <small>Mood board 03 / 04</small>
-      <h2 style="font-family:'Alfa Slab One',serif;font-size:clamp(3rem,8.4vw,9.4rem)">CAÑAÑA</h2>
-    </div>
-    <div class="t ph shp" style="--g:1/8/6/11;--ar:3/4;--ms:2;--mh:300px;--pc:var(--a);clip-path:url(#cp-flame);border-radius:0"><span>Foto · llama</span></div>
-    <div class="t" style="--g:1/11/3/13;--ms:1;--mh:200px"><div class="sws col">
-      <div style="background:#F2B705;color:#5C0A0A"><span>#F2B705</span><span>Mostaza</span></div>
-      <div style="background:#FFF3D6;color:#5C0A0A"><span>#FFF3D6</span><span>Crema</span></div>
-    </div></div>
-    <div class="t p-arch" style="--g:3/11/7/13;--ms:1;--mh:200px"></div>
-    <div class="t ph" style="--g:3/1/7/4;--ms:2;--mh:260px;--pc:var(--a);border-radius:999px 999px 0 0"><span>Foto · arco</span></div>
-    <div class="t bgc ty" style="--g:3/4/5/8;--ms:2;--mh:150px;color:#5C0A0A">
-      <b style="font-family:'Alfa Slab One',serif">Aa</b><small>Slab robusta · cercanía y fuerza</small>
-    </div>
-    <div class="t bga" style="--g:5/4/7/8;--ms:2;--mh:200px">
-      <svg class="fill" viewBox="0 0 200 140" preserveAspectRatio="xMidYMax meet" aria-hidden="true" fill="#5C0A0A">
-        <use href="#s-flame" x="20" y="40" width="50" height="70"/><use href="#s-flame" x="70" y="4" width="70" height="98"/><use href="#s-flame" x="140" y="44" width="42" height="58"/>
-      </svg>
-    </div>
-    <div class="t bgi" style="--g:6/8/7/11;--ms:2;--mh:70px;background:#F2B705;color:#5C0A0A;border-radius:999px">
-      <div class="marq" style="font-family:'Alfa Slab One',serif"><span>meterle caña ✦</span><span>meterle caña ✦</span><span>meterle caña ✦</span></div>
-    </div>
+  <div class="mb-div" aria-hidden="true" style="--p:#006E7F;--n:#5C0A0A;--nt:#F2B705"><span>Mood board 03 / 04</span><b>Cañaña</b><span class="arr">↓</span></div>
+  <section class="mb"  aria-label="Mood board Cañaña" style="--bg:#5C0A0A;--ink:#F2B705;--a:#F2B705;--b:#5C0A0A;--c:#FFFFFF;--r:26px;--f1:'MarvinSlab','Alfa Slab One',serif;--f2:'Thicker','Rajdhani',sans-serif">
+    <div class="t" style="--g:1/1/4/6;--ms:2;--mh:270px;background:#F2B705;color:#5C0A0A"><span class="cap lbl">Mood board 03 / 04</span><span class="lg nofile"><img src="fotos/logo_cañaña.png" alt="Logotipo Cañaña" draggable="false" onload="this.parentNode.classList.remove('nofile')" onerror="this.parentNode.classList.add('nofile')"><b class="fb" style="font-family:var(--f1);color:#5C0A0A;font-size:clamp(2.4rem,7vw,7.4rem)">CAÑAÑA</b></span></div>
+    <div class="t ph shp" style="--g:1/6/5/9;--ms:2;--mh:290px;--pc:var(--a);clip-path:url(#cp-flame);border-radius:0;--ar:3/4"><span>Mockup · llama</span></div>
+    <div class="t" style="--g:1/9/3/13;--ms:2;--mh:150px"><div class="sws col"><div style="background:#F2B705;color:#5C0A0A"><span>#F2B705</span><span>Mostaza</span></div><div style="background:#5C0A0A;color:#F2B705;box-shadow:inset 0 0 0 2px #F2B705"><span>#5C0A0A</span><span>Burdeos</span></div></div></div>
+    <div class="t" style="--g:3/9/5/13;--ms:1;--mh:190px;background:#5C0A0A url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='84' viewBox='0 0 100 150'%3E%3Cg fill='%23F2B705'%3E%3Cpath d='M8 150V66H34L66 116V82H92V150H66L34 98V150Z'/%3E%3Cpath d='M20 66C6 54 12 40 20 30C24 24 20 14 16 10C28 12 34 22 32 32C36 26 38 14 34 0C48 14 52 30 46 42C42 50 40 58 34 66Z'/%3E%3Cpath d='M50 58C54 44 70 44 78 48C84 50 90 44 88 36C96 44 94 60 80 64C70 66 62 62 56 70Z'/%3E%3C/g%3E%3C/svg%3E&quot;) 0 0/64px 84px repeat"></div>
+    <div class="t ph" style="--g:4/1/7/4;--ms:1;--mh:190px;--pc:var(--a);border-radius:999px 999px 0 0"><span>Mockup · papelería</span></div>
+    <div class="t ty" style="--g:4/4/6/6;--ms:2;--mh:170px;font-family:var(--f1);background:#F2B705;color:#5C0A0A"><b>Aa</b><small>Marvin Slab · Thicker</small><span class="al">ABCDEFGHIJKLMNÑ abcdefghijklmnñ 0123456789</span></div>
+    <div class="t tri" style="--g:5/6/7/10;--ms:2;--mh:170px"><div style="background:#F2B705;color:#5C0A0A"><span class="lg"><svg viewBox="0 0 100 150" aria-hidden="true"><use href="#s-n" fill="currentColor"/></svg></span></div><div style="background:#5C0A0A;color:#F2B705;box-shadow:inset 0 0 0 2px #F2B705"><span class="lg"><svg viewBox="0 0 100 150" aria-hidden="true"><use href="#s-n" fill="currentColor"/></svg></span></div><div style="background:#FFFFFF;color:#5C0A0A"><span class="lg"><svg viewBox="0 0 100 150" aria-hidden="true"><use href="#s-n" fill="currentColor"/></svg></span></div></div>
+    <div class="t ph" style="--g:5/10/7/13;--ms:2;--mh:220px;--pc:var(--a);border-radius:999px"><span>Mockup · aplicación</span></div>
+    <div class="t rep" style="--g:6/4/7/6;--ms:2;--mh:90px;background:#F2B705;color:#000"><svg viewBox="0 0 100 150" fill="#5C0A0A" aria-hidden="true"><use href="#s-n"/></svg><svg viewBox="0 0 100 150" fill="#5C0A0A" aria-hidden="true"><use href="#s-n"/></svg><svg viewBox="0 0 100 150" fill="#5C0A0A" aria-hidden="true"><use href="#s-n"/></svg><svg viewBox="0 0 100 150" fill="#5C0A0A" aria-hidden="true"><use href="#s-n"/></svg><svg viewBox="0 0 100 150" fill="#5C0A0A" aria-hidden="true"><use href="#s-n"/></svg></div>
   </section>
-  <!-- ============ MOOD BOARD 04 · CÓDIGO SPORTS ============ -->
-  <section class="mb" aria-label="Mood board Código Sports" style="--bg:#1B1C1F;--ink:#fff;--a:#E10600;--b:#2C2E33;--c:#C9CCD1;--r:0px">
-    <div class="t mbt" style="--g:1/1/3/6;--ms:2;--mh:230px;background:#fff;color:#111">
-      <small>Mood board 04 / 04</small>
-      <div><h2 style="font-family:'Abril Fatface',serif;font-weight:400">CÓDIGO<br>SPORTS</h2><div style="height:10px;background:#E10600;margin-top:10px"></div></div>
-    </div>
-    <div class="t ph shp" style="--g:1/6/5/10;--ar:4/3;--ms:2;--mh:260px;--pc:var(--a);clip-path:url(#cp-flag);border-radius:0"><span>Foto · bandera</span></div>
-    <div class="t p-check" style="--g:1/10/3/13;--ms:1;--mh:190px"></div>
-    <div class="t" style="--g:3/10/5/13;--ms:1;--mh:190px"><div class="sws">
-      <div style="background:#E10600;color:#fff;align-items:flex-end">#E10600</div>
-      <div style="background:#2C2E33;color:#fff">#2C2E33</div>
-      <div style="background:#C9CCD1;color:#111">#C9CCD1</div>
-      <div style="background:#fff;color:#111">#FFF</div>
-    </div></div>
-    <div class="t bgb" style="--g:5/10/7/13;--mh:170px">
-      <svg class="fill" viewBox="0 0 300 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-        <g transform="translate(50 60)"><circle r="36" fill="#fff"/><polygon points="0,-14 13,-4 8,12 -8,12 -13,-4" fill="#111"/><path d="M0 -14V-34M13 -4L32 -12M8 12L20 28M-8 12L-20 28M-13 -4L-32 -12" stroke="#111" stroke-width="4"/></g>
-        <g transform="translate(150 60)" fill="none" stroke="#C9CCD1" stroke-width="5"><circle r="36"/><circle r="6" fill="#C9CCD1"/><path d="M0 -36V36M-36 0H36M-25 -25L25 25M25 -25L-25 25" stroke-width="2.5"/></g>
-        <g transform="translate(222 30)"><rect width="56" height="60" fill="#fff"/><path d="M0 0H14V15H0ZM28 0H42V15H28ZM14 15H28V30H14ZM42 15H56V30H42ZM0 30H14V45H0ZM28 30H42V45H28ZM14 45H28V60H14ZM42 45H56V60H42Z" fill="#111"/><rect x="-5" y="0" width="5" height="100" fill="#E10600"/></g>
-      </svg>
-    </div>
-    <div class="t ph" style="--g:3/1/7/4;--ms:1;--mh:190px;--pc:var(--c);clip-path:circle(closest-side at 50% 50%);border-radius:0"><span>Foto · fútbol</span></div>
-    <div class="t ty" style="--g:3/4/5/6;--ms:1;--mh:190px;background:#fff;color:#111">
-      <b style="font-family:'Abril Fatface',serif">Aa</b><small>Serif contrastada</small>
-    </div>
-    <div class="t bga" style="--g:5/4/7/10;--ms:2;--mh:190px;color:#fff;display:flex;flex-direction:column;justify-content:center;padding:0 clamp(14px,2.2vw,32px);gap:2px">
-      <div style="font-family:'Abril Fatface',serif;font-size:clamp(1.6rem,3.4vw,3.8rem);line-height:1">Fútbol</div>
+  <div class="mb-div" aria-hidden="true" style="--p:#5C0A0A;--n:#1B1C1F;--nt:#FFFFFF"><span>Mood board 04 / 04</span><b>Código Sports</b><span class="arr">↓</span></div>
+  <section class="mb"  aria-label="Mood board Código Sports" style="--bg:#1B1C1F;--ink:#fff;--a:#E10600;--b:#2C2E33;--c:#C9CCD1;--r:0px;--f1:'BrandCodigo','Abril Fatface',serif">
+    <div class="t" style="--g:1/8/4/13;--ms:2;--mh:270px;background:#FFFFFF;color:#111111"><span class="cap lbl">Mood board 04 / 04</span><span class="lg"><img src="fotos/1.svg" alt="Logotipo Código Sports" draggable="false" onerror="this.parentNode.classList.add('nofile')"><b class="fb" style="font-family:var(--f1);color:#111">CÓDIGO SPORTS</b></span></div>
+    <div class="t ph shp" style="--g:1/5/5/8;--ms:2;--mh:290px;--pc:var(--a);clip-path:url(#cp-flag);border-radius:0;--ar:4/3"><span>Mockup · bandera</span></div>
+    <div class="t" style="--g:1/1/3/5;--ms:2;--mh:150px"><div class="sws"><div style="background:#E10600;color:#fff">#E10600</div><div style="background:#2C2E33;color:#fff">#2C2E33</div><div style="background:#C9CCD1;color:#111">#C9CCD1</div><div style="background:#fff;color:#111">#FFFFFF</div></div></div>
+    <div class="t" style="--g:3/1/5/5;--ms:1;--mh:190px;background:#2C2E33 url('fotos/1.svg') 0 0/80px auto repeat"></div>
+    <div class="t ph" style="--g:4/10/7/13;--ms:1;--mh:190px;--pc:var(--a);clip-path:circle(closest-side at 50% 50%);border-radius:0"><span>Mockup · balón</span></div>
+    <div class="t ty" style="--g:4/8/6/10;--ms:2;--mh:170px;font-family:var(--f1);background:#fff;color:#111"><b>Aa</b><small>Tipografía de marca</small><span class="al">ABCDEFGHIJKLMNÑ abcdefghijklmnñ 0123456789</span></div>
+    <div class="t tri" style="--g:5/4/7/8;--ms:2;--mh:170px"><div style="background:#FFFFFF"><span class="lg"><img src="fotos/1.svg" alt="" draggable="false" onerror="this.style.display='none'"></span></div><div style="background:#E10600"><span class="lg"><img src="fotos/1.svg" alt="" draggable="false" onerror="this.style.display='none'"></span></div><div style="background:#2C2E33"><span class="lg"><img src="fotos/1.svg" alt="" draggable="false" onerror="this.style.display='none'"></span></div></div>
+    <div class="t ph" style="--g:5/1/7/4;--ms:2;--mh:220px;--pc:var(--a);clip-path:polygon(0 8%,100% 0,100% 92%,0 100%);border-radius:0"><span>Mockup · indumentaria</span></div>
+    <div class="t rep" style="--g:6/8/7/10;--ms:2;--mh:90px;background:#FFFFFF;color:#000"><img src="fotos/1.svg" alt="" draggable="false" onerror="this.style.display='none'"><img src="fotos/1.svg" alt="" draggable="false" onerror="this.style.display='none'"><img src="fotos/1.svg" alt="" draggable="false" onerror="this.style.display='none'"><img src="fotos/1.svg" alt="" draggable="false" onerror="this.style.display='none'"><img src="fotos/1.svg" alt="" draggable="false" onerror="this.style.display='none'"></div>
+  </section>
+size:clamp(1.6rem,3.4vw,3.8rem);line-height:1">Fútbol</div>
       <div style="font-family:'Abril Fatface',serif;font-size:clamp(1.6rem,3.4vw,3.8rem);line-height:1">Fórmula 1</div>
       <div style="font-family:'Abril Fatface',serif;font-size:clamp(1.6rem,3.4vw,3.8rem);line-height:1">Ciclismo</div>
     </div>
@@ -950,6 +926,7 @@ html,body{overflow-x:hidden;touch-action:pan-y;}
         title: "Andén Diseñadores",
         subtitle: "Co-diseñado con Santiago Sanjuan",
         category: "branding",
+        colorName: "coral",
         image: "fotos/logo anden.png",
         images: [
           "fotos/anden01.png",
@@ -971,6 +948,7 @@ html,body{overflow-x:hidden;touch-action:pan-y;}
         title: "Ñapa",
         subtitle: "Creación de marca, co-diseñado con Santiago Sanjuan",
         category: "branding",
+        colorName: "coral",
         image: "fotos/logo_ñapa.png",
         images: [
           "fotos/textorojo.png",
@@ -991,6 +969,7 @@ html,body{overflow-x:hidden;touch-action:pan-y;}
         title: "Cañaña",
         subtitle: "Creación de marca e identidad visual",
         category: "branding",
+        colorName: "sun",
         image: "fotos/logo_cañaña.png",
         images: [
           "fotos/cañaña2.png",
@@ -1011,6 +990,7 @@ html,body{overflow-x:hidden;touch-action:pan-y;}
         title: "Narval",
         subtitle: "Diseño de Logotipo",
         category: "logotipos",
+        colorName: "electric",
         image: "fotos/narval01.png",
         images: [
           "fotos/narval03.png",
@@ -1030,6 +1010,7 @@ html,body{overflow-x:hidden;touch-action:pan-y;}
         title: "Aguamarina",
         subtitle: "Ilustraciones",
         category: "ilustracion",
+        colorName: "neon",
         image: "fotos/34.png",
         images: [
           "fotos/foto32.png",
@@ -1050,6 +1031,7 @@ html,body{overflow-x:hidden;touch-action:pan-y;}
         title: "La Orilla Médica",
         subtitle: "Logotipo",
         category: "logotipos",
+        colorName: "sun",
         image: "fotos/logo2.png",
         images: [
           "fotos/orilla03.png",
@@ -1070,6 +1052,7 @@ html,body{overflow-x:hidden;touch-action:pan-y;}
         title: "Código Sports",
         subtitle: "Logotipo",
         category: "logotipos",
+        colorName: "cyan",
         image: "fotos/1.svg",
         images: [
           "fotos/bannercodigosports.png",
@@ -1091,6 +1074,7 @@ html,body{overflow-x:hidden;touch-action:pan-y;}
         title: "Circles Of The Self",
         subtitle: "Rediseño de Imagen",
         category: "branding",
+        colorName: "hotpink",
         image: "fotos/logo3.png",
         images: [
           "fotos/circles07.png",
@@ -1114,6 +1098,7 @@ html,body{overflow-x:hidden;touch-action:pan-y;}
         title: "Ilustración Vectorial",
         subtitle: "Con Illustrator",
         category: "ilustracion",
+        colorName: "coral",
         image: "fotos/cavernicola2.png",
         images: [
           "fotos/cavernicola3.jpg",
@@ -1133,6 +1118,7 @@ html,body{overflow-x:hidden;touch-action:pan-y;}
         title: "Vaivén",
         subtitle: "Diseño de Logotipo",
         category: "logotipos",
+        colorName: "neon",
         image: "fotos/vaiven.png",
         images: [
           "fotos/vaiven.png",
@@ -1176,6 +1162,7 @@ html,body{overflow-x:hidden;touch-action:pan-y;}
         title: "Ilustraciones Low Poly",
         subtitle: "Arte Vectorial",
         category: "ilustracion",
+        colorName: "cyan",
         image: "fotos/es.png",
         images: [
           "fotos/vaino1.png",
@@ -1195,6 +1182,7 @@ html,body{overflow-x:hidden;touch-action:pan-y;}
         title: "Ilustración Anatómica",
         subtitle: "Animal",
         category: "ilustracion",
+        colorName: "hotpink",
         image: "fotos/guepardo2.png",
         images: [
           "fotos/guepardo.png",
@@ -1213,6 +1201,7 @@ html,body{overflow-x:hidden;touch-action:pan-y;}
         title: "FLUSH",
         subtitle: "Diseño de Logotipo",
         category: "logotipos",
+        colorName: "electric",
         image: "fotos/flush02.png",
         images: [
           "fotos/flush01.png",
@@ -1343,27 +1332,20 @@ html,body{overflow-x:hidden;touch-action:pan-y;}
       small: { span: 1, ratio: 4 / 3 },
       wide: { span: 2, ratio: 16 / 9 }
     };
-    function layoutGallery() {
-      const items = Array.from(galleryGrid.children);
-      const W = galleryGrid.clientWidth;
-      if (!items.length || !W) { if (!items.length) galleryGrid.style.height = '0px'; return; }
-      const vw = window.innerWidth;
-      const cols = vw >= 1024 ? 4 : vw >= 640 ? 2 : 1;
-      const gap = vw >= 1536 ? 40 : vw >= 1024 ? 32 : vw >= 640 ? 28 : 20;
-      const cap = vw >= 640 ? 76 : 68;
-      const cw = (W - (cols - 1) * gap) / cols;
+    const PACK_SETS = [
+      { win: 6, w: 1, t: 0.2, k: 60, s: 0 },
+      { win: 8, w: 3, t: 0.3, k: 40, s: 0.5 },
+      { win: 10, w: 4, t: 0.2, k: 30, s: 1 },
+      { win: 12, w: 6, t: 0.2, k: 25, s: 1.5 }
+    ];
+    function packOnce(base, cols, gap, P) {
       const heights = new Array(cols).fill(0);
-      const queue = items.map((el) => {
-        const sp = SIZE_SPEC[el.dataset.size] || SIZE_SPEC.small;
-        const span = Math.min(sp.span, cols);
-        const w = span * cw + (span - 1) * gap;
-        const mh = w / sp.ratio;
-        return { el, span, w, mh, h: mh + cap };
-      });
-      const WIN = cols === 1 ? 1 : 6;
+      const queue = base.slice();
+      const placed = [];
+      let holes = 0;
       while (queue.length) {
         let best = null;
-        const lim = Math.min(WIN, queue.length);
+        const lim = Math.min(P.win, queue.length);
         for (let k = 0; k < lim; k++) {
           const it = queue[k];
           for (let c = 0; c <= cols - it.span; c++) {
@@ -1371,22 +1353,52 @@ html,body{overflow-x:hidden;touch-action:pan-y;}
             for (let x = c; x < c + it.span; x++) top = Math.max(top, heights[x]);
             let waste = 0;
             for (let x = c; x < c + it.span; x++) waste += top - heights[x];
-            const score = waste + top * 0.2 + k * 60;
-            if (!best || score < best.score) best = { score, k, c, top };
+            const nh = heights.slice();
+            for (let x = c; x < c + it.span; x++) nh[x] = top + it.h + gap;
+            const spread = Math.max.apply(null, nh) - Math.min.apply(null, nh);
+            const score = waste * P.w + top * P.t + k * P.k + spread * P.s;
+            if (!best || score < best.score) best = { score, k, c, top, waste };
           }
         }
         const it = queue.splice(best.k, 1)[0];
+        holes += best.waste * it.span;
+        placed.push({ it, c: best.c, top: best.top });
+        for (let x = best.c; x < best.c + it.span; x++) heights[x] = best.top + it.h + gap;
+      }
+      const H = Math.max.apply(null, heights);
+      let shuffle = 0;
+      placed.forEach((pl, i) => { shuffle += Math.abs(pl.it.idx - i); });
+      return { placed, H, quality: holes * 2 + (H - Math.min.apply(null, heights)) * 0.6 + shuffle * 30 };
+    }
+    function layoutGallery() {
+      const items = Array.from(galleryGrid.children);
+      const W = galleryGrid.clientWidth;
+      if (!items.length || !W) { if (!items.length) galleryGrid.style.height = '0px'; return; }
+      const vw = window.innerWidth;
+      const cols = vw >= 1700 ? 5 : vw >= 1280 ? 4 : vw >= 900 ? 3 : 2;
+      const gap = vw >= 1280 ? 28 : vw >= 640 ? 20 : 12;
+      const cap = vw >= 640 ? 68 : 52;
+      const cw = (W - (cols - 1) * gap) / cols;
+      const base = items.map((el, idx) => {
+        const sp = SIZE_SPEC[el.dataset.size] || SIZE_SPEC.small;
+        const span = Math.min(sp.span, cols);
+        const w = span * cw + (span - 1) * gap;
+        const mh = w / sp.ratio;
+        return { el, idx, span, w, mh, h: mh + cap };
+      });
+      let best = null;
+      PACK_SETS.forEach((P) => { const r = packOnce(base, cols, gap, P); if (!best || r.quality < best.quality) best = r; });
+      best.placed.forEach(({ it, c, top }) => {
         const st = it.el.style;
-        st.left = best.c * (cw + gap) + 'px';
-        st.top = best.top + 'px';
+        st.left = c * (cw + gap) + 'px';
+        st.top = top + 'px';
         st.width = it.w + 'px';
         st.height = it.h + 'px';
         st.setProperty('--cap', cap + 'px');
         const media = it.el.firstElementChild;
         if (media) media.style.height = it.mh + 'px';
-        for (let x = best.c; x < best.c + it.span; x++) heights[x] = best.top + it.h + gap;
-      }
-      galleryGrid.style.height = (Math.max.apply(null, heights) - gap) + 'px';
+      });
+      galleryGrid.style.height = (best.H - gap) + 'px';
     }
     let lastGridW = 0;
     new ResizeObserver(() => {
@@ -1405,7 +1417,7 @@ html,body{overflow-x:hidden;touch-action:pan-y;}
       const visible = filtered.slice(0, visibleCount);
       
       galleryGrid.innerHTML = visible.map((project) => `
-        <div class="gallery-item stagger-in" data-category="${project.category}" data-size="${project.size || 'small'}" data-id="${project.id}" style="--c:${project.color}" data-hover>
+        <div class="gallery-item stagger-in" data-category="${project.category}" data-size="${project.size || 'small'}" data-id="${project.id}" data-hover>
           <div class="card-media">
             ${project.image ? `<img src="${project.image}" alt="${project.title} · ${project.subtitle}" loading="lazy" decoding="async">` : `<div class="ph">${project.title}</div>`}
           </div>

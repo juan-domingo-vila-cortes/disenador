@@ -1,0 +1,1730 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Juan Domingo Vilá Cortés | Diseñador Gráfico y Digital · Portafolio</title>
+  <meta name="description" content="Portafolio de Juan Domingo Vilá Cortés, diseñador gráfico y digital: branding, identidad visual, logotipos e ilustración. Andén, Oreja de Caldero, Cañaña.">
+  <meta name="author" content="Juan Domingo Vilá Cortés">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#0A0A0F">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:site_name" content="Juan Domingo Vilá Cortés · Portafolio">
+  <meta property="og:title" content="Juan Domingo Vilá Cortés | Diseñador Gráfico y Digital">
+  <meta property="og:description" content="Branding, identidad visual, logotipos e ilustración. Portafolio de Juan Domingo Vilá Cortés.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Juan Domingo Vilá Cortés | Diseñador Gráfico y Digital">
+  <meta name="twitter:description" content="Branding, identidad visual, logotipos e ilustración. Portafolio de Juan Domingo Vilá Cortés.">
+  <!-- PENDIENTE (requieren la URL final del sitio): <link rel="canonical">, og:url y og:image con URL absoluta -->
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[
+    {"@type":"Person","name":"Juan Domingo Vilá Cortés","alternateName":["Juan Vilá","Juan D. Vilá Cortés"],"jobTitle":"Diseñador gráfico y digital","description":"Diseñador gráfico y digital especializado en branding, identidad visual, logotipos e ilustración.","knowsAbout":["Branding","Identidad visual","Diseño de logotipos","Ilustración vectorial","Diseño digital"]},
+    {"@type":"WebSite","name":"Juan Domingo Vilá Cortés · Portafolio","inLanguage":"es"}
+  ]}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="icon" type="image/png" href="fotos/favicon.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&family=Archivo+Black&family=Fredoka:wght@500;700&family=Big+Shoulders+Display:wght@800;900&family=Alfa+Slab+One&family=Rajdhani:wght@600;700&family=Abril+Fatface&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@0.469.0" defer></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            'syne': ['Syne', 'sans-serif'],
+            'space': ['Space Grotesk', 'sans-serif'],
+            'archivo': ['Archivo Black', 'sans-serif'],
+          },
+          colors: {
+            'neon': '#00FF88',
+            'coral': '#FF3366',
+            'electric': '#7B2FFF',
+            'sun': '#FFD600',
+            'cyan': '#00E5FF',
+            'hotpink': '#FF00A0',
+            'deepbg': '#0A0A0F',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { cursor: none; }
+    
+    :root {
+      --neon: #00FF88;
+      --coral: #FF3366;
+      --electric: #7B2FFF;
+      --sun: #FFD600;
+      --cyan: #00E5FF;
+      --hotpink: #FF00A0;
+    }
+
+    ::selection {
+      background: var(--coral);
+      color: #fff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: #0A0A0F;
+      overflow-x: hidden;
+    }
+
+    /* Custom Cursor */
+    .custom-cursor {
+      position: fixed; top: 0; left: 0; width: 0; height: 0;
+      pointer-events: none; z-index: 99999; opacity: 0;
+      will-change: transform; transition: opacity .2s ease;
+    }
+    .cursor-ring {
+      position: absolute; left: -28px; top: -28px; width: 56px; height: 56px; box-sizing: border-box;
+      border: 3px solid var(--neon); border-radius: 50%;
+      box-shadow: 0 0 0 1px rgba(10,10,15,.55), inset 0 0 0 1px rgba(10,10,15,.35);
+      scale: .5;
+      transition: scale .28s cubic-bezier(.23,1,.32,1), background-color .2s ease, border-color .2s ease;
+    }
+    .custom-cursor.hovering .cursor-ring { scale: .9; background: rgba(255,51,102,.18); border-color: var(--coral); }
+    .cursor-dot {
+      position: fixed; top: 0; left: 0; width: 6px; height: 6px; margin: -3px 0 0 -3px;
+      background: var(--neon); border-radius: 50%; box-shadow: 0 0 0 1px rgba(10,10,15,.55);
+      pointer-events: none; z-index: 100000; will-change: transform; opacity: 0; transition: opacity .2s ease;
+    }
+    .custom-cursor.visible, .cursor-dot.visible { opacity: 1; }
+
+    html, body { overflow-x: clip; max-width: 100%; }
+    /* ===== PORTADA ===== */
+    .hl { display:block; font-family:'Archivo Black',sans-serif; font-size:clamp(3.6rem,15.5vw,15.5rem); line-height:.84; letter-spacing:-.02em; text-transform:uppercase; }
+    .hl-1 { color:#fff; }
+    .hl-2 { color:transparent; -webkit-text-stroke:clamp(1.5px,.22vw,3px) var(--neon); margin-left:clamp(0px,7vw,9rem); }
+    .hl-3 { background:linear-gradient(90deg,var(--coral),var(--electric)); -webkit-background-clip:text; background-clip:text; color:transparent; margin-left:clamp(0px,18vw,22rem); }
+    .hero-sticker { position:absolute; pointer-events:none; }
+
+    /* ===== LOGO STRIP (estático) ===== */
+    .logo-strip { display:grid; grid-template-columns:repeat(4,1fr); pointer-events:none; user-select:none; -webkit-user-select:none; }
+    @media (min-width:900px){ .logo-strip { grid-template-columns:repeat(8,1fr); } }
+    .logo-tile { position:relative; aspect-ratio:1/1; overflow:hidden; background:color-mix(in srgb,var(--c) 16%,#0F0F16); }
+    .logo-tile img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; -webkit-user-drag:none; }
+    .logo-tile.fit img { object-fit:contain; padding:12%; }
+
+    /* ===== MOOD BOARDS ===== */
+    .mb { position:relative; display:grid; gap:clamp(10px,1.1vw,16px); padding:clamp(12px,1.6vw,24px); background:var(--bg); color:var(--ink); overflow:hidden; isolation:isolate; min-height:100vh; min-height:100svh; }
+    @media (min-width:1024px){ .mb { height:max(100svh,680px); grid-template-columns:repeat(12,1fr); grid-template-rows:repeat(6,1fr); } }
+    @media (max-width:1023px){ .mb { grid-template-columns:repeat(2,1fr); grid-auto-rows:minmax(150px,auto); } }
+    .mb .t { position:relative; overflow:hidden; min-width:0; min-height:0; grid-area:var(--g); border-radius:var(--r,14px); }
+    @media (max-width:1023px){ .mb { grid-auto-flow:dense; } .mb .t { grid-area:auto; grid-column:span var(--ms,2); min-height:var(--mh,220px); } .mbt h2 { font-size:clamp(2.6rem,13vw,5rem); } .mb .sws.round > div { height:auto; width:27%; } .mb .sws.round { padding:0 4%; } .mb .sws.round > div { margin-left:-4%; } .mb .sws.round > div:first-child { margin-left:0; }
+      .mb .sws:not(.round):not(.col) { flex-wrap:wrap; } .mb .sws:not(.round):not(.col) > div { flex:1 1 50%; min-height:90px; }
+      .mb .shp { width:min(82%,340px); aspect-ratio:var(--ar,3/4); min-height:0; justify-self:center; } }
+    .mb * { cursor:none; }
+    .mbt { display:flex; flex-direction:column; justify-content:space-between; padding:clamp(14px,2vw,30px); }
+    .mbt small, .mb .cap { font:600 11px/1.4 'Space Grotesk',sans-serif; letter-spacing:.22em; text-transform:uppercase; }
+    .mbt h2 { font-size:clamp(2.4rem,6vw,6.8rem); line-height:.88; overflow-wrap:normal; word-break:normal; }
+    .bga{background:var(--a)} .bgb{background:var(--b)} .bgc{background:var(--c)} .bgi{background:var(--ink)} .bgw{background:var(--bg)}
+    .ph { display:grid; place-items:center; color:var(--pc,var(--a));
+      background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--pc,var(--a)) 20%,transparent) 0 9px,transparent 9px 18px), color-mix(in srgb,var(--pc,var(--a)) 9%,var(--bg)); }
+    .ph span { font:600 10px/1 'Space Grotesk',sans-serif; letter-spacing:.2em; text-transform:uppercase; padding:7px 11px; border:1.5px dashed currentColor; border-radius:99px; background:var(--bg); }
+    .ph img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+    .sws { display:flex; height:100%; }
+    .sws > div { flex:1; display:flex; align-items:flex-end; padding:10px; font:600 11px/1.3 'Space Grotesk',sans-serif; letter-spacing:.08em; }
+    .sws:not(.round):not(.col) { flex-wrap:wrap; } .sws:not(.round):not(.col) > div { flex:1 1 50%; }
+    .sws.col { flex-direction:column; } .sws.col > div { align-items:center; justify-content:space-between; }
+    .sws.round { align-items:center; justify-content:center; padding:0 6%; }
+    .sws.round > div { flex:none; width:24%; height:auto; font-size:10px; aspect-ratio:1; border-radius:50%; margin-left:-7%; align-items:center; justify-content:center; text-align:center; padding:0; }
+    .sws.round > div:first-child { margin-left:0; }
+    .ty { height:100%; display:flex; flex-direction:column; justify-content:space-between; padding:clamp(12px,1.6vw,22px); }
+    .ty b { font-size:clamp(3.4rem,7vw,8rem); line-height:.9; font-weight:400; }
+    .ty small { font:600 11px/1.4 'Space Grotesk',sans-serif; letter-spacing:.16em; text-transform:uppercase; }
+    .mb svg.fill { width:100%; height:100%; display:block; }
+    .p-rings { background:radial-gradient(circle,transparent 0 10px,var(--a) 10.5px 14px,transparent 14.5px) 0 0/48px 48px, radial-gradient(circle,transparent 0 4px,var(--c) 4.5px 7px,transparent 7.5px) 24px 24px/48px 48px, var(--b); }
+    .p-feet { background:
+      radial-gradient(ellipse 9px 14px at 16px 14px,var(--a) 96%,transparent) 0 0/64px 72px,
+      radial-gradient(ellipse 7px 9px at 16px 38px,var(--a) 96%,transparent) 0 0/64px 72px,
+      radial-gradient(ellipse 9px 14px at 16px 14px,var(--s) 96%,transparent) 32px 36px/64px 72px,
+      radial-gradient(ellipse 7px 9px at 16px 38px,var(--s) 96%,transparent) 32px 36px/64px 72px, var(--ink); }
+    .p-hazard { background:repeating-linear-gradient(135deg,var(--ink) 0 16px,var(--y) 16px 32px); }
+    .p-arch { background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='56'%3E%3Cpath d='M6 52V26a18 18 0 0 1 36 0V52Z' fill='%23F2B705'/%3E%3C/svg%3E") 0 0/48px 56px, #5C0A0A; }
+    .p-flame { background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='80'%3E%3Cpath d='M28 4C32 16 42 20 41 34C40 41 47 45 46 56C45 66 37 72 28 72C19 72 11 66 10 56C9 46 17 41 16 33C15 20 25 16 28 4Z' fill='%235C0A0A'/%3E%3C/svg%3E") 0 0/56px 80px, #F2B705; }
+    .p-check { background:conic-gradient(#fff 25%,#111 0 50%,#fff 0 75%,#111 0) 0 0/56px 56px; }
+    .marq { display:flex; align-items:center; height:100%; white-space:nowrap; overflow:hidden; }
+    .marq span { font-size:clamp(1.4rem,3vw,3rem); margin-right:1.2rem; }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0A0A0F; }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(var(--coral), var(--electric));
+      border-radius: 4px;
+    }
+
+    /* Hero */
+    .hero-title .char {
+      display: inline-block;
+      transition: transform 0.3s ease, color 0.3s ease;
+    }
+
+    .hero-title:hover .char {
+      transform: translateY(-8px) rotate(-5deg);
+      color: var(--coral);
+    }
+
+    .hero-title:hover .char:nth-child(even) {
+      transform: translateY(8px) rotate(5deg);
+      color: var(--neon);
+    }
+
+    /* Marquee */
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .marquee-track {
+      animation: marquee 20s linear infinite;
+    }
+
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    /* Floating shapes */
+    @keyframes float1 {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      25% { transform: translate(30px, -20px) rotate(90deg); }
+      50% { transform: translate(-10px, -40px) rotate(180deg); }
+      75% { transform: translate(-30px, -10px) rotate(270deg); }
+    }
+
+    @keyframes float2 {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      33% { transform: translate(-40px, 20px) rotate(120deg); }
+      66% { transform: translate(20px, 30px) rotate(240deg); }
+    }
+
+    @keyframes float3 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(20px, -30px) scale(1.2); }
+    }
+
+    @keyframes spin-slow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes pulse-glow {
+      0%, 100% { opacity: 0.6; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.05); }
+    }
+
+    .float-1 { animation: float1 8s ease-in-out infinite; }
+    .float-2 { animation: float2 10s ease-in-out infinite; }
+    .float-3 { animation: float3 6s ease-in-out infinite; }
+    .spin-slow { animation: spin-slow 20s linear infinite; }
+    .pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
+
+    /* Gallery Items */
+    #galleryGrid { position: relative; }
+    .gallery-item {
+      position: absolute; top: 0; left: 0;
+      border-radius: 18px;
+      background: #0F0F16;
+      border: 1px solid rgba(255,255,255,.09);
+      cursor: none;
+      transform: perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+      transition: transform .4s cubic-bezier(.23,1,.32,1);
+      will-change: transform;
+    }
+    .gallery-item::after {
+      content: ''; position: absolute; inset: -1px; border-radius: 18px; pointer-events: none;
+      box-shadow: 0 0 0 2px var(--c), 0 22px 44px -22px var(--c);
+      opacity: 0; transition: opacity .3s ease;
+    }
+    .gallery-item:hover { z-index: 20; }
+    .gallery-item:hover::after { opacity: 1; }
+    .card-media {
+      position: relative; overflow: hidden; border-radius: 17px 17px 0 0;
+      background: color-mix(in srgb, var(--c) 14%, #0F0F16);
+    }
+    .card-media img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.23,1,.32,1); }
+    .gallery-item:hover .card-media img { transform: scale(1.04); }
+    .card-media .ph {
+      position: absolute; inset: 0; display: grid; place-items: center; padding: 1.5rem; text-align: center;
+      background: repeating-linear-gradient(135deg, transparent 0 14px, color-mix(in srgb, var(--c) 10%, transparent) 14px 16px);
+      font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(1.4rem, 3vw, 2.4rem); color: var(--c);
+    }
+    .card-info {
+      height: var(--cap, 76px); display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 0 1.1rem 0 1.25rem; border-top: 1px solid rgba(255,255,255,.07);
+    }
+    .card-info > div { min-width: 0; }
+    .card-info .t { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.02rem; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .card-info .s { margin-top: 3px; font-size: .72rem; color: rgba(255,255,255,.5); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .card-info .go {
+      flex: none; width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid var(--c); color: var(--c);
+      display: grid; place-items: center; transition: background .25s, color .25s, transform .35s cubic-bezier(.23,1,.32,1);
+    }
+    .gallery-item:hover .go { background: var(--c); color: #0A0A0F; transform: rotate(45deg); }
+    @media (hover: none) { .gallery-item { transform: none !important; } }
+
+    /* Category tags */
+    .cat-tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      transition: transform 0.3s ease;
+    }
+
+    .cat-tag:hover {
+      transform: scale(1.1);
+    }
+
+    /* Filter buttons */
+    .filter-btn {
+      position: relative;
+      padding: 10px 24px;
+      border: 2px solid transparent;
+      border-radius: 999px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      transition: all 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+      overflow: hidden;
+    }
+
+    .filter-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .filter-btn:hover::before {
+      opacity: 1;
+    }
+
+    .filter-btn.active {
+      color: #0A0A0F;
+      transform: scale(1.05);
+    }
+
+    .filter-btn.active:hover {
+      transform: scale(1.08);
+    }
+
+    /* Project Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 10, 15, 0.92);
+      backdrop-filter: blur(20px);
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+
+    .modal-backdrop.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .modal-panel {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.9);
+      z-index: 1001;
+      width: 90vw;
+      max-width: 1000px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .modal-panel.active {
+      opacity: 1;
+      pointer-events: all;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .modal-panel::-webkit-scrollbar { width: 4px; }
+    .modal-panel::-webkit-scrollbar-thumb { background: var(--neon); border-radius: 2px; }
+
+    /* Decorative stripe */
+    .stripe-decoration {
+      background: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 8px,
+        rgba(255,255,255,0.03) 8px,
+        rgba(255,255,255,0.03) 16px
+      );
+    }
+
+    /* Noise overlay */
+    .noise-overlay::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 99998;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    }
+
+    /* Stagger animation */
+    .stagger-in {
+      opacity: 0;
+      translate: 0 40px;
+      transition: opacity 0.7s ease, translate 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .stagger-in.visible { opacity: 1; translate: 0 0; }
+    .gallery-item.stagger-in {
+      transition: opacity 0.7s ease, translate 0.7s cubic-bezier(0.23, 1, 0.32, 1), transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+    }
+
+    /* Glitch text effect on hover */
+    .glitch-hover:hover {
+      animation: glitch 0.3s ease;
+    }
+
+    @keyframes glitch {
+      0% { transform: translate(0); }
+      20% { transform: translate(-2px, 2px); }
+      40% { transform: translate(-2px, -2px); }
+      60% { transform: translate(2px, 2px); }
+      80% { transform: translate(2px, -2px); }
+      100% { transform: translate(0); }
+    }
+
+    /* Color cycle for decorative elements */
+    @keyframes colorCycle {
+      0% { color: var(--neon); }
+      16% { color: var(--coral); }
+      33% { color: var(--electric); }
+      50% { color: var(--sun); }
+      66% { color: var(--cyan); }
+      83% { color: var(--hotpink); }
+      100% { color: var(--neon); }
+    }
+
+    .color-cycle {
+      animation: colorCycle 8s linear infinite;
+    }
+
+    /* About section expand */
+    .about-expand {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .about-expand.open {
+      max-height: 800px;
+    }
+
+    /* Mobile adjustments */
+    @media (max-width: 768px) {
+
+    * { cursor: auto; }
+
+    .custom-cursor,
+    .cursor-dot {
+        display: none;
+    }
+
+    /* Cabecera del modal */
+    .modal-panel .aspect-video{
+        aspect-ratio: 4 / 5;
+        min-height: 340px;
+    }
+
+    .modal-panel .aspect-video img{
+        width:100%;
+        height:100%;
+        object-fit:cover;
+    }
+
+}
+
+    /* Link underline effect */
+    .link-underline {
+      position: relative;
+    }
+
+    .link-underline::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--neon);
+      transition: width 0.3s ease;
+    }
+
+    .link-underline:hover::after {
+      width: 100%;
+    }
+
+    /* Tag pill animation */
+    .tool-tag {
+      display: inline-block;
+      padding: 6px 14px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-family: 'Space Grotesk', sans-serif;
+      transition: all 0.25s ease;
+    }
+
+    .tool-tag:hover {
+      background: var(--neon);
+      color: #0A0A0F;
+      transform: translateY(-2px);
+    }
+  
+@media (max-width:768px){
+#contact a[href^="mailto"]{width:100%;max-width:100%;padding:16px;justify-content:center;text-align:center;font-size:.9rem;white-space:normal;overflow-wrap:anywhere;word-break:break-word;}
+.about-expand.open{max-height:5000px;}
+.modal-panel{width:95vw;max-height:95vh;}
+.modal-panel .grid.grid-cols-2{grid-template-columns:1fr;}
+p,h1,h2,h3,span,a{overflow-wrap:anywhere;}
+html,body{overflow-x:hidden;touch-action:pan-y;}
+}
+
+</style>
+</head>
+<body class="noise-overlay font-space text-white">
+
+  <!-- Custom Cursor -->
+  <div class="custom-cursor" id="cursor"><span class="cursor-ring"></span></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+
+  <!-- ==================== NAVIGATION ==================== -->
+  <nav aria-label="Principal" class="fixed top-0 left-0 w-full z-[900] px-6 md:px-10 py-5 flex items-center justify-between" id="navbar">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-full bg-gradient-to-br from-neon to-electric flex items-center justify-center font-syne font-extrabold text-deepbg text-lg">JV</div>
+      <span class="font-syne font-bold text-sm uppercase tracking-widest hidden sm:block">JUAN D. VILÁ CORTÉS</span>
+    </div>
+    <div class="hidden md:flex items-center gap-8 text-sm font-medium uppercase tracking-wider">
+      <a href="#hero" class="link-underline text-white/70 hover:text-neon transition-colors">Inicio</a>
+      <a href="#gallery" class="link-underline text-white/70 hover:text-neon transition-colors">Trabajos</a>
+      <a href="#moodboards" class="link-underline text-white/70 hover:text-neon transition-colors">Marcas</a>
+      <a href="#about-trigger" class="link-underline text-white/70 hover:text-neon transition-colors">Sobre Mí</a>
+      <a href="#contact" class="link-underline text-white/70 hover:text-neon transition-colors">Contacto</a>
+    </div>
+    <button class="md:hidden text-white" id="mobileMenuBtn">
+      <i data-lucide="menu" class="w-6 h-6"></i>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="fixed inset-0 z-[950] bg-deepbg/98 backdrop-blur-xl flex flex-col items-center justify-center gap-8 transition-all duration-500 opacity-0 pointer-events-none" id="mobileMenu">
+    <button class="absolute top-6 right-6 text-white" id="closeMobileMenu">
+      <i data-lucide="x" class="w-7 h-7"></i>
+    </button>
+    <a href="#hero" class="font-syne text-3xl font-bold text-white hover:text-neon transition-colors mobile-link">Inicio</a>
+    <a href="#gallery" class="font-syne text-3xl font-bold text-white hover:text-coral transition-colors mobile-link">Trabajos</a>
+    <a href="#moodboards" class="font-syne text-3xl font-bold text-white hover:text-neon transition-colors mobile-link">Marcas</a>
+    <a href="#about-trigger" class="font-syne text-3xl font-bold text-white hover:text-sun transition-colors mobile-link">Sobre Mí</a>
+    <a href="#contact" class="font-syne text-3xl font-bold text-white hover:text-electric transition-colors mobile-link">Contacto</a>
+  </div>
+
+  <!-- ==================== PORTADA ==================== -->
+  <main id="contenido">
+  <section id="hero" class="relative min-h-screen overflow-hidden flex flex-col">
+    <div class="absolute top-24 left-[6%] w-24 h-24 rounded-full border-2 border-neon/30 float-1"></div>
+    <div class="absolute top-[38%] right-[30%] w-14 h-14 bg-coral/20 rounded-full float-2"></div>
+    <div class="absolute bottom-40 left-[44%] w-16 h-16 border-2 border-electric/40 rotate-45 float-3"></div>
+    <div class="absolute top-[30%] left-[48%] w-3 h-3 bg-neon rounded-full pulse-glow"></div>
+    <div class="hidden md:block absolute -bottom-6 -right-4 font-archivo text-[20vw] text-white/[0.03] leading-none whitespace-nowrap select-none pointer-events-none">DESIGN</div>
+
+    <div class="relative z-10 flex-1 flex flex-col justify-center px-6 md:px-14 pt-32 md:pt-28 pb-10">
+      <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-[11px] md:text-xs uppercase tracking-[0.25em] text-white/50 mb-6 md:mb-10">
+        <span class="flex items-center gap-3"><i class="block w-10 h-[2px] bg-neon"></i>Portafolio 2026</span>
+        <span>Diseñador gráfico y digital</span>
+        <span class="hidden md:block">Branding · Logotipos · Ilustración</span>
+      </div>
+
+      <div class="relative">
+        <h1 class="hero-title" id="heroTitle">
+          <span class="sr-only">Juan Domingo Vilá Cortés, diseñador gráfico y digital</span>
+          <span aria-hidden="true" class="hl hl-1">Juan D.</span>
+          <span aria-hidden="true" class="hl hl-2">Vilá</span>
+          <span aria-hidden="true" class="hl hl-3">Cortés</span>
+        </h1>
+
+        <svg class="hero-sticker spin-slow w-20 h-20 md:w-44 md:h-44 -top-14 md:-top-4 right-0 md:right-[4%]" viewBox="0 0 200 200" aria-hidden="true">
+          <defs><path id="badgeCircle" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+          <text font-size="15" font-weight="600" fill="#fff" font-family="Space Grotesk, sans-serif"><textPath href="#badgeCircle" textLength="480" lengthAdjust="spacing">BRANDING ✦ LOGOTIPOS ✦ ILUSTRACIÓN ✦ </textPath></text>
+          <circle cx="100" cy="100" r="42" fill="#00FF88"/>
+          <path d="M84 116 L116 84 M92 84 H116 V108" stroke="#0A0A0F" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+
+        <div class="hero-sticker hidden md:flex w-32 h-32 bottom-2 right-[10%] bg-gradient-to-br from-coral to-electric rounded-full items-center justify-center -rotate-12 pulse-glow">
+          <span class="font-syne font-extrabold text-deepbg text-xs uppercase tracking-widest text-center leading-tight">5+ años<br>creando</span>
+        </div>
+      </div>
+
+      <div class="mt-8 md:mt-12 flex flex-col md:flex-row md:items-end md:justify-between gap-8">
+        <p class="text-white/55 text-lg md:text-xl max-w-xl leading-relaxed font-light">
+          Creando experiencias visuales que rompen esquemas. Cada proyecto es una revolución.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="#gallery" class="group inline-flex items-center gap-3 px-7 py-4 bg-neon text-deepbg font-syne font-bold text-sm uppercase tracking-wider rounded-full transition-all duration-300 hover:bg-coral hover:text-white">
+            Ver trabajos
+            <i data-lucide="arrow-down-right" class="w-4 h-4 transition-transform group-hover:rotate-45"></i>
+          </a>
+          <a href="#contact" class="inline-flex items-center gap-3 px-7 py-4 border-2 border-white/20 text-white font-syne font-bold text-sm uppercase tracking-wider rounded-full transition-all duration-300 hover:border-neon hover:text-neon">
+            Hablemos
+          </a>
+        </div>
+      </div>
+    </div>
+
+  <!-- ==================== MARQUEE ==================== -->
+  <div class="relative overflow-hidden py-6 border-y border-white/5" id="marqueeSection">
+    <div class="marquee-track flex items-center whitespace-nowrap gap-8">
+      <span class="font-archivo text-5xl md:text-7xl text-white/10 mx-4">BRANDING</span>
+      <span class="text-neon text-3xl">✦</span>
+      <span class="font-archivo text-5xl md:text-7xl text-white/10 mx-4">ILUSTRACIÓN</span>
+      <span class="text-coral text-3xl">✦</span>
+      <span class="font-archivo text-5xl md:text-7xl text-white/10 mx-4">LOGOTIPOS</span>
+      <span class="text-electric text-3xl">✦</span>
+      <!-- Duplicate for seamless loop -->
+      <span class="font-archivo text-5xl md:text-7xl text-white/10 mx-4">BRANDING</span>
+      <span class="text-neon text-3xl">✦</span>
+      <span class="font-archivo text-5xl md:text-7xl text-white/10 mx-4">ILUSTRACIÓN</span>
+      <span class="text-coral text-3xl">✦</span>
+      <span class="font-archivo text-5xl md:text-7xl text-white/10 mx-4">LOGOTIPOS</span>
+      <span class="text-electric text-3xl">✦</span>
+    </div>
+  </div>
+  </section>
+
+  <!-- ==================== BANNER DE LOGOS (estático, sin interacción) ==================== -->
+  <section id="logos" aria-label="Logos principales" class="relative">
+    <div class="logo-strip">
+      <div class="logo-tile" style="--c:#FFD600"><img src="fotos/caldero1.svg" alt="Oreja de Caldero" draggable="false" loading="lazy" decoding="async"></div>
+      <div class="logo-tile" style="--c:#FF3366"><img src="fotos/logo anden.png" alt="Andén Diseñadores" draggable="false" loading="lazy" decoding="async"></div>
+      <div class="logo-tile fit" style="--c:#00E5FF"><img src="fotos/1.svg" alt="Código Sports" draggable="false" loading="lazy" decoding="async"></div>
+      <div class="logo-tile" style="--c:#7B2FFF"><img src="fotos/narval01.png" alt="Narval" draggable="false" loading="lazy" decoding="async"></div>
+      <div class="logo-tile" style="--c:#FFD600"><img src="fotos/logo2.png" alt="La Orilla Médica" draggable="false" loading="lazy" decoding="async"></div>
+      <div class="logo-tile" style="--c:#FF00A0"><img src="fotos/logo3.png" alt="Circles Of The Self" draggable="false" loading="lazy" decoding="async"></div>
+      <div class="logo-tile fit" style="--c:#00FF88"><img src="fotos/vaiven.png" alt="Vaivén" draggable="false" loading="lazy" decoding="async"></div>
+      <div class="logo-tile fit" style="--c:#7B2FFF"><img src="fotos/flush02.png" alt="FLUSH" draggable="false" loading="lazy" decoding="async"></div>
+    </div>
+  </section>
+
+  <!-- ==================== GALLERY SECTION ==================== -->
+  <section id="gallery" class="relative px-6 md:px-14 lg:px-20 2xl:px-28 py-20 md:py-32">
+    <!-- Decorative elements -->
+    <div class="absolute top-10 right-16 w-40 h-40 border border-electric/10 rounded-full spin-slow pointer-events-none"></div>
+    <div class="absolute bottom-20 left-8 w-24 h-24 border border-coral/10 rounded-full spin-slow pointer-events-none" style="animation-direction: reverse;"></div>
+
+    <!-- Section header -->
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14 stagger-in" data-reveal>
+      <div>
+        <div class="flex items-center gap-3 mb-3">
+          <div class="w-8 h-[2px] bg-coral"></div>
+          <span class="text-coral font-space text-xs uppercase tracking-[0.2em]">Portafolio</span>
+        </div>
+        <h2 class="font-syne text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight">
+            Trabajos<br>
+        <span class="text-2xl md:text-4xl bg-gradient-to-r from-coral via-hotpink to-electric bg-clip-text text-transparent">
+            Seleccionados
+        </span>
+      </h2>
+      </div>
+      <p class="text-white/40 max-w-sm text-sm leading-relaxed">
+        Cada proyecto es una historia visual. Explora, interactúa y descubre el concepto detrás de cada pieza.
+      </p>
+    </div>
+
+    <!-- Filter Buttons -->
+    <div class="flex flex-wrap gap-3 mb-14 md:mb-16" id="filterContainer">
+      <button class="filter-btn active bg-neon text-deepbg" data-filter="all" data-color="neon">
+        Todos
+      </button>
+      <button class="filter-btn bg-white/5 text-white/70 hover:bg-coral hover:text-deepbg" data-filter="branding" data-color="coral">
+        Branding
+      </button>
+      <button class="filter-btn bg-white/5 text-white/70 hover:bg-electric hover:text-white" data-filter="logotipos" data-color="electric">
+        Logotipos
+      </button>
+      <button class="filter-btn bg-white/5 text-white/70 hover:bg-sun hover:text-deepbg" data-filter="ilustracion" data-color="sun">
+        Ilustración
+      </button>
+    </div>
+
+    <!-- Gallery Grid (Asymmetric Masonry) -->
+    <div id="galleryGrid">
+      <!-- Items will be generated by JavaScript -->
+    </div>
+
+    <!-- Load more -->
+    <div class="flex justify-center mt-20">
+      <button class="group inline-flex items-center gap-3 px-8 py-4 border-2 border-white/15 text-white/50 font-syne font-bold text-sm uppercase tracking-wider rounded-full transition-all duration-400 hover:border-neon hover:text-neon hover:bg-neon/5" id="loadMoreBtn">
+        <i data-lucide="plus" class="w-4 h-4"></i>
+        Cargar más proyectos
+      </button>
+    </div>
+  </section>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+    <clipPath id="cp-flame" clipPathUnits="objectBoundingBox"><path d="M.5 0C.58 .16 .78 .22 .76 .4C.74 .5 .9 .56 .88 .7C.86 .89 .68 1 .5 1C.3 1 .12 .89 .12 .7C.12 .57 .26 .5 .28 .39C.3 .26 .44 .2 .5 0Z"/></clipPath>
+    <clipPath id="cp-sole" clipPathUnits="objectBoundingBox"><path d="M.5 0C.8 0 .95 .15 .92 .38C.9 .55 .8 .62 .78 .78C.76 .92 .68 1 .5 1C.32 1 .24 .92 .22 .78C.2 .62 .1 .55 .08 .38C.05 .15 .2 0 .5 0Z"/></clipPath>
+    <clipPath id="cp-flag" clipPathUnits="objectBoundingBox"><path d="M0 .06Q.25 -.06 .5 .06T1 .06V.86Q.75 .98 .5 .86T0 .86Z"/></clipPath>
+    <clipPath id="cp-pot" clipPathUnits="objectBoundingBox"><path d="M.12 .2H.88C.88 .78 .72 1 .5 1C.28 1 .12 .78 .12 .2Z M0 .28C0 .16 .12 .16 .12 .28V.42C.12 .54 0 .54 0 .42Z M.88 .28C.88 .16 1 .16 1 .28V.42C1 .54 .88 .54 .88 .42Z"/></clipPath>
+    <symbol id="s-flame" viewBox="0 0 100 140"><path d="M50 0C58 22 78 31 76 56C74 70 90 78 88 98C86 124 68 140 50 140C30 140 12 124 12 98C12 80 26 70 28 54C30 36 44 28 50 0Z"/></symbol>
+  </defs></svg>
+  <!-- ============ MOOD BOARD 01 · OREJA DE CALDERO ============ -->
+  <section class="mb" id="moodboards" aria-label="Mood board Oreja de Caldero" style="--bg:#FFFF93;--ink:#520E00;--a:#2A8FE6;--b:#520E00;--c:#FFFFFF;--r:22px">
+    <div class="t mbt bga" style="--g:1/1/3/6;--ms:2;--mh:230px;color:#fff">
+      <small>Mood board 01 / 04</small>
+      <h2 style="font-family:'Fredoka',sans-serif;font-weight:700">Oreja de<br>Caldero</h2>
+    </div>
+    <div class="t ph shp" style="--g:1/6/5/9;--ar:1/1;--ms:2;--mh:260px;--pc:var(--b);clip-path:url(#cp-pot);border-radius:0"><span>Foto · menaje</span></div>
+    <div class="t" style="--g:1/9/3/13;--ms:2;--mh:150px"><div class="sws round">
+      <div style="background:#FFFF93;color:#520E00;box-shadow:inset 0 0 0 3px #fff">#FFFF93</div>
+      <div style="background:#520E00;color:#fff">#520E00</div>
+      <div style="background:#fff;color:#520E00;box-shadow:inset 0 0 0 3px #2A8FE6">#FFFFFF</div>
+      <div style="background:#2A8FE6;color:#fff">#2A8FE6</div>
+    </div></div>
+    <div class="t p-rings" style="--g:3/9/5/13;--ms:1;--mh:190px"></div>
+    <div class="t ph" style="--g:3/1/7/4;--ms:1;--mh:190px;--pc:var(--a);clip-path:circle(closest-side at 50% 50%);border-radius:0"><span>Foto · mote de queso</span></div>
+    <div class="t bgc ty" style="--g:3/4/5/6;--ms:2;--mh:150px">
+      <b style="font-family:'Fredoka',sans-serif;font-weight:700">Aa</b><small>Fredoka · amable y robusta</small>
+    </div>
+    <div class="t bgw" style="--g:5/4/7/9;--ms:2;--mh:200px;border:2px solid var(--ink)">
+      <svg class="fill" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <path d="M60 86H260C260 152 222 186 160 186C98 186 60 152 60 86Z" fill="#2A8FE6"/>
+        <rect x="50" y="72" width="220" height="18" rx="9" fill="#520E00"/>
+        <path d="M58 104C30 98 26 132 56 138M262 104C290 98 294 132 264 138" stroke="#520E00" stroke-width="12" fill="none" stroke-linecap="round"/>
+        <path d="M118 58C106 42 134 36 122 16M160 58C148 42 176 36 164 16M202 58C190 42 218 36 206 16" stroke="#520E00" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <circle cx="130" cy="130" r="14" fill="#FFFFFF"/><circle cx="168" cy="144" r="11" fill="#FFFF93"/><circle cx="200" cy="124" r="9" fill="#FFFFFF"/>
+      </svg>
+    </div>
+    <div class="t ph" style="--g:5/9/7/13;--mh:200px;--ms:2;--pc:var(--b);border-radius:999px"><span>Foto · gastronomía caribe</span></div>
+  </section>
+  <!-- ============ MOOD BOARD 02 · ANDÉN ============ -->
+  <section class="mb" aria-label="Mood board Andén" style="--bg:#FFFFFF;--ink:#006E7F;--a:#F41300;--b:#14C97D;--c:#F8CB30;--y:#F8CB30;--s:#14C97D;--r:4px">
+    <div class="t mbt bgi" style="--g:1/1/3/7;--ms:2;--mh:230px;color:#FFDE94">
+      <small>Mood board 02 / 04</small>
+      <h2 style="font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:clamp(2.3rem,6vw,8rem);text-transform:uppercase;letter-spacing:.01em">Andén<br><span style="color:#F8CB30">diseñadores</span></h2>
+    </div>
+    <div class="t ph shp" style="--g:1/7/5/10;--ar:3/4;--ms:2;--mh:260px;--pc:var(--a);clip-path:url(#cp-sole);border-radius:0"><span>Foto · chancleta</span></div>
+    <div class="t p-hazard" style="--g:1/10/2/13;--ms:2;--mh:56px"></div>
+    <div class="t" style="--g:2/10/4/13;--ms:1;--mh:230px"><div class="sws col">
+      <div style="background:#F41300;color:#fff"><span>#F41300</span><span>Rojo</span></div>
+      <div style="background:#F04F07;color:#fff"><span>#F04F07</span><span>Naranja</span></div>
+      <div style="background:#F8CB30;color:#006E7F"><span>#F8CB30</span><span>Amarillo</span></div>
+      <div style="background:#006E7F;color:#FFDE94"><span>#006E7F</span><span>Teal</span></div>
+    </div></div>
+    <div class="t p-feet" style="--g:4/10/7/13;--ms:1;--mh:230px"></div>
+    <div class="t ph" style="--g:3/1/7/5;--ms:2;--mh:240px;--pc:var(--b);clip-path:polygon(0 0,100% 6%,100% 100%,0 94%);border-radius:0"><span>Foto · espacio público</span></div>
+    <div class="t bga ty" style="--g:3/5/5/7;--ms:2;--mh:150px;color:#F8CB30">
+      <b style="font-family:'Big Shoulders Display',sans-serif;font-weight:900">Aa</b><small>Angular y rígida</small>
+    </div>
+    <div class="t bgi" style="--g:5/5/7/10;--ms:2;--mh:190px">
+      <svg class="fill" viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect y="112" width="400" height="48" fill="#B2272A"/><rect y="104" width="400" height="10" fill="#FFDE94"/>
+        <g fill="#F41300"><path transform="translate(70 18) rotate(-14) scale(.5)" d="M50 0C80 0 95 22 92 57C90 82 80 93 78 117C76 138 68 150 50 150C32 150 24 138 22 117C20 93 10 82 8 57C5 22 20 0 50 0Z"/></g>
+        <g fill="#14C97D"><path transform="translate(190 28) rotate(10) scale(.46)" d="M50 0C80 0 95 22 92 57C90 82 80 93 78 117C76 138 68 150 50 150C32 150 24 138 22 117C20 93 10 82 8 57C5 22 20 0 50 0Z"/></g>
+        <g fill="#F8CB30"><path transform="translate(300 14) rotate(-6) scale(.52)" d="M50 0C80 0 95 22 92 57C90 82 80 93 78 117C76 138 68 150 50 150C32 150 24 138 22 117C20 93 10 82 8 57C5 22 20 0 50 0Z"/></g>
+        <g stroke="#006E7F" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(70 18) rotate(-14) scale(.5)" d="M32 60L50 36L68 60" stroke-width="9"/><path transform="translate(190 28) rotate(10) scale(.46)" d="M32 60L50 36L68 60" stroke-width="9"/><path transform="translate(300 14) rotate(-6) scale(.52)" d="M32 60L50 36L68 60" stroke-width="9"/></g>
+      </svg>
+    </div>
+  </section>
+  <!-- ============ MOOD BOARD 03 · CAÑAÑA ============ -->
+  <section class="mb" aria-label="Mood board Cañaña" style="--bg:#5C0A0A;--ink:#F2B705;--a:#F2B705;--b:#5C0A0A;--c:#FFF3D6;--r:26px">
+    <div class="t mbt bga" style="--g:1/1/3/8;--ms:2;--mh:230px;color:#5C0A0A">
+      <small>Mood board 03 / 04</small>
+      <h2 style="font-family:'Alfa Slab One',serif;font-size:clamp(3rem,8.4vw,9.4rem)">CAÑAÑA</h2>
+    </div>
+    <div class="t ph shp" style="--g:1/8/6/11;--ar:3/4;--ms:2;--mh:300px;--pc:var(--a);clip-path:url(#cp-flame);border-radius:0"><span>Foto · llama</span></div>
+    <div class="t" style="--g:1/11/3/13;--ms:1;--mh:200px"><div class="sws col">
+      <div style="background:#F2B705;color:#5C0A0A"><span>#F2B705</span><span>Mostaza</span></div>
+      <div style="background:#FFF3D6;color:#5C0A0A"><span>#FFF3D6</span><span>Crema</span></div>
+    </div></div>
+    <div class="t p-arch" style="--g:3/11/7/13;--ms:1;--mh:200px"></div>
+    <div class="t ph" style="--g:3/1/7/4;--ms:2;--mh:260px;--pc:var(--a);border-radius:999px 999px 0 0"><span>Foto · arco</span></div>
+    <div class="t bgc ty" style="--g:3/4/5/8;--ms:2;--mh:150px;color:#5C0A0A">
+      <b style="font-family:'Alfa Slab One',serif">Aa</b><small>Slab robusta · cercanía y fuerza</small>
+    </div>
+    <div class="t bga" style="--g:5/4/7/8;--ms:2;--mh:200px">
+      <svg class="fill" viewBox="0 0 200 140" preserveAspectRatio="xMidYMax meet" aria-hidden="true" fill="#5C0A0A">
+        <use href="#s-flame" x="20" y="40" width="50" height="70"/><use href="#s-flame" x="70" y="4" width="70" height="98"/><use href="#s-flame" x="140" y="44" width="42" height="58"/>
+      </svg>
+    </div>
+    <div class="t bgi" style="--g:6/8/7/11;--ms:2;--mh:70px;background:#F2B705;color:#5C0A0A;border-radius:999px">
+      <div class="marq" style="font-family:'Alfa Slab One',serif"><span>meterle caña ✦</span><span>meterle caña ✦</span><span>meterle caña ✦</span></div>
+    </div>
+  </section>
+  <!-- ============ MOOD BOARD 04 · CÓDIGO SPORTS ============ -->
+  <section class="mb" aria-label="Mood board Código Sports" style="--bg:#1B1C1F;--ink:#fff;--a:#E10600;--b:#2C2E33;--c:#C9CCD1;--r:0px">
+    <div class="t mbt" style="--g:1/1/3/6;--ms:2;--mh:230px;background:#fff;color:#111">
+      <small>Mood board 04 / 04</small>
+      <div><h2 style="font-family:'Abril Fatface',serif;font-weight:400">CÓDIGO<br>SPORTS</h2><div style="height:10px;background:#E10600;margin-top:10px"></div></div>
+    </div>
+    <div class="t ph shp" style="--g:1/6/5/10;--ar:4/3;--ms:2;--mh:260px;--pc:var(--a);clip-path:url(#cp-flag);border-radius:0"><span>Foto · bandera</span></div>
+    <div class="t p-check" style="--g:1/10/3/13;--ms:1;--mh:190px"></div>
+    <div class="t" style="--g:3/10/5/13;--ms:1;--mh:190px"><div class="sws">
+      <div style="background:#E10600;color:#fff;align-items:flex-end">#E10600</div>
+      <div style="background:#2C2E33;color:#fff">#2C2E33</div>
+      <div style="background:#C9CCD1;color:#111">#C9CCD1</div>
+      <div style="background:#fff;color:#111">#FFF</div>
+    </div></div>
+    <div class="t bgb" style="--g:5/10/7/13;--mh:170px">
+      <svg class="fill" viewBox="0 0 300 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <g transform="translate(50 60)"><circle r="36" fill="#fff"/><polygon points="0,-14 13,-4 8,12 -8,12 -13,-4" fill="#111"/><path d="M0 -14V-34M13 -4L32 -12M8 12L20 28M-8 12L-20 28M-13 -4L-32 -12" stroke="#111" stroke-width="4"/></g>
+        <g transform="translate(150 60)" fill="none" stroke="#C9CCD1" stroke-width="5"><circle r="36"/><circle r="6" fill="#C9CCD1"/><path d="M0 -36V36M-36 0H36M-25 -25L25 25M25 -25L-25 25" stroke-width="2.5"/></g>
+        <g transform="translate(222 30)"><rect width="56" height="60" fill="#fff"/><path d="M0 0H14V15H0ZM28 0H42V15H28ZM14 15H28V30H14ZM42 15H56V30H42ZM0 30H14V45H0ZM28 30H42V45H28ZM14 45H28V60H14ZM42 45H56V60H42Z" fill="#111"/><rect x="-5" y="0" width="5" height="100" fill="#E10600"/></g>
+      </svg>
+    </div>
+    <div class="t ph" style="--g:3/1/7/4;--ms:1;--mh:190px;--pc:var(--c);clip-path:circle(closest-side at 50% 50%);border-radius:0"><span>Foto · fútbol</span></div>
+    <div class="t ty" style="--g:3/4/5/6;--ms:1;--mh:190px;background:#fff;color:#111">
+      <b style="font-family:'Abril Fatface',serif">Aa</b><small>Serif contrastada</small>
+    </div>
+    <div class="t bga" style="--g:5/4/7/10;--ms:2;--mh:190px;color:#fff;display:flex;flex-direction:column;justify-content:center;padding:0 clamp(14px,2.2vw,32px);gap:2px">
+      <div style="font-family:'Abril Fatface',serif;font-size:clamp(1.6rem,3.4vw,3.8rem);line-height:1">Fútbol</div>
+      <div style="font-family:'Abril Fatface',serif;font-size:clamp(1.6rem,3.4vw,3.8rem);line-height:1">Fórmula 1</div>
+      <div style="font-family:'Abril Fatface',serif;font-size:clamp(1.6rem,3.4vw,3.8rem);line-height:1">Ciclismo</div>
+    </div>
+  </section>
+
+  <!-- ==================== ABOUT EXPAND SECTION ==================== -->
+  <section class="relative px-6 md:px-16 py-6" id="about-trigger">
+    <button class="w-full group" id="aboutToggle">
+      <div class="flex items-center justify-between py-8 border-t border-b border-white/10 transition-colors group-hover:border-neon/30">
+        <div class="flex items-center gap-4">
+          <span class="text-neon font-space text-xs uppercase tracking-[0.2em]">01</span>
+          <h2 class="font-syne text-3xl md:text-5xl lg:text-6xl font-extrabold">Sobre Mí</h2>
+        </div>
+        <div class="w-12 h-12 rounded-full border-2 border-white/20 flex items-center justify-center transition-all group-hover:border-neon group-hover:bg-neon group-hover:text-deepbg" id="aboutIcon">
+          <i data-lucide="plus" class="w-5 h-5 transition-transform duration-500" id="aboutPlusIcon"></i>
+        </div>
+      </div>
+    </button>
+
+    <div class="about-expand" id="aboutContent">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 py-12 px-2">
+        <div class="relative aspect-[4/5] rounded-2xl overflow-hidden max-w-md">
+          <img src="fotos/juan.png" alt="Retrato de Juan Domingo Vilá Cortés, diseñador gráfico y digital" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-deepbg/60 to-transparent"></div>
+          <div class="absolute bottom-6 left-6">
+            <span class="font-syne text-2xl font-bold">Juan Domingo Vilá Cortés</span>
+            <p class="text-white/50 text-sm">Santa Marta, Colombia</p>
+          </div>
+        </div>
+        <div class="flex flex-col justify-center gap-6">
+          <p class="text-white/60 text-lg leading-relaxed">
+            Soy diseñador digital y creativo con más de cinco años de experiencia construyendo identidades visuales estratégicas y cohesivas. Mi enfoque fusiona el diseño de marca con la producción audiovisual, la fotografía y la generación de contenido para diversos entornos digitales. Integro habilidades técnicas en animación y desarrollo web para narrar historias visuales potentes en proyectos con impacto internacional. Busco transformar conceptos en experiencias memorables mediante una visión creativa que potencia el posicionamiento de marca en el mercado actual.
+          </p>
+          <p class="text-white/60 text-lg leading-relaxed">
+            He colaborado con marcas y proyectos internacionales como Cine Qua Non Lab, Tákim y el fondo IBERESCENA, desarrollando identidades visuales estratégicas que trascienden lo convencional. Mi enfoque integra diseño conceptual, fotografía y producción audiovisual para transformar cada pieza en una experiencia visual memorable y funcional.
+
+          </p>
+          <div class="flex flex-wrap gap-2 mt-2">
+            <span class="tool-tag">Illustrator</span>
+            <span class="tool-tag">Photoshop</span>
+            <span class="tool-tag">Lightroom</span>
+            <span class="tool-tag">Sketchbook</span>
+            <span class="tool-tag">Visual Studio Code</span>
+            <span class="tool-tag">Stop Motion Studio</span>
+            <span class="tool-tag">Wondershare Filmora</span>
+          </div>
+          <div class="flex items-center gap-6 mt-4">
+            <a href="#contact" class="inline-flex items-center gap-2 text-neon font-syne font-bold text-sm uppercase tracking-wider hover:gap-4 transition-all">
+              Contactar <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+            <a href="fotos/Juan Domingo Vilá Cortés HV 2026.pdf" target="_blank" class="inline-flex items-center gap-2 text-white/40 font-space text-sm hover:text-coral transition-colors">
+              Descargar CV <i data-lucide="download" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACT SECTION ==================== -->
+  <section id="contact" class="relative px-6 md:px-16 py-20 md:py-32 overflow-hidden">
+    <!-- Big background text -->
+    <div class="absolute inset-0 flex items-center justify-center pointer-events-none select-none">
+      <span class="font-archivo text-[20vw] text-white/[0.02] whitespace-nowrap">A DARLE</span>
+    </div>
+
+    <div class="relative z-10 max-w-4xl mx-auto text-center">
+      <div class="flex items-center justify-center gap-3 mb-4">
+        <div class="w-8 h-[2px] bg-electric"></div>
+        <span class="text-electric font-space text-xs uppercase tracking-[0.2em]">Contacto</span>
+        <div class="w-8 h-[2px] bg-electric"></div>
+      </div>
+
+      <h2 class="font-syne text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold mb-6">
+        ¿Tienes un<br>
+        <span class="bg-gradient-to-r from-electric via-hotpink to-coral bg-clip-text text-transparent">proyecto en mente?</span>
+      </h2>
+
+      <p class="text-white/40 text-lg mb-10 max-w-lg mx-auto">
+        Me encanta escuchar ideas locas. Si buscas alguien que rompa las reglas del diseño, hablemos.
+      </p>
+
+      <a href="mailto:juandonei14@hotmail.com" class="group inline-flex items-center gap-4 px-10 py-5 bg-gradient-to-r from-electric to-hotpink text-white font-syne font-bold text-base uppercase tracking-wider rounded-full transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-electric/30">
+        <i data-lucide="mail" class="w-5 h-5"></i>
+        juandonei14@hotmail.com
+      </a>
+
+      <div class="flex items-center justify-center gap-6 mt-12">
+        <a href="#" class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-white/40 hover:border-neon hover:text-neon hover:bg-neon/5 transition-all">
+          <i data-lucide="instagram" class="w-5 h-5"></i>
+        </a>
+        <a href="#" class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-white/40 hover:border-coral hover:text-coral hover:bg-coral/5 transition-all">
+          <i data-lucide="dribbble" class="w-5 h-5"></i>
+        </a>
+        <a href="#" class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-white/40 hover:border-electric hover:text-electric hover:bg-electric/5 transition-all">
+          <i data-lucide="linkedin" class="w-5 h-5"></i>
+        </a>
+        <a href="#" class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-white/40 hover:border-sun hover:text-sun hover:bg-sun/5 transition-all">
+          <i data-lucide="twitter" class="w-5 h-5"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  </main>
+
+  <footer class="border-t border-white/5 px-6 md:px-16 py-8">
+    <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-neon to-electric flex items-center justify-center font-syne font-extrabold text-deepbg text-xs">JV</div>
+        <span class="text-white/30 text-sm">© 2026 Juan Domingo Vilá Cortés. Todos los derechos reservados.</span>
+      </div>
+      <div class="flex items-center gap-2 text-white/20 text-sm">
+        <span>Hecho con</span>
+        <i data-lucide="heart" class="w-4 h-4 text-coral"></i>
+        <span>y mucha creatividad</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== PROJECT MODAL ==================== -->
+  <div class="modal-backdrop" id="modalBackdrop"></div>
+  <div class="modal-panel bg-deepbg border border-white/10" id="modalPanel">
+    <div id="modalContent">
+      <!-- Dynamic content -->
+    </div>
+  </div>
+
+  <!-- ==================== SCRIPTS ==================== -->
+  <script>
+    function safeIcons() { try { if (window.lucide) window.lucide.createIcons(); } catch (e) {} }
+
+    // ===========================
+    // PROJECT DATA
+    // ===========================
+    const projects = [
+      {
+        id: 1,
+        title: "Andén Diseñadores",
+        subtitle: "Co-diseñado con Santiago Sanjuan",
+        category: "branding",
+        colorName: "coral",
+        image: "fotos/logo anden.png",
+        images: [
+          "fotos/anden01.png",
+          "fotos/anden07.png",
+          "fotos/anden03.png",
+        ],
+        description: "Desarrollo de la identidad corporativa para un colectivo de diseño enfocado en la creación de mobiliario público centrado en el usuario, con especial énfasis en los contextos costeros y urbanos de la región Caribe. El diseño buscaba reflejar una propuesta humana y pertinente que respondiera a las necesidades reales de habitar y recorrer el espacio público en ciudades como Santa Marta.",
+        concept: "La identidad se fundamenta en la chancleta como elemento central, un objeto cotidiano profundamente arraigado en la cultura local que simboliza cercanía e informalidad,. Al integrarse con el concepto del andén como superficie de tránsito, la marca comunica que el diseño nace desde los pies de las personas, estableciendo una relación directa entre el cuerpo, el objeto y el territorio a través de un equilibrio visual entre la fluidez de las formas orgánicas y la solidez de una tipografía angular y rígida.",
+        tools: ["Illustrator", "Lightroom", "Sketchbook"],
+        tags: ["Branding", "Imagotipos", "Identidad Visual"],
+        mobileHero: "fotos/1.png",
+        year: "2026",
+        pdf: "fotos/manual anden.pdf",
+        size: "large", // grid span
+        rotation: -1.5
+      },
+      {
+        id: 16,
+        title: "Ñapa",
+        subtitle: "Creación de marca, co-diseñado con Santiago Sanjuan",
+        category: "branding",
+        colorName: "coral",
+        image: "",
+        images: [],
+        description: "Creación de marca para Ñapa, un software de fidelización tipo membresía desarrollado por la agencia Cañaña para ayudar a dueños de barberías y salones de belleza de Santa Marta a registrar visitas, conocer mejor a sus clientes y construir relaciones que duren más allá de cada servicio. El proyecto abarca el naming, el imagotipo, el logotipo y sus versiones, la paleta, las tipografías, los elementos gráficos y el estilo fotográfico, además de la landing page y la app de demostración.",
+        concept: "El imagotipo fusiona un rayo, símbolo de poder, ímpetu y efecto transformador, con un peine, elemento que comparten barberías y salones, usando el espacio negativo y la ley de cierre de la gestalt para crear una forma nueva: el rayopeine. Los bordes rectos del rayo contrastan con los curvos del peine dentro de un rectángulo rojo, y los dientes del peine se repiten de manera sutil en la tipografía del logotipo. El nombre alude a la ñapa, ese valor adicional que hace una experiencia mejor de lo esperado, y la paleta de rojo y azul, suavizada con beige y acentuada con naranja, remite a la barbería tradicional sin caer en lo obvio.",
+        tools: ["HTML, CSS y JavaScript", "Google Sheets", "Apps Script", "GitHub"],
+        tags: ["Branding", "Imagotipo", "Kit de Marca", "Software"],
+        mobileHero: "",
+        year: "2026",
+        size: "large"
+      },
+      {
+        id: 15,
+        title: "Cañaña",
+        subtitle: "Creación de marca e identidad visual",
+        category: "branding",
+        colorName: "sun",
+        image: "",
+        images: [],
+        description: "Desarrollo de la identidad visual de Cañaña, una agencia de diseño que nace para meterle caña a las ideas y modelos de negocio del sector empresarial colombiano, desde el puestico de la esquina hasta la tienda más grande del barrio. La marca parte de una palabra callejera que simboliza perrenque y busca impulsar con la misma energía a los emprendimientos de a pie. El sistema incluye imagotipo, logotipo, versiones responsive y monocromáticas, paleta cromática y tipografías.",
+        concept: "El imagotipo fusiona la letra N con una llama de fuego en una sola masa visual, con puntas irregulares y curvas arriba y una base más geométrica de patas ligeramente abiertas; la llama pequeña que se desprende hace de virguilla de la Ñ. Ese motivo se repite en las dos N del logotipo, con una tipografía redondeada y robusta que evoca calidez y cercanía, y una paleta de mostaza radiante sobre fondo burdeos que sostiene un contraste fuerte en cualquier soporte.",
+        tools: [],
+        tags: ["Branding", "Imagotipo", "Logotipo", "Identidad Visual"],
+        mobileHero: "",
+        year: "2026",
+        size: "wide"
+      },
+      {
+        id: 2,
+        title: "Narval",
+        subtitle: "Diseño de Logotipo",
+        category: "logotipos",
+        colorName: "electric",
+        image: "fotos/narval01.png",
+        images: [
+          "fotos/narval03.png",
+          "fotos/narval.png",
+          "fotos/narval04.png"
+        ],
+        description: "Narval nace como imagotipo de una agencia de diseñadores gráficos cuya intención era demostrar que el diseño de marca no debe ser un territorio exclusivo de especialistas, sino una herramienta capaz de conectar ideas, personas y proyectos a través de un lenguaje visual cercano.",
+        concept: "Inspirado en la singularidad del narval, este proyecto propone una identidad con una tipografía dura y disruptiva, colores contrastantes y una imagen sumamente recordable, un punto de encuentro entre la exploración creativa y la comunicación visual.",
+        tools: ["Canva", "Photoshop", "Illustrator"],
+        tags: ["Editorial", "Tipografía", "Logotipo"],
+        year: "2024",
+        size: "medium",
+        rotation: 1
+      },
+      {
+        id: 3,
+        title: "Aguamarina",
+        subtitle: "Ilustraciones",
+        category: "ilustracion",
+        colorName: "neon",
+        image: "fotos/34.png",
+        images: [
+          "fotos/foto32.png",
+          "fotos/35.png",
+          "fotos/47.png",
+        ],
+        description: "Serie de ilustraciones digitales para la escuela Aguamarina Taller Creativo, un espacio virtual de enseñanza de las artes, la danza y la música para la primera infancia, cuyo concepto giró entorno también al trabajo de programación de la página web y una identidad dulce con colores pastel y figuras poco complejas que representasen la naturalidad del diseño pensado desde y para la niñez.",
+        concept: "Los instrumentos autóctonos, la diversidad cultural y la infancia plasmada desde su recocijo cotidiano: alegría, música y colores repartidos con esmero y armonía, buscando siempre el equilibrio entre la suavidad y la claridad.",
+        tools: ["Sketchbook", "Illustrator"],
+        tags: ["Ilustración"],
+        mobileHero: "fotos/2.png",
+        year: "2021-2023",
+        size: "small",
+        rotation: -2
+      },
+      {
+        id: 4,
+        title: "La Orilla Médica",
+        subtitle: "Logotipo",
+        category: "logotipos",
+        colorName: "sun",
+        image: "fotos/logo2.png",
+        images: [
+          "fotos/orilla03.png",
+          "fotos/orilla10.png",
+          "fotos/orilla01.png"
+        ],
+        description: "Diseño de un imagotipo para un centro médico de atención a primeros auxilios para la playa de Bello Horizonte en Santa Marta, enmarcada en la atención directa al usuario y la prevención contra picaduras de animales marinos.",
+        concept: "Busqué un diseño visual muy directo: tanto en la concepción del nombre como de la imagen, la idea era buscar cercanía con el usuario en un contexto médico, de forma que surgiese la divergencia entre la creatividad de la orilla y la claridad de la medicina, envueltos en una tipografía robusta y comprensible, y con colores contrastantes que hiciesen parte de la paleta de Andén.",
+        tools: ["Illustrator", "Sketchbook", "Photoshop"],
+        tags: ["Logotipo", "Tipografía", "Iconografía"],
+        mobileHero: "fotos/3.png",
+        year: "2026",
+        size: "medium",
+        rotation: 0.5
+      },
+      {
+        id: 5,
+        title: "Código Sports",
+        subtitle: "Logotipo",
+        category: "logotipos",
+        colorName: "cyan",
+        image: "fotos/1.svg",
+        images: [
+          "fotos/bannercodigosports.png",
+          "fotos/logoprincipal.png",
+          "fotos/4.svg",
+          "fotos/2.svg",
+          "fotos/3.svg"
+        ],
+        description: "Diseño de logotipo e identidad colorimétrica para un canal de análisis deportivo colombiano enfocado en el fútbol, Fórmula 1 y ciclismo. Nacido de los preceptos en el nicho, Código Sports se planteó como una alternativa al periodismo convencional partiendo de historias atemporales disponibles para el conocimiento de toda la población.",
+        concept: "Desde la simplificación de la bandera en el responsive, pasando por las serifas de la letra y el contraste del gris con el vistoso rojo inferior, la idea de este logo era capturar inmediatamente la atención del usuario y generar recordación con una estructura visual poco compleja pero con suficiente iconicidad, principalmente en la bandera con las iniciales, en un entorno saturado de logos deportivos.",
+        tools: ["Illustrator", "Sketchbook", "Canva"],
+        tags: ["Logotipo", "Logo Responsive", "Tipografía"],
+        year: "2025",
+        size: "small",
+        rotation: 1.5
+      },
+      {
+        id: 6,
+        title: "Circles Of The Self",
+        subtitle: "Rediseño de Imagen",
+        category: "branding",
+        colorName: "hotpink",
+        image: "fotos/logo3.png",
+        images: [
+          "fotos/circles07.png",
+          "fotos/circles1.png",
+          "fotos/circles3.png",
+          "fotos/circlesdef.png",
+          "fotos/circles2.png",
+        ],
+        description: "Circles of the Self es un curso online e interactivo que utiliza mandalas, formas y color como herramientas terapéuticas para la autoexploración y el bienestar emocional dentro de la rama de la musicoterapia. Es parte del repertorio de la escuela de musicoterapia Tákim, la cual me buscó para rediseñar el logo de este curso, el cual llevaba muchos años sin cambios y necesitaba una revitalización junto con un manual de marca.",
+        concept: "Al principio propuse varios conceptos muy diferentes, pero prevaleció éste imagotipo, con ideas reconstruidas del anterior, donde se añadió la texturización de pintura al logo y se creó desde cero una identidad mucho más sólida: paleta de colores cálidos, elementos de marca y un concepto de marca más escalable que buscaba no la recordación del usuario nuevo, sino la apropiación de los pacientes y alumnos de la escuela de una imagen de marca que transmitiese serenidad, confianza y creatividad a través de la pintura, la forma del mandala deconstruido eliminando por completo la simetría y buscando la disgregación del orden por un concepto mayor de fluidez. La disposición radial y los colores pastel también fueron complementos para unificar este trabajo excelso de diseño y arte.",
+        tools: ["Illustrator", "Sktechbook"],
+        tags: ["Branding", "Rediseño Imagotipos", "Identidad Visual"],
+        mobileHero: "fotos/4.png",
+        year: "2025",
+        pdf: "fotos/manual_circles.pdf",
+        size: "large",
+        rotation: -0.5
+      },
+      {
+        id: 7,
+        title: "Ilustración Vectorial",
+        subtitle: "Con Illustrator",
+        category: "ilustracion",
+        colorName: "coral",
+        image: "fotos/cavernicola2.png",
+        images: [
+          "fotos/cavernicola3.jpg",
+          "fotos/gallo.png",
+          "fotos/pato.png"
+        ],
+        description: "Serie de trabajos de ilustración haciendo uso de vectores en Adobe Illustrator, que buscaban conceptualizar personajes de marca o de animación a través de figuras simples replicables, dando profundidad y detalles por medio de la simplificación gráfica.",
+        concept: "Los vectores pueden usarse más allá de ser una herramienta para diseñar logos; son una forma de arte que, si bien complejiza algunos procesos que podrían resolverse de manera más sencilla con un trazo a mano, ofrece un campo inmenso de posibilidades gráficas, donde cada forma puede transfigurarse y dar lugar a piezas visuales capaces de habitar tanto el mundo del arte como el del branding.",
+        tools: ["Illustrator","Sketchbook", "Photoshop"],
+        tags: ["Ilustración", "Personajes", "Arte Vectorial"],
+        year: "2025",
+        size: "medium",
+        rotation: 2
+      },
+      {
+        id: 8,
+        title: "Vaivén",
+        subtitle: "Diseño de Logotipo",
+        category: "logotipos",
+        colorName: "neon",
+        image: "fotos/vaiven.png",
+        images: [
+          "fotos/vaiven.png",
+          "fotos/vaiven3.png",
+          "fotos/vaiven10.jpg"
+        ],
+        description: "Diseño de un imagotipo para un centro recreativo concebido como un punto de mobiliario público con carácter lúdico y énfasis en el agua. En el marco de un proyecto que también incluyó el diseño industrial del mobiliario, se nos encomendó la conceptualización de un espacio capaz de integrar la diversión del juego, la conciencia sobre la importancia del agua y la utilidad dentro del entorno samario, articulando estos elementos en una propuesta visual y funcional coherente.",
+        concept: "La simplicidad fue un principio fundamental durante el proceso de diseño. A partir de un rectángulo de bordes redondeados busqué universalizar la imagen del logo, construyendo una propuesta gráfica clara y accesible. Con esa misma geometría resolví tanto la representación de un columpio, ubicado a la izquierda y reducido a su forma más esencial, como el diseño de una tipografía suave, robusta y amigable que reforzara el carácter lúdico del proyecto. La paleta cromática retomó los tonos azules característicos de Andén, en relación con la temática del agua, aunque evitando una asociación excesivamente literal. Mi intención no fue desarrollar un logo —ni siquiera un nombre— que remitiera de manera inmediata a este elemento, sino alejarme de la obviedad para explorar el concepto del balanceo como eje central de la propuesta. El movimiento del columpio se convirtió así en la idea rectora de un espacio concebido para entretener, refrescar y divertir, integrando estos valores en una identidad visual sencilla, coherente y cargada de significado. Ilustración original de Santiago Sanjuan.",
+        tools: ["Illustrator", "Photoshop"],
+        tags: ["Logotipo", "Tipografía"],
+        mobileHero: "fotos/5.png",
+        year: "2026",
+        size: "wide",
+        rotation: -1                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               
+      },
+      {
+        id: 9,
+        title: "Tákim",
+        subtitle: "Rediseño de Imagen e Identidad Visual",
+        category: "branding",
+        image: "fotos/takim1.png",
+        images: [
+          "fotos/takim2.png",
+          "fotos/takim3.png",
+          "fotos/takim4.png",
+          "fotos/takim5.png",
+          "fotos/takim6.png",
+        ],
+        description: "Tákim es una escuela de musicoterapia dedicada a la formación profesional y a la difusión del Método Bonny de Imaginación Guiada con Música. La institución requería actualizar una identidad visual que había acompañado a la marca durante muchos años, preservando el reconocimiento construido con el tiempo mientras se desarrollaba un sistema gráfico contemporáneo, funcional y coherente con sus valores. El proyecto comprendió el rediseño del logotipo, la creación de una tipografía exclusiva y el desarrollo integral de la identidad visual de la marca.",
+        concept: "El reto consistió en conservar la esencia del logotipo original sin perder el vínculo emocional que existía con estudiantes, profesionales y pacientes, reinterpretándolo mediante una construcción geométrica más sólida y una estética contemporánea. A partir de este rediseño se desarrolló un sistema completo de identidad visual que incluyó una tipografía personalizada, una paleta cromática institucional, iconografía original diseñada en formato vectorial, recursos gráficos, criterios de aplicación y un manual de identidad visual. Cada elemento fue concebido para transmitir serenidad, confianza, equilibrio y transformación, reflejando la naturaleza terapéutica de la música y consolidando una imagen versátil, profesional y preparada para crecer junto con la institución.",
+        tools: ["Affinity Designer", "Photoshop", "Sketchbook"],
+        tags: ["Logotipo", "Identidad Visual", "Branding"],
+        mobileHero: "fotos/takim7.png",
+        year: "2026",
+        size: "large",
+        pdf: "fotos/manualtakim.pdf",
+        rotation: -1.8
+      },
+      {
+        id: 10,
+        title: "Ilustraciones Low Poly",
+        subtitle: "Arte Vectorial",
+        category: "ilustracion",
+        colorName: "cyan",
+        image: "fotos/es.png",
+        images: [
+          "fotos/vaino1.png",
+          "fotos/vaino2.png",
+          "fotos/vaino3.png"
+        ],
+        description: "Trabajos de ilustración realizados mediante la técnica *low poly*, orientados a la simplificación de elementos tridimensionales complejos a través de estructuras construidas exclusivamente con triángulos. Mediante el uso de paletas de colores complementarios y una distribución estratégica de las formas, se recrearon volúmenes y relieves, empleando triángulos más grandes en las zonas de sombra y triángulos más pequeños y abundantes en las áreas iluminadas para reforzar la sensación de profundidad y detalle.",
+        concept: "El concepto de la serie se centra en la capacidad de la geometría para sintetizar la realidad sin perder su esencia visual. A través de la fragmentación de las formas en planos triangulares, las obras exploran la relación entre simplificación y complejidad, demostrando cómo elementos mínimos pueden construir imágenes reconocibles, volumétricas y visualmente atractivas mediante el uso estratégico de la luz, el color y la composición.",
+        tools: ["Adobe Illustrator"],
+        tags: ["Ilustración", "Vectores", "Conceptualización"],
+        year: "2025",
+        size: "medium",
+        rotation: -0.8
+      },
+      {
+        id: 11,
+        title: "Ilustración Anatómica",
+        subtitle: "Animal",
+        category: "ilustracion",
+        colorName: "hotpink",
+        image: "fotos/guepardo2.png",
+        images: [
+          "fotos/guepardo.png",
+          "fotos/guepardo.png"
+        ],
+        description: "Trabajo anatómico que buscó el desarrollo de una pieza artística que dentro del uso de pinceles acuarelados digitales y texturas no realistas, lograse cierto grado de realismo anatómico pensado en la ilustración editorial para libros de naturaleza.",
+        concept: "Tuve la oportunidad de escoger el animal de mi elección y no dudé con el guepardo: honesto, capaz, indomable; desde niño siempre ha sido de mis animales predilectos y la cercanía que siempre ha tenido con el hombre me hizo ilustrarlo con su propia complejidad: la armonía simétrica de su rostro en conjunción con su calidez y sin quitarle picardía a un felino que goza de ella.",
+        tools: ["Sketchbook", "Photoshop"],
+        tags: ["Ilustración", "Concepto", "Arte Gráfico"],
+        year: "2025",
+        size: "medium",
+        rotation: 1.2
+      },
+      {
+        id: 12,
+        title: "FLUSH",
+        subtitle: "Diseño de Logotipo",
+        category: "logotipos",
+        colorName: "electric",
+        image: "fotos/flush02.png",
+        images: [
+          "fotos/flush01.png",
+          "fotos/flush.png",
+          "fotos/flush04.png"
+        ],
+        description: "Diseño de identidad visual para una startup dedicada a servicios a domicilio de lavado y mantenimiento de vehículos particulares. El proyecto buscó construir una marca capaz de transmitir profesionalismo, cercanía y seguridad, atributos fundamentales en un servicio que implica la intervención de bienes de alto valor personal. La propuesta incluyó el desarrollo del logotipo, el logosímbolo y un sistema visual coherente con los valores de la empresa.",
+        concept: "El concepto de la marca nació de una idea muy simple: la confianza. Cuando pensamos en servicios para vehículos suelen aparecer siempre los mismos recursos visuales —llantas, carrocerías, carreteras o siluetas de autos—, pero quise alejarme de esa obviedad y buscar un elemento que representara mejor la verdadera relación entre el cliente y la empresa. Por eso tomé la llave del carro como eje del diseño. Más allá de ser un objeto asociado al vehículo, la llave simboliza el acto de confianza que implica entregarle a alguien el control y el cuidado de algo tan valioso como tu automóvil. A partir de esa idea construí toda la identidad visual: un logosímbolo capaz de comunicar que el servicio no trata solo de lavar o mantener un carro, sino de ganarse la confianza de quien lo pone en tus manos.",
+        tools: ["Illustrator", "Photoshop", "Lightroom"],
+        tags: ["Logotipo", "Identidad Visual", "Paleta de color"],
+        mobileHero: "fotos/6.png",
+        year: "2025",
+        size: "small",
+        rotation: -1.8
+      },
+      {
+        id: 13,
+        title: "PVZ",
+        subtitle: "Ilustración de Videojuego",
+        category: "ilustracion",
+        image: "fotos/x.png",
+        images: [
+          "fotos/pvz.png",
+          "fotos/pvz2.png",
+          "fotos/pvz3.png"
+        ],
+        description: "Ilustración digital desarrollada en el marco de la asignatura Ilustración Digital, inspirada en la portada del cómic *Plants vs. Zombies: Escuadrón Antiabusón* (guion de Paul Tobin e ilustraciones de Ron Chan), publicado por ECC Ediciones en diciembre de 2017. El ejercicio consistió en reinterpretar la composición original incorporando elementos y conceptos visuales propios de la segunda entrega del videojuego, así como personajes pertenecientes a esta versión. Paralelamente, la pieza buscó alejarse de la estética de la referencia para adoptar un lenguaje gráfico más cercano a mi estilo personal, caracterizado por una influencia del cómic cartoon, el uso de formas expresivas y una construcción visual más dinámica y caricaturesca.",
+        concept: "La ilustración explora el enfrentamiento entre dos fuerzas opuestas a través de una puesta en escena dinámica y humorística, donde la acción, la exageración de las formas y la expresividad de los personajes se convierten en los principales recursos narrativos. A partir del universo de *Plants vs. Zombies*, la obra busca transmitir una sensación de aventura y caos controlado, celebrando el carácter lúdico y desenfadado del videojuego mientras lo reinterpreta desde una visión gráfica personal.",
+        tools: ["Sketchbook", "Photoshop"],
+        tags: ["Ilustración", "Editorial", "Rediseño"],
+        year: "2025",
+        size: "large",
+        rotation: 0.8
+      },
+       {
+        id: 14,
+        title: "Oreja de Caldero",
+        subtitle: "Creación de marca, co-diseñado con Santiago Sanjuan",
+        category: "branding",
+        image: "fotos/caldero1.svg",
+        images: [
+          "fotos/caldero2.svg",
+          "fotos/caldero3.svg",
+          "fotos/caldero4.svg",
+        ],
+        description: "Oreja de Caldero es un colectivo de diseño dedicado a la creación de experiencias culturales memorables que trascienden el objeto para centrarse en el factor humano y la identidad del territorio. Como diseñadores, nos especializamos en proyectar sistemas de mobiliario y menaje artesanal concebidos bajo la identidad del Mote de Queso, fungiendo este plato como eje de un equipo de trabajo enfocado, más allá, en el servicio y consumo de toda la gastronomía típica del Caribe colombiano.",
+        concept: "Aunque el manual de identidad fue co-diseñado con mi colega Santiago Sanjuan, el logotipo, imagotipo, paleta y derivados fueron de mi concepción. La idea central era trabajar una identidad limpia y amigable a la vez, donde coexistiese una paleta de 3 colores muy dicientes y un logo con resposive que gozase de robustez y amenidad, detallando además pequeños guiños a la cultura desde el nombre hasta la representación misma del aza del caldero.",           
+        tools: ["Illustrator", "Sktechbook", "Affinity"],
+        tags: ["Branding", "Concepto de marca", "Identidad Visual"],
+        mobileHero: "fotos/caldero1.svg",
+        year: "2026",
+        pdf: "fotos/manual_caldero.pdf",
+        size: "large",
+        rotation: -0.5
+      }
+    ];
+
+    // ===========================
+    
+    const COLOR_HEX = { neon:'#00FF88', coral:'#FF3366', electric:'#7B2FFF', sun:'#FFD600', cyan:'#00E5FF', hotpink:'#FF00A0' };
+    projects.forEach(p => { p.color = COLOR_HEX[p.colorName] || COLOR_HEX.neon; });
+
+    // CUSTOM CURSOR
+    // ===========================
+    const cursor = document.getElementById('cursor');
+    const cursorDot = document.getElementById('cursorDot');
+    if (window.matchMedia('(pointer: fine)').matches) {
+      let shown = false, isHover = false;
+      const hoverSel = 'a, button, .gallery-item, .filter-btn, .tool-tag, .cat-tag, [data-hover]';
+      document.addEventListener('pointermove', (e) => {
+        if (e.pointerType === 'touch') return;
+        const t = 'translate3d(' + e.clientX + 'px,' + e.clientY + 'px,0)';
+        cursor.style.transform = t;
+        cursorDot.style.transform = t;
+        if (!shown) { shown = true; cursor.classList.add('visible'); cursorDot.classList.add('visible'); }
+      }, { passive: true });
+      document.addEventListener('pointerover', (e) => {
+        const h = !!(e.target.closest && e.target.closest(hoverSel));
+        if (h !== isHover) { isHover = h; cursor.classList.toggle('hovering', h); }
+      }, { passive: true });
+      document.documentElement.addEventListener('mouseleave', () => { cursor.classList.remove('visible'); cursorDot.classList.remove('visible'); });
+      document.documentElement.addEventListener('mouseenter', () => { if (shown) { cursor.classList.add('visible'); cursorDot.classList.add('visible'); } });
+    } else {
+      cursor.style.display = 'none'; cursorDot.style.display = 'none';
+    }
+
+    // ===========================
+    // MOBILE MENU
+    // ===========================
+    const mobileMenu = document.getElementById('mobileMenu');
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      mobileMenu.classList.remove('opacity-0', 'pointer-events-none');
+      mobileMenu.classList.add('opacity-100');
+    });
+    document.getElementById('closeMobileMenu').addEventListener('click', () => {
+      mobileMenu.classList.add('opacity-0', 'pointer-events-none');
+      mobileMenu.classList.remove('opacity-100');
+    });
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('opacity-0', 'pointer-events-none');
+        mobileMenu.classList.remove('opacity-100');
+      });
+    });
+
+    // ===========================
+    // GALLERY RENDERING
+    // ===========================
+    const galleryGrid = document.getElementById('galleryGrid');
+    let currentFilter = 'all';
+    let visibleCount = 8;
+
+    function getColorClass(colorName) {
+      const map = {
+        neon: { bg: 'bg-neon', text: 'text-deepbg', border: 'border-neon' },
+        coral: { bg: 'bg-coral', text: 'text-white', border: 'border-coral' },
+        electric: { bg: 'bg-electric', text: 'text-white', border: 'border-electric' },
+        sun: { bg: 'bg-sun', text: 'text-deepbg', border: 'border-sun' },
+        cyan: { bg: 'bg-cyan', text: 'text-deepbg', border: 'border-cyan' },
+        hotpink: { bg: 'bg-hotpink', text: 'text-white', border: 'border-hotpink' },
+      };
+      return map[colorName] || map.neon;
+    }
+
+    const SIZE_SPEC = {
+      large: { span: 2, ratio: 1 },
+      medium: { span: 1, ratio: 3 / 4 },
+      small: { span: 1, ratio: 4 / 3 },
+      wide: { span: 2, ratio: 16 / 9 }
+    };
+    function layoutGallery() {
+      const items = Array.from(galleryGrid.children);
+      const W = galleryGrid.clientWidth;
+      if (!items.length || !W) { if (!items.length) galleryGrid.style.height = '0px'; return; }
+      const vw = window.innerWidth;
+      const cols = vw >= 1024 ? 4 : vw >= 640 ? 2 : 1;
+      const gap = vw >= 1536 ? 40 : vw >= 1024 ? 32 : vw >= 640 ? 28 : 20;
+      const cap = vw >= 640 ? 76 : 68;
+      const cw = (W - (cols - 1) * gap) / cols;
+      const heights = new Array(cols).fill(0);
+      const queue = items.map((el) => {
+        const sp = SIZE_SPEC[el.dataset.size] || SIZE_SPEC.small;
+        const span = Math.min(sp.span, cols);
+        const w = span * cw + (span - 1) * gap;
+        const mh = w / sp.ratio;
+        return { el, span, w, mh, h: mh + cap };
+      });
+      const WIN = cols === 1 ? 1 : 6;
+      while (queue.length) {
+        let best = null;
+        const lim = Math.min(WIN, queue.length);
+        for (let k = 0; k < lim; k++) {
+          const it = queue[k];
+          for (let c = 0; c <= cols - it.span; c++) {
+            let top = 0;
+            for (let x = c; x < c + it.span; x++) top = Math.max(top, heights[x]);
+            let waste = 0;
+            for (let x = c; x < c + it.span; x++) waste += top - heights[x];
+            const score = waste + top * 0.2 + k * 60;
+            if (!best || score < best.score) best = { score, k, c, top };
+          }
+        }
+        const it = queue.splice(best.k, 1)[0];
+        const st = it.el.style;
+        st.left = best.c * (cw + gap) + 'px';
+        st.top = best.top + 'px';
+        st.width = it.w + 'px';
+        st.height = it.h + 'px';
+        st.setProperty('--cap', cap + 'px');
+        const media = it.el.firstElementChild;
+        if (media) media.style.height = it.mh + 'px';
+        for (let x = best.c; x < best.c + it.span; x++) heights[x] = best.top + it.h + gap;
+      }
+      galleryGrid.style.height = (Math.max.apply(null, heights) - gap) + 'px';
+    }
+    let lastGridW = 0;
+    new ResizeObserver(() => {
+      const w = galleryGrid.clientWidth;
+      if (w !== lastGridW) { lastGridW = w; layoutGallery(); }
+    }).observe(galleryGrid);
+    window.addEventListener('load', () => { layoutGallery(); safeIcons(); });
+    window.addEventListener('resize', () => requestAnimationFrame(layoutGallery), { passive: true });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutGallery);
+
+    function renderGallery() {
+      const filtered = currentFilter === 'all' 
+        ? projects 
+        : projects.filter(p => p.category === currentFilter);
+      
+      const visible = filtered.slice(0, visibleCount);
+      
+      galleryGrid.innerHTML = visible.map((project) => `
+        <div class="gallery-item stagger-in" data-category="${project.category}" data-size="${project.size || 'small'}" data-id="${project.id}" style="--c:${project.color}" data-hover>
+          <div class="card-media">
+            ${project.image ? `<img src="${project.image}" alt="${project.title} · ${project.subtitle}" loading="lazy" decoding="async">` : `<div class="ph">${project.title}</div>`}
+          </div>
+          <div class="card-info">
+            <div>
+              <h3 class="t">${project.title}</h3>
+              <p class="s">${project.subtitle}</p>
+            </div>
+            <span class="go"><i data-lucide="arrow-up-right" class="w-4 h-4"></i></span>
+          </div>
+        </div>`).join('');
+
+      // Re-init icons
+      layoutGallery();
+      safeIcons();
+
+      // Stagger animation
+      requestAnimationFrame(() => {
+        document.querySelectorAll('.stagger-in').forEach((el, i) => {
+          setTimeout(() => {
+            el.classList.add('visible');
+          }, i * 70);
+        });
+      });
+
+      // Show/hide load more
+      const loadMoreBtn = document.getElementById('loadMoreBtn');
+      if (visibleCount >= filtered.length) {
+        loadMoreBtn.style.display = 'none';
+      } else {
+        loadMoreBtn.style.display = 'inline-flex';
+      }
+
+      // Attach modal open events
+      document.querySelectorAll('.open-project-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const id = parseInt(e.currentTarget.dataset.id);
+          openModal(id);
+        });
+      });
+
+      // Make gallery items clickable too
+      document.querySelectorAll('.gallery-item').forEach(item => {
+        item.addEventListener('click', () => openModal(parseInt(item.dataset.id)));
+        item.addEventListener('pointermove', (e) => {
+          if (e.pointerType !== 'mouse') return;
+          const r = item.getBoundingClientRect();
+          item.style.setProperty('--ry', (((e.clientX - r.left) / r.width - .5) * 5) + 'deg');
+          item.style.setProperty('--rx', ((.5 - (e.clientY - r.top) / r.height) * 5) + 'deg');
+        });
+        item.addEventListener('pointerleave', () => { item.style.setProperty('--rx', '0deg'); item.style.setProperty('--ry', '0deg'); });
+      });
+    }
+
+    // ===========================
+    // FILTERS
+    // ===========================
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+        const colorName = btn.dataset.color;
+        currentFilter = filter;
+        visibleCount = 8;
+        
+        // Reset all buttons
+        filterBtns.forEach(b => {
+          b.classList.remove('active');
+          b.className = b.className.replace(/bg-\S+/g, '');
+          b.className = b.className.replace(/text-\S+/g, '');
+          b.classList.add('bg-white/5', 'text-white/70');
+        });
+
+        // Activate current
+        btn.classList.add('active');
+        btn.classList.remove('bg-white/5', 'text-white/70');
+
+        // Apply color
+        const colorMap = {
+          neon: 'bg-neon text-deepbg',
+          coral: 'bg-coral text-white',
+          electric: 'bg-electric text-white',
+          sun: 'bg-sun text-deepbg',
+          cyan: 'bg-cyan text-deepbg',
+          hotpink: 'bg-hotpink text-white',
+        };
+        btn.classList.add(...(colorMap[colorName] || 'bg-neon text-deepbg').split(' '));
+
+        renderGallery();
+      });
+    });
+
+    // Load more (pa' mostrar todos los proyectos de una vez)
+    document.getElementById('loadMoreBtn').addEventListener('click', () => {
+    const filtered = currentFilter === 'all'
+    ? projects
+    : projects.filter(p => p.category === currentFilter);
+
+  visibleCount = filtered.length;
+  renderGallery();
+});
+
+    // ===========================
+    // MODAL
+    // ===========================
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const modalPanel = document.getElementById('modalPanel');
+    const modalContent = document.getElementById('modalContent');
+
+    function openModal(projectId) {
+      const project = projects.find(p => p.id === projectId);
+      if (!project) return;
+
+      const colors = getColorClass(project.colorName);
+      const heroSrc = (window.innerWidth <= 768 && project.mobileHero) ? project.mobileHero : (project.images && project.images[0]);
+
+      modalContent.innerHTML = `
+        <div class="relative">
+          <!-- Close button -->
+          <button class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors close-modal-btn" data-hover>
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+          
+          <!-- Header image -->
+          <div class="relative aspect-video rounded-t-xl overflow-hidden">
+            ${heroSrc ? `<img src="${heroSrc}"
+            alt="${project.title}"
+            class="w-full h-full object-cover">` : `<div class="absolute inset-0" style="background: color-mix(in srgb, ${project.color} 22%, #0A0A0F)"></div>`}
+            <div class="absolute inset-0 bg-gradient-to-t from-deepbg via-deepbg/30 to-transparent"></div>
+            <div class="absolute bottom-6 left-6 right-6">
+              <div class="flex flex-wrap gap-2 mb-3">
+                ${project.tags.map(tag => `<span class="cat-tag ${colors.bg} ${colors.text}">${tag}</span>`).join('')}
+              </div>
+              <h2 class="font-syne text-3xl md:text-4xl font-extrabold">${project.title}</h2>
+              <p class="text-white/50 mt-1">${project.subtitle} · ${project.year}</p>
+            </div>
+          </div>
+
+          <!-- Content -->
+          <div class="p-6 md:p-8 space-y-6">
+            <!-- Description -->
+            <div>
+              <h3 class="font-syne text-lg font-bold mb-2 flex items-center gap-2">
+                <span class="w-6 h-[2px] inline-block" style="background: ${project.color}"></span>
+                Descripción
+              </h3>
+              <p class="text-white/60 leading-relaxed">${project.description}</p>
+            </div>
+
+            <!-- Concept -->
+            <div>
+              <h3 class="font-syne text-lg font-bold mb-2 flex items-center gap-2">
+                <span class="w-6 h-[2px] inline-block" style="background: ${project.color}"></span>
+                Concepto Creativo
+              </h3>
+              <p class="text-white/60 leading-relaxed italic">"${project.concept}"</p>
+            </div>
+
+            <!-- More images -->
+            ${project.images.length > 1 ? `
+            <div>
+              <h3 class="font-syne text-lg font-bold mb-3 flex items-center gap-2">
+                <span class="w-6 h-[2px] inline-block" style="background: ${project.color}"></span>
+                Resultado
+              </h3>
+              <div class="grid grid-cols-2 gap-3">
+                ${project.images.slice(1).map(img => `
+                  <div class="aspect-[4/3] rounded-xl overflow-hidden">
+                    <img src="${img}" alt="${project.title} · proceso de diseño" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500" data-hover>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+            ` : ''}
+
+            ${project.tools && project.tools.length ? `            
+            <div>
+              <h3 class="font-syne text-lg font-bold mb-3 flex items-center gap-2">
+                <span class="w-6 h-[2px] inline-block" style="background: ${project.color}"></span>
+                Herramientas
+              </h3>
+              <div class="flex flex-wrap gap-2">
+                ${project.tools.map(tool => `<span class="tool-tag" style="--tw-bg-opacity:0.08; border-color: ${project.color}33;">${tool}</span>`).join('')}
+              </div>
+            </div>
+
+            ` : ''}
+
+            ${project.pdf ? `
+             <div class="pt-2">
+             <a href="${project.pdf}"
+             target="_blank"
+             class="inline-flex items-center gap-2 px-5 py-3 rounded-full font-syne font-bold text-sm uppercase tracking-wider transition-transform hover:scale-105"
+             style="background:${project.color}; color:${project.colorName === 'sun' || project.colorName === 'neon' || project.colorName === 'cyan' ? '#0A0A0F' : '#fff'}">
+             <i data-lucide="download" class="w-4 h-4"></i>
+             Descargar Manual
+             </a>
+            </div>
+            ` : ''}
+
+            <!-- CTA -->
+            <div class="flex items-center justify-between pt-4 border-t border-white/10">
+              <div class="flex items-center gap-3 text-white/30 text-sm">
+                <span>${project.year}</span>
+                <span>·</span>
+                <span class="capitalize">${project.category}</span>
+              </div>
+              <button class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-syne font-bold text-sm uppercase tracking-wider transition-transform hover:scale-105 close-modal-btn" style="background: ${project.color}; color: ${project.colorName === 'sun' || project.colorName === 'neon' || project.colorName === 'cyan' ? '#0A0A0F' : '#fff'}" data-hover>
+                Cerrar
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      modalBackdrop.classList.add('active');
+      modalPanel.classList.add('active');
+      document.body.style.overflow = 'hidden';
+
+      // Re-init icons
+      safeIcons();
+
+      // Close events
+      document.querySelectorAll('.close-modal-btn').forEach(btn => {
+        btn.addEventListener('click', closeModal);
+      });
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.remove('active');
+      modalPanel.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    modalBackdrop.addEventListener('click', closeModal);
+
+    // Close on Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    // ===========================
+    // ABOUT TOGGLE
+    // ===========================
+    const aboutToggle = document.getElementById('aboutToggle');
+    const aboutContent = document.getElementById('aboutContent');
+    const aboutPlusIcon = document.getElementById('aboutPlusIcon');
+    let aboutOpen = false;
+
+    aboutToggle.addEventListener('click', () => {
+      aboutOpen = !aboutOpen;
+      aboutContent.classList.toggle('open', aboutOpen);
+      aboutPlusIcon.style.transform = aboutOpen ? 'rotate(45deg)' : 'rotate(0)';
+      aboutToggle.querySelector('#aboutIcon').classList.toggle('bg-neon', aboutOpen);
+      aboutToggle.querySelector('#aboutIcon').classList.toggle('border-neon', aboutOpen);
+      aboutToggle.querySelector('#aboutIcon').classList.toggle('text-deepbg', aboutOpen);
+    });
+
+    // ===========================
+    // SCROLL ANIMATIONS
+    // ===========================
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    function observeStaggerElements() {
+      document.querySelectorAll('.stagger-in').forEach(el => observer.observe(el));
+    }
+
+    // ===========================
+    // NAVBAR SCROLL EFFECT
+    // ===========================
+    const navbar = document.getElementById('navbar');
+    let lastScroll = 0;
+
+    let scrolled = false, ticking = false;
+    window.addEventListener('scroll', () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const now = window.pageYOffset > 100;
+        if (now !== scrolled) {
+          scrolled = now;
+          navbar.style.background = now ? 'rgba(10, 10, 15, 0.85)' : 'transparent';
+          navbar.style.backdropFilter = now ? 'blur(20px)' : 'none';
+          navbar.style.borderBottom = now ? '1px solid rgba(255,255,255,0.05)' : 'none';
+        }
+        ticking = false;
+      });
+    }, { passive: true });
+
+    // ===========================
+    // HERO TITLE CHAR SPLIT
+    // ===========================
+    function splitChars(el) {
+      const text = el.textContent;
+      el.innerHTML = '';
+      text.split('').forEach(char => {
+        const span = document.createElement('span');
+        span.className = 'char';
+        span.textContent = char === ' ' ? '\u00A0' : char;
+        el.appendChild(span);
+      });
+    }
+
+    // ===========================
+    // INIT
+    // ===========================
+    document.addEventListener('DOMContentLoaded', () => {
+      renderGallery();
+      observeStaggerElements();
+      safeIcons();
+    });
+  </script>
+</body>
+</html>

@@ -121,7 +121,7 @@
     .logo-cap { display:flex; align-items:center; gap:18px; margin-bottom:clamp(26px,4vw,48px); font:600 10px/1 'Space Grotesk',sans-serif; letter-spacing:.35em; text-transform:uppercase; color:rgba(255,255,255,.35); }
     .logo-cap i { flex:1; height:1px; background:rgba(255,255,255,.1); }
     .logo-strip { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:clamp(24px,3.4vw,56px) clamp(28px,4.6vw,76px); }
-    .logo-strip img { height:clamp(34px,4.4vw,58px); width:auto; max-width:30vw; object-fit:contain; filter:grayscale(1) contrast(1.05); opacity:.8; -webkit-user-drag:none; }
+    .logo-strip img { height:clamp(46px,5.8vw,80px); width:auto; max-width:34vw; object-fit:contain; -webkit-user-drag:none; }
 
     /* ===== TIPOGRAFÍAS DE MARCA: sube los archivos a /fonts (ver nombres) ===== */
     @font-face { font-family:'MarvinSlab'; src:local('Marvin Slab'), url('fonts/MarvinSlab.woff2') format('woff2'), url('fonts/MarvinSlab.ttf') format('truetype'); font-display:swap; }
@@ -135,6 +135,7 @@
     .lg img { position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:contain; -webkit-user-drag:none; }
     .lbl + .lg { inset:16% 9% 9%; }
     .lg .fb { display:none; font-size:clamp(1.6rem,4vw,4.4rem); line-height:.95; text-align:center; }
+    .lg.ring.nofile::after { content:""; position:absolute; inset:6%; border:2px dashed currentColor; border-radius:50%; opacity:.55; }
     .lg.nofile img { display:none; } .lg.nofile .fb { display:block; }
     .lg svg { position:absolute; inset:0; width:100%; height:100%; }
     .tri { display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(6px,.8vw,12px); }
@@ -147,11 +148,29 @@
     .mb-div .arr { font-size:20px; letter-spacing:0; }
     .mb { position:relative; display:grid; gap:clamp(10px,1.1vw,16px); padding:clamp(12px,1.6vw,24px); background:var(--bg); color:var(--ink); overflow:hidden; isolation:isolate; min-height:100vh; min-height:100svh; }
     @media (min-width:1024px){ .mb { height:max(100svh,680px); grid-template-columns:repeat(12,1fr); grid-template-rows:repeat(6,1fr); } }
-    @media (max-width:1023px){ .mb { grid-template-columns:repeat(2,1fr); grid-auto-rows:minmax(150px,auto); } }
     .mb .t { position:relative; overflow:hidden; min-width:0; min-height:0; grid-area:var(--g); border-radius:var(--r,14px); }
-    @media (max-width:1023px){ .mb { grid-auto-flow:dense; } .mb .t { grid-area:auto; grid-column:span var(--ms,2); min-height:var(--mh,220px); } .mbt h2 { font-size:clamp(2.6rem,13vw,5rem); } .mb .sws.round > div { height:auto; width:27%; } .mb .sws.round { padding:0 4%; } .mb .sws.round > div { margin-left:-4%; } .mb .sws.round > div:first-child { margin-left:0; }
-      .mb .sws:not(.round):not(.col) { flex-wrap:wrap; } .mb .sws:not(.round):not(.col) > div { flex:1 1 50%; min-height:90px; }
-      .mb .shp { width:min(82%,340px); aspect-ratio:var(--ar,3/4); min-height:0; justify-self:center; } }
+    @media (max-width:1023px){
+      .mb { grid-template-columns:repeat(6,1fr); grid-auto-rows:auto; grid-auto-flow:row; gap:12px; padding:14px; }
+      .mb .t { grid-area:auto; min-height:0; }
+      .mb .ta { grid-column:span 6; aspect-ratio:1/.88; }
+      .mb .tb { grid-column:span 4; aspect-ratio:var(--ar,4/5); }
+      .mb .tc { grid-column:span 2; }
+      .mb .td { grid-column:span 3; aspect-ratio:1; }
+      .mb .te { grid-column:span 3; aspect-ratio:1; }
+      .mb .tf { grid-column:span 6; height:auto; }
+      .mb .tg { grid-column:span 6; aspect-ratio:3/1.05; }
+      .mb .th { grid-column:span 6; aspect-ratio:16/9; }
+      .mb .ti { grid-column:span 6; aspect-ratio:5/1; }
+      .mb .rot-l { rotate:-2deg; } .mb .rot-r { rotate:2deg; }
+      .mb .ty { gap:14px; } .mb .ty b { font-size:3.6rem; }
+      .mb .sws, .mb .sws:not(.round):not(.col) { flex-direction:column; flex-wrap:nowrap; }
+      .mb .sws:not(.round):not(.col) > div { flex:1 1 0; }
+      .mb .sws > div { flex:1 1 0; min-height:0; align-items:center; justify-content:space-between; font-size:10px; padding:6px 8px; }
+      .mb .sws.round { justify-content:center; padding:4% 0; }
+      .mb .sws.round > div { flex:none; width:auto; height:25%; aspect-ratio:1; margin:-4% 0 0; align-self:center; justify-content:center; padding:0; text-align:center; }
+      .mb .sws.round > div:first-child { margin-top:0; }
+      .mb .lbl { top:12px; left:14px; }
+    }
     .mb * { cursor:none; }
     .mbt { display:flex; flex-direction:column; justify-content:space-between; padding:clamp(14px,2vw,30px); }
     .mbt small, .mb .cap { font:600 11px/1.4 'Space Grotesk',sans-serif; letter-spacing:.22em; text-transform:uppercase; }
@@ -730,63 +749,59 @@ html,body{overflow-x:hidden;touch-action:pan-y;}
     </div>
   </section>
 
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
     <clipPath id="cp-flame" clipPathUnits="objectBoundingBox"><path d="M.5 0C.58 .16 .78 .22 .76 .4C.74 .5 .9 .56 .88 .7C.86 .89 .68 1 .5 1C.3 1 .12 .89 .12 .7C.12 .57 .26 .5 .28 .39C.3 .26 .44 .2 .5 0Z"/></clipPath>
     <clipPath id="cp-sole" clipPathUnits="objectBoundingBox"><path d="M.5 0C.8 0 .95 .15 .92 .38C.9 .55 .8 .62 .78 .78C.76 .92 .68 1 .5 1C.32 1 .24 .92 .22 .78C.2 .62 .1 .55 .08 .38C.05 .15 .2 0 .5 0Z"/></clipPath>
     <clipPath id="cp-flag" clipPathUnits="objectBoundingBox"><path d="M0 .06Q.25 -.06 .5 .06T1 .06V.86Q.75 .98 .5 .86T0 .86Z"/></clipPath>
     <clipPath id="cp-pot" clipPathUnits="objectBoundingBox"><path d="M.12 .2H.88C.88 .78 .72 1 .5 1C.28 1 .12 .78 .12 .2Z M0 .28C0 .16 .12 .16 .12 .28V.42C.12 .54 0 .54 0 .42Z M.88 .28C.88 .16 1 .16 1 .28V.42C1 .54 .88 .54 .88 .42Z"/></clipPath>
-    <symbol id="s-n" viewBox="0 0 100 150"><path d="M8 150V66H34L66 116V82H92V150H66L34 98V150Z"/><path d="M20 66C6 54 12 40 20 30C24 24 20 14 16 10C28 12 34 22 32 32C36 26 38 14 34 0C48 14 52 30 46 42C4  <div class="mb-div" aria-hidden="true" style="--p:#0A0A0F;--n:#FFFF93;--nt:#520E00"><span>Mood board 01 / 04</span><b>Oreja de Caldero</b><span class="arr">↓</span></div>
+  </defs></svg>
+  <div class="mb-div" aria-hidden="true" style="--p:#0A0A0F;--n:#FFFF93;--nt:#520E00"><span>Mood board 01 / 04</span><b>Oreja de Caldero</b><span class="arr">↓</span></div>
   <section class="mb" id="moodboards" aria-label="Mood board Oreja de Caldero" style="--bg:#FFFF93;--ink:#520E00;--a:#2A8FE6;--b:#520E00;--c:#FFFFFF;--r:22px;--f1:'BrandCaldero','Fredoka',sans-serif">
-    <div class="t" style="--g:1/1/4/6;--ms:2;--mh:270px;background:#FFFFFF;color:#520E00"><span class="cap lbl">Mood board 01 / 04</span><span class="lg"><img src="fotos/caldero1.svg" alt="Logotipo Oreja de Caldero" draggable="false" onerror="this.parentNode.classList.add('nofile')"><b class="fb" style="font-family:var(--f1);font-weight:700;color:#fff">Oreja de Caldero</b></span></div>
-    <div class="t ph shp" style="--g:1/6/5/9;--ms:2;--mh:290px;--pc:var(--b);clip-path:url(#cp-pot);border-radius:0;--ar:1/1"><span>Mockup · menaje</span></div>
-    <div class="t" style="--g:1/9/3/13;--ms:2;--mh:150px"><div class="sws round"><div style="background:#FFFF93;color:#520E00;box-shadow:inset 0 0 0 3px #fff">#FFFF93</div><div style="background:#520E00;color:#fff">#520E00</div><div style="background:#fff;color:#520E00;box-shadow:inset 0 0 0 3px #2A8FE6">#FFFFFF</div><div style="background:#2A8FE6;color:#fff">#2A8FE6</div></div></div>
-    <div class="t" style="--g:3/9/5/13;--ms:1;--mh:190px;background:#fff url('fotos/caldero1.svg') 0 0/78px auto repeat"></div>
-    <div class="t ph" style="--g:4/1/7/4;--ms:1;--mh:190px;--pc:var(--b);clip-path:circle(closest-side at 50% 50%);border-radius:0"><span>Mockup · empaque</span></div>
-    <div class="t ty" style="--g:4/4/6/6;--ms:2;--mh:170px;font-family:var(--f1);background:#fff;color:#520E00"><b>Aa</b><small>Tipografía de marca</small><span class="al">ABCDEFGHIJKLMNÑ abcdefghijklmnñ 0123456789</span></div>
-    <div class="t tri" style="--g:5/6/7/10;--ms:2;--mh:170px"><div style="background:#FFFFFF"><span class="lg"><img src="fotos/caldero1.svg" alt="" draggable="false" onerror="this.style.display='none'"></span></div><div style="background:#2A8FE6"><span class="lg"><img src="fotos/caldero1.svg" alt="" draggable="false" onerror="this.style.display='none'"></span></div><div style="background:#520E00"><span class="lg"><img src="fotos/caldero1.svg" alt="" draggable="false" onerror="this.style.display='none'"></span></div></div>
-    <div class="t ph" style="--g:5/10/7/13;--ms:2;--mh:220px;--pc:var(--b);border-radius:999px"><span>Mockup · fachada o menú</span></div>
-    <div class="t rep" style="--g:6/4/7/6;--ms:2;--mh:90px;background:#FFFFFF;color:#000"><img src="fotos/caldero1.svg" alt="" draggable="false" onerror="this.style.display='none'"><img src="fotos/caldero1.svg" alt="" draggable="false" onerror="this.style.display='none'"><img src="fotos/caldero1.svg" alt="" draggable="false" onerror="this.style.display='none'"><img src="fotos/caldero1.svg" alt="" draggable="false" onerror="this.style.display='none'"><img src="fotos/caldero1.svg" alt="" draggable="false" onerror="this.style.display='none'"></div>
+    <div class="t ta" style="--g:1/1/4/6;background:#FFFFFF;color:#520E00"><span class="cap lbl">Mood board 01 / 04</span><span class="lg"><img src="fotos/caldero1.svg" alt="Logotipo Oreja de Caldero" draggable="false" onerror="this.parentNode.classList.add('nofile')"><b class="fb" style="font-family:var(--f1);font-weight:700;color:#fff">Oreja de Caldero</b></span></div>
+    <div class="t tb rot-l ph" style="--g:1/6/5/9;--pc:var(--b);clip-path:url(#cp-pot);border-radius:0;--ar:1/1"><span>Mockup · menaje</span></div>
+    <div class="t tc" style="--g:1/9/3/13"><div class="sws round"><div style="background:#FFFF93;color:#520E00;box-shadow:inset 0 0 0 3px #fff">#FFFF93</div><div style="background:#520E00;color:#fff">#520E00</div><div style="background:#fff;color:#520E00;box-shadow:inset 0 0 0 3px #2A8FE6">#FFFFFF</div><div style="background:#2A8FE6;color:#fff">#2A8FE6</div></div></div>
+    <div class="t td" style="--g:3/9/5/13;background:#fff url('fotos/caldero1.svg') 0 0/78px auto repeat"></div>
+    <div class="t te rot-r ph" style="--g:4/1/7/4;--pc:var(--b);clip-path:circle(closest-side at 50% 50%);border-radius:0"><span>Mockup · empaque</span></div>
+    <div class="t ty tf" style="--g:4/4/6/6;font-family:var(--f1);background:#fff;color:#520E00"><b>Aa</b><small>Tipografía de marca</small><span class="al">ABCDEFGHIJKLMNÑ abcdefghijklmnñ 0123456789</span></div>
+    <div class="t tri tg" style="--g:5/6/7/10"><div style="background:#FFFFFF;"><span class="lg"><img src="fotos/caldero1.svg" alt="" draggable="false" onerror="this.style.display='none'"></span></div><div style="background:#2A8FE6;"><span class="lg"><img src="fotos/caldero1.svg" alt="" draggable="false" onerror="this.style.display='none'"></span></div><div style="background:#520E00;"><span class="lg"><img src="fotos/caldero1.svg" alt="" draggable="false" onerror="this.style.display='none'"></span></div></div>
+    <div class="t th ph" style="--g:5/10/7/13;--pc:var(--b);border-radius:999px"><span>Mockup · fachada o menú</span></div>
+    <div class="t rep ti" style="--g:6/4/7/6;background:#FFFFFF"><img src="fotos/caldero1.svg" alt="" draggable="false" onerror="this.style.display='none'"><img src="fotos/caldero1.svg" alt="" draggable="false" onerror="this.style.display='none'"><img src="fotos/caldero1.svg" alt="" draggable="false" onerror="this.style.display='none'"><img src="fotos/caldero1.svg" alt="" draggable="false" onerror="this.style.display='none'"><img src="fotos/caldero1.svg" alt="" draggable="false" onerror="this.style.display='none'"></div>
   </section>
   <div class="mb-div" aria-hidden="true" style="--p:#FFFF93;--n:#006E7F;--nt:#FFDE94"><span>Mood board 02 / 04</span><b>Andén diseñadores</b><span class="arr">↓</span></div>
   <section class="mb"  aria-label="Mood board Andén" style="--bg:#FFFFFF;--ink:#006E7F;--a:#F41300;--b:#14C97D;--c:#F8CB30;--r:6px;--f1:'BrandAnden','Big Shoulders Display',sans-serif">
-    <div class="t" style="--g:1/8/4/13;--ms:2;--mh:270px;background:#006E7F;color:#FFDE94"><span class="cap lbl">Mood board 02 / 04</span><span class="lg"><img src="fotos/logo anden.png" alt="Logotipo Andén Diseñadores" draggable="false" onerror="this.parentNode.classList.add('nofile')"><b class="fb" style="font-family:var(--f1);font-weight:900;color:#F8CB30">ANDÉN</b></span></div>
-    <div class="t ph shp" style="--g:1/5/5/8;--ms:2;--mh:290px;--pc:var(--a);clip-path:url(#cp-sole);border-radius:0;--ar:3/4"><span>Mockup · chancleta</span></div>
-    <div class="t" style="--g:1/1/3/5;--ms:2;--mh:150px"><div class="sws col"><div style="background:#F41300;color:#fff"><span>#F41300</span><span>Rojo</span></div><div style="background:#B2272A;color:#fff"><span>#B2272A</span><span>Rojo oscuro</span></div><div style="background:#F04F07;color:#fff"><span>#F04F07</span><span>Naranja</span></div><div style="background:#F8CB30;color:#006E7F"><span>#F8CB30</span><span>Amarillo</span></div></div></div>
-    <div class="t" style="--g:3/1/5/5;--ms:1;--mh:190px;background:#FFDE94 url('fotos/logo anden.png') 0 0/84px auto repeat"></div>
-    <div class="t ph" style="--g:4/10/7/13;--ms:1;--mh:190px;--pc:var(--a);clip-path:polygon(0 0,100% 6%,100% 100%,0 94%);border-radius:0"><span>Mockup · espacio público</span></div>
-    <div class="t ty" style="--g:4/8/6/10;--ms:2;--mh:170px;font-family:var(--f1);background:#F8CB30;color:#006E7F"><b>Aa</b><small>Tipografía de marca</small><span class="al">ABCDEFGHIJKLMNÑ abcdefghijklmnñ 0123456789</span></div>
-    <div class="t tri" style="--g:5/4/7/8;--ms:2;--mh:170px"><div style="background:#F41300"><span class="lg"><img src="fotos/logo anden.png" alt="" draggable="false" onerror="this.style.display='none'"></span></div><div style="background:#14C97D"><span class="lg"><img src="fotos/logo anden.png" alt="" draggable="false" onerror="this.style.display='none'"></span></div><div style="background:#006E7F"><span class="lg"><img src="fotos/logo anden.png" alt="" draggable="false" onerror="this.style.display='none'"></span></div></div>
-    <div class="t ph" style="--g:5/1/7/4;--ms:2;--mh:220px;--pc:var(--a);clip-path:polygon(0 8%,100% 0,100% 92%,0 100%);border-radius:0"><span>Mockup · señalética</span></div>
-    <div class="t rep" style="--g:6/8/7/10;--ms:2;--mh:90px;background:#F41300;color:#000"><img src="fotos/logo anden.png" alt="" draggable="false" onerror="this.style.display='none'"><img src="fotos/logo anden.png" alt="" draggable="false" onerror="this.style.display='none'"><img src="fotos/logo anden.png" alt="" draggable="false" onerror="this.style.display='none'"><img src="fotos/logo anden.png" alt="" draggable="false" onerror="this.style.display='none'"><img src="fotos/logo anden.png" alt="" draggable="false" onerror="this.style.display='none'"></div>
+    <div class="t ta" style="--g:1/8/4/13;background:#006E7F;color:#FFDE94"><span class="cap lbl">Mood board 02 / 04</span><span class="lg"><img src="fotos/logo anden.png" alt="Logotipo Andén Diseñadores" draggable="false" onerror="this.parentNode.classList.add('nofile')"><b class="fb" style="font-family:var(--f1);font-weight:900;color:#F8CB30">ANDÉN</b></span></div>
+    <div class="t tb rot-r ph" style="--g:1/5/5/8;--pc:var(--a);clip-path:url(#cp-sole);border-radius:0;--ar:3/4"><span>Mockup · chancleta</span></div>
+    <div class="t tc" style="--g:1/1/3/5"><div class="sws col"><div style="background:#F41300;color:#fff"><span>#F41300</span><span>Rojo</span></div><div style="background:#B2272A;color:#fff"><span>#B2272A</span><span>Rojo oscuro</span></div><div style="background:#F04F07;color:#fff"><span>#F04F07</span><span>Naranja</span></div><div style="background:#F8CB30;color:#006E7F"><span>#F8CB30</span><span>Amarillo</span></div></div></div>
+    <div class="t td" style="--g:3/1/5/5;background:#FFDE94 url('fotos/logo anden.png') 0 0/84px auto repeat"></div>
+    <div class="t te rot-l ph" style="--g:4/10/7/13;--pc:var(--a);clip-path:polygon(0 0,100% 6%,100% 100%,0 94%);border-radius:0"><span>Mockup · espacio público</span></div>
+    <div class="t ty tf" style="--g:4/8/6/10;font-family:var(--f1);background:#F8CB30;color:#006E7F"><b>Aa</b><small>Tipografía de marca</small><span class="al">ABCDEFGHIJKLMNÑ abcdefghijklmnñ 0123456789</span></div>
+    <div class="t tri tg" style="--g:5/4/7/8"><div style="background:#F41300;"><span class="lg"><img src="fotos/logo anden.png" alt="" draggable="false" onerror="this.style.display='none'"></span></div><div style="background:#14C97D;"><span class="lg"><img src="fotos/logo anden.png" alt="" draggable="false" onerror="this.style.display='none'"></span></div><div style="background:#006E7F;"><span class="lg"><img src="fotos/logo anden.png" alt="" draggable="false" onerror="this.style.display='none'"></span></div></div>
+    <div class="t th ph" style="--g:5/1/7/4;--pc:var(--a);clip-path:polygon(0 8%,100% 0,100% 92%,0 100%);border-radius:0"><span>Mockup · señalética</span></div>
+    <div class="t rep ti" style="--g:6/8/7/10;background:#FFDE94"><img src="fotos/logo anden.png" alt="" draggable="false" onerror="this.style.display='none'"><img src="fotos/logo anden.png" alt="" draggable="false" onerror="this.style.display='none'"><img src="fotos/logo anden.png" alt="" draggable="false" onerror="this.style.display='none'"><img src="fotos/logo anden.png" alt="" draggable="false" onerror="this.style.display='none'"><img src="fotos/logo anden.png" alt="" draggable="false" onerror="this.style.display='none'"></div>
   </section>
   <div class="mb-div" aria-hidden="true" style="--p:#006E7F;--n:#5C0A0A;--nt:#F2B705"><span>Mood board 03 / 04</span><b>Cañaña</b><span class="arr">↓</span></div>
   <section class="mb"  aria-label="Mood board Cañaña" style="--bg:#5C0A0A;--ink:#F2B705;--a:#F2B705;--b:#5C0A0A;--c:#FFFFFF;--r:26px;--f1:'MarvinSlab','Alfa Slab One',serif;--f2:'Thicker','Rajdhani',sans-serif">
-    <div class="t" style="--g:1/1/4/6;--ms:2;--mh:270px;background:#F2B705;color:#5C0A0A"><span class="cap lbl">Mood board 03 / 04</span><span class="lg nofile"><img src="fotos/logo_cañaña.png" alt="Logotipo Cañaña" draggable="false" onload="this.parentNode.classList.remove('nofile')" onerror="this.parentNode.classList.add('nofile')"><b class="fb" style="font-family:var(--f1);color:#5C0A0A;font-size:clamp(2.4rem,7vw,7.4rem)">CAÑAÑA</b></span></div>
-    <div class="t ph shp" style="--g:1/6/5/9;--ms:2;--mh:290px;--pc:var(--a);clip-path:url(#cp-flame);border-radius:0;--ar:3/4"><span>Mockup · llama</span></div>
-    <div class="t" style="--g:1/9/3/13;--ms:2;--mh:150px"><div class="sws col"><div style="background:#F2B705;color:#5C0A0A"><span>#F2B705</span><span>Mostaza</span></div><div style="background:#5C0A0A;color:#F2B705;box-shadow:inset 0 0 0 2px #F2B705"><span>#5C0A0A</span><span>Burdeos</span></div></div></div>
-    <div class="t" style="--g:3/9/5/13;--ms:1;--mh:190px;background:#5C0A0A url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='84' viewBox='0 0 100 150'%3E%3Cg fill='%23F2B705'%3E%3Cpath d='M8 150V66H34L66 116V82H92V150H66L34 98V150Z'/%3E%3Cpath d='M20 66C6 54 12 40 20 30C24 24 20 14 16 10C28 12 34 22 32 32C36 26 38 14 34 0C48 14 52 30 46 42C42 50 40 58 34 66Z'/%3E%3Cpath d='M50 58C54 44 70 44 78 48C84 50 90 44 88 36C96 44 94 60 80 64C70 66 62 62 56 70Z'/%3E%3C/g%3E%3C/svg%3E&quot;) 0 0/64px 84px repeat"></div>
-    <div class="t ph" style="--g:4/1/7/4;--ms:1;--mh:190px;--pc:var(--a);border-radius:999px 999px 0 0"><span>Mockup · papelería</span></div>
-    <div class="t ty" style="--g:4/4/6/6;--ms:2;--mh:170px;font-family:var(--f1);background:#F2B705;color:#5C0A0A"><b>Aa</b><small>Marvin Slab · Thicker</small><span class="al">ABCDEFGHIJKLMNÑ abcdefghijklmnñ 0123456789</span></div>
-    <div class="t tri" style="--g:5/6/7/10;--ms:2;--mh:170px"><div style="background:#F2B705;color:#5C0A0A"><span class="lg"><svg viewBox="0 0 100 150" aria-hidden="true"><use href="#s-n" fill="currentColor"/></svg></span></div><div style="background:#5C0A0A;color:#F2B705;box-shadow:inset 0 0 0 2px #F2B705"><span class="lg"><svg viewBox="0 0 100 150" aria-hidden="true"><use href="#s-n" fill="currentColor"/></svg></span></div><div style="background:#FFFFFF;color:#5C0A0A"><span class="lg"><svg viewBox="0 0 100 150" aria-hidden="true"><use href="#s-n" fill="currentColor"/></svg></span></div></div>
-    <div class="t ph" style="--g:5/10/7/13;--ms:2;--mh:220px;--pc:var(--a);border-radius:999px"><span>Mockup · aplicación</span></div>
-    <div class="t rep" style="--g:6/4/7/6;--ms:2;--mh:90px;background:#F2B705;color:#000"><svg viewBox="0 0 100 150" fill="#5C0A0A" aria-hidden="true"><use href="#s-n"/></svg><svg viewBox="0 0 100 150" fill="#5C0A0A" aria-hidden="true"><use href="#s-n"/></svg><svg viewBox="0 0 100 150" fill="#5C0A0A" aria-hidden="true"><use href="#s-n"/></svg><svg viewBox="0 0 100 150" fill="#5C0A0A" aria-hidden="true"><use href="#s-n"/></svg><svg viewBox="0 0 100 150" fill="#5C0A0A" aria-hidden="true"><use href="#s-n"/></svg></div>
+    <div class="t ta" style="--g:1/1/4/6;background:#F2B705;color:#5C0A0A"><span class="cap lbl">Mood board 03 / 04</span><span class="lg nofile"><img src="fotos/logo_cañaña.png" alt="Logotipo Cañaña" draggable="false" onload="this.parentNode.classList.remove('nofile')" onerror="this.parentNode.classList.add('nofile')"><b class="fb" style="font-family:var(--f1);color:#5C0A0A;font-size:clamp(2.4rem,7vw,7.4rem)">CAÑAÑA</b></span></div>
+    <div class="t tb rot-l ph" style="--g:1/6/5/9;--pc:var(--a);clip-path:url(#cp-flame);border-radius:0;--ar:3/4"><span>Mockup · llama</span></div>
+    <div class="t tc" style="--g:1/9/3/13"><div class="sws col"><div style="background:#F2B705;color:#5C0A0A"><span>#F2B705</span><span>Mostaza</span></div><div style="background:#5C0A0A;color:#F2B705;box-shadow:inset 0 0 0 2px #F2B705"><span>#5C0A0A</span><span>Burdeos</span></div></div></div>
+    <div class="t td" style="--g:3/9/5/13;background:#5C0A0A url('fotos/imagotipo_cañaña.png') 0 0/72px auto repeat;box-shadow:inset 0 0 0 2px rgba(242,183,5,.35)"></div>
+    <div class="t te rot-r ph" style="--g:4/1/7/4;--pc:var(--a);border-radius:999px 999px 0 0"><span>Mockup · papelería</span></div>
+    <div class="t ty tf" style="--g:4/4/6/6;font-family:var(--f1);background:#F2B705;color:#5C0A0A"><b>Aa</b><small>Marvin Slab · Thicker</small><span class="al">ABCDEFGHIJKLMNÑ abcdefghijklmnñ 0123456789</span></div>
+    <div class="t tri tg" style="--g:5/6/7/10"><div style="background:#F2B705;"><span class="lg ring" style="color:#5C0A0A"><img src="fotos/imagotipo_cañaña.png" alt="Imagotipo Cañaña" draggable="false" onerror="this.parentNode.classList.add('nofile')"></span></div><div style="background:#5C0A0A;box-shadow:inset 0 0 0 2px #F2B705"><span class="lg ring" style="color:#5C0A0A"><img src="fotos/imagotipo_cañaña.png" alt="Imagotipo Cañaña" draggable="false" onerror="this.parentNode.classList.add('nofile')"></span></div><div style="background:#FFFFFF;"><span class="lg ring" style="color:#5C0A0A"><img src="fotos/imagotipo_cañaña.png" alt="Imagotipo Cañaña" draggable="false" onerror="this.parentNode.classList.add('nofile')"></span></div></div>
+    <div class="t th ph" style="--g:5/10/7/13;--pc:var(--a);border-radius:999px"><span>Mockup · aplicación</span></div>
+    <div class="t rep ti" style="--g:6/4/7/6;background:#F2B705"><span class="lg ring" style="color:#5C0A0A"><img src="fotos/imagotipo_cañaña.png" alt="" draggable="false" onerror="this.parentNode.classList.add('nofile')"></span><span class="lg ring" style="color:#5C0A0A"><img src="fotos/imagotipo_cañaña.png" alt="" draggable="false" onerror="this.parentNode.classList.add('nofile')"></span><span class="lg ring" style="color:#5C0A0A"><img src="fotos/imagotipo_cañaña.png" alt="" draggable="false" onerror="this.parentNode.classList.add('nofile')"></span><span class="lg ring" style="color:#5C0A0A"><img src="fotos/imagotipo_cañaña.png" alt="" draggable="false" onerror="this.parentNode.classList.add('nofile')"></span><span class="lg ring" style="color:#5C0A0A"><img src="fotos/imagotipo_cañaña.png" alt="" draggable="false" onerror="this.parentNode.classList.add('nofile')"></span></div>
   </section>
   <div class="mb-div" aria-hidden="true" style="--p:#5C0A0A;--n:#1B1C1F;--nt:#FFFFFF"><span>Mood board 04 / 04</span><b>Código Sports</b><span class="arr">↓</span></div>
   <section class="mb"  aria-label="Mood board Código Sports" style="--bg:#1B1C1F;--ink:#fff;--a:#E10600;--b:#2C2E33;--c:#C9CCD1;--r:0px;--f1:'BrandCodigo','Abril Fatface',serif">
-    <div class="t" style="--g:1/8/4/13;--ms:2;--mh:270px;background:#FFFFFF;color:#111111"><span class="cap lbl">Mood board 04 / 04</span><span class="lg"><img src="fotos/1.svg" alt="Logotipo Código Sports" draggable="false" onerror="this.parentNode.classList.add('nofile')"><b class="fb" style="font-family:var(--f1);color:#111">CÓDIGO SPORTS</b></span></div>
-    <div class="t ph shp" style="--g:1/5/5/8;--ms:2;--mh:290px;--pc:var(--a);clip-path:url(#cp-flag);border-radius:0;--ar:4/3"><span>Mockup · bandera</span></div>
-    <div class="t" style="--g:1/1/3/5;--ms:2;--mh:150px"><div class="sws"><div style="background:#E10600;color:#fff">#E10600</div><div style="background:#2C2E33;color:#fff">#2C2E33</div><div style="background:#C9CCD1;color:#111">#C9CCD1</div><div style="background:#fff;color:#111">#FFFFFF</div></div></div>
-    <div class="t" style="--g:3/1/5/5;--ms:1;--mh:190px;background:#2C2E33 url('fotos/1.svg') 0 0/80px auto repeat"></div>
-    <div class="t ph" style="--g:4/10/7/13;--ms:1;--mh:190px;--pc:var(--a);clip-path:circle(closest-side at 50% 50%);border-radius:0"><span>Mockup · balón</span></div>
-    <div class="t ty" style="--g:4/8/6/10;--ms:2;--mh:170px;font-family:var(--f1);background:#fff;color:#111"><b>Aa</b><small>Tipografía de marca</small><span class="al">ABCDEFGHIJKLMNÑ abcdefghijklmnñ 0123456789</span></div>
-    <div class="t tri" style="--g:5/4/7/8;--ms:2;--mh:170px"><div style="background:#FFFFFF"><span class="lg"><img src="fotos/1.svg" alt="" draggable="false" onerror="this.style.display='none'"></span></div><div style="background:#E10600"><span class="lg"><img src="fotos/1.svg" alt="" draggable="false" onerror="this.style.display='none'"></span></div><div style="background:#2C2E33"><span class="lg"><img src="fotos/1.svg" alt="" draggable="false" onerror="this.style.display='none'"></span></div></div>
-    <div class="t ph" style="--g:5/1/7/4;--ms:2;--mh:220px;--pc:var(--a);clip-path:polygon(0 8%,100% 0,100% 92%,0 100%);border-radius:0"><span>Mockup · indumentaria</span></div>
-    <div class="t rep" style="--g:6/8/7/10;--ms:2;--mh:90px;background:#FFFFFF;color:#000"><img src="fotos/1.svg" alt="" draggable="false" onerror="this.style.display='none'"><img src="fotos/1.svg" alt="" draggable="false" onerror="this.style.display='none'"><img src="fotos/1.svg" alt="" draggable="false" onerror="this.style.display='none'"><img src="fotos/1.svg" alt="" draggable="false" onerror="this.style.display='none'"><img src="fotos/1.svg" alt="" draggable="false" onerror="this.style.display='none'"></div>
-  </section>
-size:clamp(1.6rem,3.4vw,3.8rem);line-height:1">Fútbol</div>
-      <div style="font-family:'Abril Fatface',serif;font-size:clamp(1.6rem,3.4vw,3.8rem);line-height:1">Fórmula 1</div>
-      <div style="font-family:'Abril Fatface',serif;font-size:clamp(1.6rem,3.4vw,3.8rem);line-height:1">Ciclismo</div>
-    </div>
+    <div class="t ta" style="--g:1/8/4/13;background:#FFFFFF;color:#111111"><span class="cap lbl">Mood board 04 / 04</span><span class="lg"><img src="fotos/1.svg" alt="Logotipo Código Sports" draggable="false" onerror="this.parentNode.classList.add('nofile')"><b class="fb" style="font-family:var(--f1);color:#111">CÓDIGO SPORTS</b></span></div>
+    <div class="t tb rot-r ph" style="--g:1/5/5/8;--pc:var(--a);clip-path:url(#cp-flag);border-radius:0;--ar:4/3"><span>Mockup · bandera</span></div>
+    <div class="t tc" style="--g:1/1/3/5"><div class="sws"><div style="background:#E10600;color:#fff">#E10600</div><div style="background:#2C2E33;color:#fff">#2C2E33</div><div style="background:#C9CCD1;color:#111">#C9CCD1</div><div style="background:#fff;color:#111">#FFFFFF</div></div></div>
+    <div class="t td" style="--g:3/1/5/5;background:#2C2E33 url('fotos/1.svg') 0 0/80px auto repeat"></div>
+    <div class="t te rot-l ph" style="--g:4/10/7/13;--pc:var(--a);clip-path:circle(closest-side at 50% 50%);border-radius:0"><span>Mockup · balón</span></div>
+    <div class="t ty tf" style="--g:4/8/6/10;font-family:var(--f1);background:#fff;color:#111"><b>Aa</b><small>Tipografía de marca</small><span class="al">ABCDEFGHIJKLMNÑ abcdefghijklmnñ 0123456789</span></div>
+    <div class="t tri tg" style="--g:5/4/7/8"><div style="background:#FFFFFF;"><span class="lg"><img src="fotos/1.svg" alt="" draggable="false" onerror="this.style.display='none'"></span></div><div style="background:#E10600;"><span class="lg"><img src="fotos/1.svg" alt="" draggable="false" onerror="this.style.display='none'"></span></div><div style="background:#2C2E33;"><span class="lg"><img src="fotos/1.svg" alt="" draggable="false" onerror="this.style.display='none'"></span></div></div>
+    <div class="t th ph" style="--g:5/1/7/4;--pc:var(--a);clip-path:polygon(0 8%,100% 0,100% 92%,0 100%);border-radius:0"><span>Mockup · indumentaria</span></div>
+    <div class="t rep ti" style="--g:6/8/7/10;background:#FFFFFF"><img src="fotos/1.svg" alt="" draggable="false" onerror="this.style.display='none'"><img src="fotos/1.svg" alt="" draggable="false" onerror="this.style.display='none'"><img src="fotos/1.svg" alt="" draggable="false" onerror="this.style.display='none'"><img src="fotos/1.svg" alt="" draggable="false" onerror="this.style.display='none'"><img src="fotos/1.svg" alt="" draggable="false" onerror="this.style.display='none'"></div>
   </section>
 
   <!-- ==================== ABOUT EXPAND SECTION ==================== -->

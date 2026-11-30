@@ -1,0 +1,92 @@
+<!-- ==========================================================================
+  HOME BACK BUTTON · componente independiente y reutilizable
+  --------------------------------------------------------------------------
+  USO (copia y pega estas dos piezas en cualquier página):
+    1) Coloca la etiqueta donde quieras (flotante por defecto):
+         <home-back-button href="https://juan-domingo-vila-cortes.github.io/home/"></home-back-button>
+    2) Pega el <script> de abajo una sola vez (antes de </body>).
+
+  Lo único que normalmente cambias es  href.
+  Atributos opcionales (todos con valor por defecto):
+    label="HOME"                   texto del botón
+    position="bottom-left"         bottom-left | bottom-right | top-left | top-right
+    variant="inline"               versión compacta para headers (no es flotante)
+    accent="#00FF88"               color de acento
+  Sus estilos viven en un Shadow DOM: no usa CSS, variables ni scripts de la página.
+=========================================================================== -->
+<home-back-button href="https://juan-domingo-vila-cortes.github.io/home/"></home-back-button>
+
+<script>
+(function () {
+  if (window.customElements.get('home-back-button')) return;
+
+  var CSS = '\
+  :host{all:initial;position:fixed;z-index:2147483000;left:calc(16px + env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--hbb-accent:#00FF88;}\
+  :host([position="bottom-right"]){left:auto;right:calc(16px + env(safe-area-inset-right,0px));}\
+  :host([position="top-left"]){bottom:auto;top:calc(16px + env(safe-area-inset-top,0px));}\
+  :host([position="top-right"]){bottom:auto;left:auto;top:calc(16px + env(safe-area-inset-top,0px));right:calc(16px + env(safe-area-inset-right,0px));}\
+  :host([variant="inline"]){position:static;display:inline-block;z-index:auto;}\
+  :host([hidden]){display:none;}\
+  .btn{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px 0 6px;border-radius:999px;text-decoration:none;color:#fff;background:rgba(12,12,18,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 0 0 1.5px rgba(255,255,255,.14),0 10px 30px rgba(0,0,0,.35);cursor:var(--hbb-cursor,pointer);-webkit-tap-highlight-color:transparent;overflow:hidden;transition:padding .35s cubic-bezier(.23,1,.32,1),gap .35s cubic-bezier(.23,1,.32,1),box-shadow .25s ease,transform .25s ease;animation:hbb-in .6s cubic-bezier(.23,1,.32,1) both;}\
+  .btn:hover{box-shadow:0 0 0 1.5px var(--hbb-accent),0 12px 34px rgba(0,0,0,.45);transform:translateY(-2px);}\
+  .btn:focus-visible{outline:3px solid var(--hbb-accent);outline-offset:3px;}\
+  .arrow{position:relative;flex:none;width:36px;height:36px;border-radius:50%;background:var(--hbb-accent);color:#0A0A0F;display:grid;place-items:center;transition:transform .3s ease;}\
+  .arrow::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--hbb-accent);animation:hbb-pulse 2.6s ease-out infinite;}\
+  .arrow svg{width:18px;height:18px;transition:transform .3s ease;}\
+  .btn:hover .arrow svg{transform:translateX(-3px);}\
+  .txt{display:flex;flex-direction:column;line-height:1;white-space:nowrap;max-width:140px;overflow:hidden;transition:max-width .35s cubic-bezier(.23,1,.32,1),opacity .25s ease;}\
+  .txt b{font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;}\
+  .txt small{margin-top:4px;font-size:9px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.55);}\
+  :host(.hbb-compact:not(:hover):not(:focus-within)) .btn{padding-right:6px;gap:0;}\
+  :host(.hbb-compact:not(:hover):not(:focus-within)) .txt{max-width:0;opacity:0;}\
+  :host([variant="inline"]) .btn{min-height:36px;padding:0 14px 0 4px;gap:8px;animation:none;background:transparent;box-shadow:0 0 0 1.5px rgba(255,255,255,.18);}\
+  :host([variant="inline"]) .arrow{width:28px;height:28px;}\
+  :host([variant="inline"]) .arrow svg{width:15px;height:15px;}\
+  :host([variant="inline"]) .arrow::after{animation:none;display:none;}\
+  :host([variant="inline"]) .txt small{display:none;}\
+  :host([variant="inline"]) .txt b{font-size:11px;}\
+  @keyframes hbb-in{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}\
+  @keyframes hbb-pulse{0%{transform:scale(1);opacity:.7}70%,100%{transform:scale(1.7);opacity:0}}\
+  @media (max-width:480px){.btn{min-height:46px;}}\
+  @media (prefers-reduced-motion:reduce){.btn,.arrow svg,.txt{transition:none;animation:none;}.arrow::after{animation:none;display:none;}}';
+
+  var ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg>';
+
+  function HomeBackButton() { return Reflect.construct(HTMLElement, [], HomeBackButton); }
+  HomeBackButton.prototype = Object.create(HTMLElement.prototype, { constructor: { value: HomeBackButton } });
+  Object.setPrototypeOf(HomeBackButton, HTMLElement);
+  HomeBackButton.observedAttributes = ['href', 'label', 'accent'];
+
+  HomeBackButton.prototype.connectedCallback = function () {
+    if (!this.shadowRoot) this.attachShadow({ mode: 'open' });
+    this._render();
+    if (this.getAttribute('variant') === 'inline') return;
+    var self = this, ticking = false;
+    this._onScroll = function () {
+      if (ticking) return; ticking = true;
+      requestAnimationFrame(function () {
+        self.classList.toggle('hbb-compact', (window.pageYOffset || document.documentElement.scrollTop) > 160);
+        ticking = false;
+      });
+    };
+    window.addEventListener('scroll', this._onScroll, { passive: true });
+    this._onScroll();
+  };
+  HomeBackButton.prototype.disconnectedCallback = function () {
+    if (this._onScroll) window.removeEventListener('scroll', this._onScroll);
+  };
+  HomeBackButton.prototype.attributeChangedCallback = function () { if (this.shadowRoot) this._render(); };
+  HomeBackButton.prototype._render = function () {
+    var href = this.getAttribute('href') || '/';
+    var label = this.getAttribute('label') || 'HOME';
+    var accent = this.getAttribute('accent');
+    if (accent) this.style.setProperty('--hbb-accent', accent);
+    this.shadowRoot.innerHTML = '<style>' + CSS + '</style>' +
+      '<a class="btn" part="button" href="' + href.replace(/"/g, '&quot;') + '" aria-label="Volver a ' + label.replace(/"/g, '') + '" title="Volver a ' + label.replace(/"/g, '') + '">' +
+      '<span class="arrow">' + ARROW + '</span>' +
+      '<span class="txt"><b></b><small>Volver al inicio</small></span></a>';
+    this.shadowRoot.querySelector('b').textContent = label;
+  };
+  window.customElements.define('home-back-button', HomeBackButton);
+})();
+</script>

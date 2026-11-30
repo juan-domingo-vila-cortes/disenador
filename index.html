@@ -123,12 +123,26 @@
     .logo-strip { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:clamp(24px,3.4vw,56px) clamp(28px,4.6vw,76px); }
     .logo-strip img { height:clamp(46px,5.8vw,80px); width:auto; max-width:34vw; object-fit:contain; -webkit-user-drag:none; }
 
+    footer { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)); }
+    @media (min-width: 768px) { footer { padding-bottom: 2rem; } }
+    /* ===== ENLACES INFERIORES ===== */
+    .social-row { display:flex; flex-wrap:wrap; justify-content:center; gap:clamp(18px,3vw,40px); margin-top:3rem; }
+    .social-link { display:flex; flex-direction:column; align-items:center; gap:10px; color:rgba(255,255,255,.55); transition:color .25s ease, transform .25s ease; }
+    .social-link .ic { width:58px; height:58px; border-radius:50%; border:1.5px solid rgba(255,255,255,.16); display:grid; place-items:center; transition:border-color .25s, background .25s, color .25s; }
+    .social-link em { font:600 10px/1 'Space Grotesk',sans-serif; font-style:normal; letter-spacing:.22em; text-transform:uppercase; }
+    .social-link:hover { color:#00FF88; transform:translateY(-3px); }
+    .social-link:hover .ic { border-color:#00FF88; background:rgba(0,255,136,.08); }
+    .social-home { color:#00FF88; }
+    .social-home .ic { border-color:#00FF88; background:#00FF88; color:#0A0A0F; }
+    .social-home:hover .ic { background:#00FF88; color:#0A0A0F; transform:translateX(-3px); }
+    @media (max-width:480px){ .social-row { gap:14px 22px; } .social-link .ic { width:52px; height:52px; } }
+
     /* ===== TIPOGRAFÍAS DE MARCA: sube los archivos a /fonts (ver nombres) ===== */
-    @font-face { font-family:'MarvinSlab'; src:local('Marvin Slab'), url('fonts/MarvinSlab.woff2') format('woff2'), url('fonts/MarvinSlab.ttf') format('truetype'); font-display:swap; }
-    @font-face { font-family:'Thicker'; src:local('Thicker'), url('fonts/Thicker.woff2') format('woff2'), url('fonts/Thicker.ttf') format('truetype'); font-display:swap; }
-    @font-face { font-family:'BrandCaldero'; src:local('BrandCaldero'), url('fonts/Caldero.woff2') format('woff2'), url('fonts/Caldero.ttf') format('truetype'); font-display:swap; }
-    @font-face { font-family:'BrandAnden'; src:local('BrandAnden'), url('fonts/Anden.woff2') format('woff2'), url('fonts/Anden.ttf') format('truetype'); font-display:swap; }
-    @font-face { font-family:'BrandCodigo'; src:local('BrandCodigo'), url('fonts/CodigoSports.woff2') format('woff2'), url('fonts/CodigoSports.ttf') format('truetype'); font-display:swap; }
+    @font-face { font-family:'MarvinSlab'; src:local('Marvin Slab'), url('fonts/MarvinSlab.woff2') format('woff2'), url('fonts/MarvinSlab.ttf') format('truetype'), url('fonts/MarvinSlab.otf') format('opentype'); font-display:swap; }
+    @font-face { font-family:'Thicker'; src:local('Thicker'), url('fonts/Thicker.woff2') format('woff2'), url('fonts/Thicker.ttf') format('truetype'), url('fonts/Thicker.otf') format('opentype'); font-display:swap; }
+    @font-face { font-family:'BrandCaldero'; src:local('BrandCaldero'), url('fonts/Caldero.woff2') format('woff2'), url('fonts/Caldero.ttf') format('truetype'), url('fonts/Caldero.otf') format('opentype'); font-display:swap; }
+    @font-face { font-family:'BrandAnden'; src:local('BrandAnden'), url('fonts/Anden.woff2') format('woff2'), url('fonts/Anden.ttf') format('truetype'), url('fonts/Anden.otf') format('opentype'); font-display:swap; }
+    @font-face { font-family:'BrandCodigo'; src:local('BrandCodigo'), url('fonts/CodigoSports.woff2') format('woff2'), url('fonts/CodigoSports.ttf') format('truetype'), url('fonts/CodigoSports.otf') format('opentype'); font-display:swap; }
 
     /* ===== MOOD BOARDS ===== */
     .lg { position:absolute; inset:9%; display:grid; place-items:center; }
@@ -151,17 +165,8 @@
     .mb .t { position:relative; overflow:hidden; min-width:0; min-height:0; grid-area:var(--g); border-radius:var(--r,14px); }
     @media (max-width:1023px){
       .mb { grid-template-columns:repeat(6,1fr); grid-auto-rows:auto; grid-auto-flow:row; gap:12px; padding:14px; }
-      .mb .t { grid-area:auto; min-height:0; }
-      .mb .ta { grid-column:span 6; aspect-ratio:1/.88; }
-      .mb .tb { grid-column:span 4; aspect-ratio:var(--ar,4/5); }
-      .mb .tc { grid-column:span 2; }
-      .mb .td { grid-column:span 3; aspect-ratio:1; }
-      .mb .te { grid-column:span 3; aspect-ratio:1; }
-      .mb .tf { grid-column:span 6; height:auto; }
-      .mb .tg { grid-column:span 6; aspect-ratio:3/1.05; }
-      .mb .th { grid-column:span 6; aspect-ratio:16/9; }
-      .mb .ti { grid-column:span 6; aspect-ratio:5/1; }
-      .mb .rot-l { rotate:-2deg; } .mb .rot-r { rotate:2deg; }
+      .mb .t { grid-area:auto; grid-column:span var(--mc,6); aspect-ratio:var(--mar,auto); min-height:0; }
+      .mb .tf { height:auto; }
       .mb .ty { gap:14px; } .mb .ty b { font-size:3.6rem; }
       .mb .sws, .mb .sws:not(.round):not(.col) { flex-direction:column; flex-wrap:nowrap; }
       .mb .sws:not(.round):not(.col) > div { flex:1 1 0; }
@@ -169,9 +174,18 @@
       .mb .sws.round { justify-content:center; padding:4% 0; }
       .mb .sws.round > div { flex:none; width:auto; height:25%; aspect-ratio:1; margin:-4% 0 0; align-self:center; justify-content:center; padding:0; text-align:center; }
       .mb .sws.round > div:first-child { margin-top:0; }
+      .mb .sws.list { height:auto; }
       .mb .lbl { top:12px; left:14px; }
     }
     .mb * { cursor:none; }
+    /* Mockups PNG transparentes: contenedores flexibles, sin marcos, máscaras ni fondos */
+    .mb .mk { overflow:visible; background:none; border-radius:0; z-index:3; }
+    .mb .mk img { position:absolute; left:0; top:0; width:100%; height:100%; object-fit:contain; transform:translate(var(--x,0%),var(--y,0%)) scale(var(--s,1)); transform-origin:50% 50%; pointer-events:none; user-select:none; -webkit-user-drag:none; }
+    .mb .noclip, .mb .noclip > div { overflow:visible; }
+    .sws.list { display:flex; flex-direction:column; justify-content:space-evenly; height:100%; padding:10px 16px; background:#fff; border:3px solid #F41300; border-radius:var(--r,6px); color:#006E7F; }
+    .sws.list .row { display:flex; align-items:center; gap:12px; font:600 11px/1.2 'Space Grotesk',sans-serif; letter-spacing:.08em; }
+    .sws.list .row i { flex:none; width:clamp(26px,2.6vw,40px); aspect-ratio:1; border-radius:50%; }
+    .sws.list .row span:last-child { margin-left:auto; opacity:.75; }
     .mbt { display:flex; flex-direction:column; justify-content:space-between; padding:clamp(14px,2vw,30px); }
     .mbt small, .mb .cap { font:600 11px/1.4 'Space Grotesk',sans-serif; letter-spacing:.22em; text-transform:uppercase; }
     .mbt h2 { font-size:clamp(2.4rem,6vw,6.8rem); line-height:.88; overflow-wrap:normal; word-break:normal; }
@@ -579,7 +593,8 @@ html,body{overflow-x:hidden;touch-action:pan-y;}
   <nav aria-label="Principal" class="fixed top-0 left-0 w-full z-[900] px-6 md:px-10 py-5 flex items-center justify-between" id="navbar">
     <div class="flex items-center gap-3">
       <div class="w-10 h-10 rounded-full bg-gradient-to-br from-neon to-electric flex items-center justify-center font-syne font-extrabold text-deepbg text-lg">JV</div>
-      <span class="font-syne font-bold text-sm uppercase tracking-widest hidden sm:block">JUAN D. VILÁ CORTÉS</span>
+      <span class="font-syne font-bold text-sm uppercase tracking-widest hidden lg:block">JUAN D. VILÁ CORTÉS</span>
+      <home-back-button variant="inline" href="https://juan-domingo-vila-cortes.github.io/home/"></home-back-button>
     </div>
     <div class="hidden md:flex items-center gap-8 text-sm font-medium uppercase tracking-wider">
       <a href="#hero" class="link-underline text-white/70 hover:text-neon transition-colors">Inicio</a>
@@ -686,7 +701,7 @@ html,body{overflow-x:hidden;touch-action:pan-y;}
       <img src="fotos/caldero1.svg" alt="Oreja de Caldero" draggable="false" loading="lazy" decoding="async">
       <img src="fotos/logo anden.png" alt="Andén Diseñadores" draggable="false" loading="lazy" decoding="async">
       <img src="fotos/1.svg" alt="Código Sports" draggable="false" loading="lazy" decoding="async">
-      <img src="fotos/takim1.png" alt="Tákim" draggable="false" loading="lazy" decoding="async">
+      <img src="fotos/narval01.png" alt="Narval" draggable="false" loading="lazy" decoding="async">
       <img src="fotos/logo2.png" alt="La Orilla Médica" draggable="false" loading="lazy" decoding="async">
       <img src="fotos/logo3.png" alt="Circles Of The Self" draggable="false" loading="lazy" decoding="async">
       <img src="fotos/vaiven.png" alt="Vaivén" draggable="false" loading="lazy" decoding="async">
@@ -749,59 +764,53 @@ html,body{overflow-x:hidden;touch-action:pan-y;}
     </div>
   </section>
 
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
-    <clipPath id="cp-flame" clipPathUnits="objectBoundingBox"><path d="M.5 0C.58 .16 .78 .22 .76 .4C.74 .5 .9 .56 .88 .7C.86 .89 .68 1 .5 1C.3 1 .12 .89 .12 .7C.12 .57 .26 .5 .28 .39C.3 .26 .44 .2 .5 0Z"/></clipPath>
-    <clipPath id="cp-sole" clipPathUnits="objectBoundingBox"><path d="M.5 0C.8 0 .95 .15 .92 .38C.9 .55 .8 .62 .78 .78C.76 .92 .68 1 .5 1C.32 1 .24 .92 .22 .78C.2 .62 .1 .55 .08 .38C.05 .15 .2 0 .5 0Z"/></clipPath>
-    <clipPath id="cp-flag" clipPathUnits="objectBoundingBox"><path d="M0 .06Q.25 -.06 .5 .06T1 .06V.86Q.75 .98 .5 .86T0 .86Z"/></clipPath>
-    <clipPath id="cp-pot" clipPathUnits="objectBoundingBox"><path d="M.12 .2H.88C.88 .78 .72 1 .5 1C.28 1 .12 .78 .12 .2Z M0 .28C0 .16 .12 .16 .12 .28V.42C.12 .54 0 .54 0 .42Z M.88 .28C.88 .16 1 .16 1 .28V.42C1 .54 .88 .54 .88 .42Z"/></clipPath>
-  </defs></svg>
-  <div class="mb-div" aria-hidden="true" style="--p:#0A0A0F;--n:#FFFF93;--nt:#520E00"><span>Mood board 01 / 04</span><b>Oreja de Caldero</b><span class="arr">↓</span></div>
+      <div class="mb-div" aria-hidden="true" style="--p:#0A0A0F;--n:#FFFF93;--nt:#520E00"><span>Mood board 01 / 04</span><b>Oreja de Caldero</b><span class="arr">↓</span></div>
   <section class="mb" id="moodboards" aria-label="Mood board Oreja de Caldero" style="--bg:#FFFF93;--ink:#520E00;--a:#2A8FE6;--b:#520E00;--c:#FFFFFF;--r:22px;--f1:'BrandCaldero','Fredoka',sans-serif">
-    <div class="t ta" style="--g:1/1/4/6;background:#FFFFFF;color:#520E00"><span class="cap lbl">Mood board 01 / 04</span><span class="lg"><img src="fotos/caldero1.svg" alt="Logotipo Oreja de Caldero" draggable="false" onerror="this.parentNode.classList.add('nofile')"><b class="fb" style="font-family:var(--f1);font-weight:700;color:#fff">Oreja de Caldero</b></span></div>
-    <div class="t tb rot-l ph" style="--g:1/6/5/9;--pc:var(--b);clip-path:url(#cp-pot);border-radius:0;--ar:1/1"><img src="fotos/mockup01.png" alt="Mockup Oreja de Caldero"></div>
-    <div class="t tc" style="--g:1/9/3/13"><div class="sws round"><div style="background:#FFFF93;color:#520E00;box-shadow:inset 0 0 0 3px #fff">#FFFF93</div><div style="background:#520E00;color:#fff">#520E00</div><div style="background:#fff;color:#520E00;box-shadow:inset 0 0 0 3px #2A8FE6">#FFFFFF</div><div style="background:#2A8FE6;color:#fff">#2A8FE6</div></div></div>
-    <div class="t td" style="--g:3/9/5/13;background:#fff url('fotos/caldero1.svg') 0 0/78px auto repeat"></div>
-    <div class="t te rot-r ph" style="--g:4/1/7/4;--pc:var(--b);clip-path:circle(closest-side at 50% 50%);border-radius:0"><img src="fotos/mockup02.png" alt="Mockup Oreja de Caldero"></div>
-    <div class="t ty tf" style="--g:4/4/6/6;font-family:var(--f1);background:#fff;color:#520E00"><b>Aa</b><small>Tipografía de marca</small><span class="al">ABCDEFGHIJKLMNÑ abcdefghijklmnñ 0123456789</span></div>
-    <div class="t tri tg" style="--g:5/6/7/10"><div style="background:#FFFFFF;"><span class="lg"><img src="fotos/caldero1.svg" alt="" draggable="false" onerror="this.style.display='none'"></span></div><div style="background:#2A8FE6;"><span class="lg"><img src="fotos/caldero1.svg" alt="" draggable="false" onerror="this.style.display='none'"></span></div><div style="background:#520E00;"><span class="lg"><img src="fotos/caldero1.svg" alt="" draggable="false" onerror="this.style.display='none'"></span></div></div>
-    <div class="t th ph" style="--g:5/10/7/13;--pc:var(--b);border-radius:999px"><img src="fotos/mockup03.png" alt="Mockup Oreja de Caldero"></div>
-    <div class="t rep ti" style="--g:6/4/7/6;background:#FFFFFF"><img src="fotos/caldero1.svg" alt="" draggable="false" onerror="this.style.display='none'"><img src="fotos/caldero1.svg" alt="" draggable="false" onerror="this.style.display='none'"><img src="fotos/caldero1.svg" alt="" draggable="false" onerror="this.style.display='none'"><img src="fotos/caldero1.svg" alt="" draggable="false" onerror="this.style.display='none'"><img src="fotos/caldero1.svg" alt="" draggable="false" onerror="this.style.display='none'"></div>
+    <div class="t ta" style="--g:1/1/3/5;--mc:6;--mar:1/.8;background:#2A8FE6;color:#fff"><span class="lg"><img src="fotos/caldero1.svg" alt="Logotipo Oreja de Caldero" draggable="false" onerror="this.parentNode.classList.add('nofile')"><b class="fb" style="font-family:var(--f1);font-weight:700;color:#fff">Oreja de Caldero</b></span><span class="cap lbl">Mood board 01 / 04</span></div>
+    <div class="t mk" style="--g:1/5/3/9;--mc:6;--mar:4/3;--s:1.12"><img src="fotos/mockup01.png" alt="Mockup Oreja de Caldero"></div>
+    <div class="t tc" style="--g:1/9/3/13;--mc:2;--mar:auto"><div class="sws round"><div style="background:#FFFF93;color:#520E00;box-shadow:inset 0 0 0 3px #fff">#FFFF93</div><div style="background:#520E00;color:#fff">#520E00</div><div style="background:#fff;color:#520E00;box-shadow:inset 0 0 0 3px #2A8FE6">#FFFFFF</div><div style="background:#2A8FE6;color:#fff">#2A8FE6</div></div></div>
+    <div class="t mk" style="--g:3/10/7/13;--mc:4;--mar:2/3"><img src="fotos/mockup03.png" alt="Mockup Oreja de Caldero"></div>
+    <div class="t td" style="--g:3/1/5/4;--mc:3;--mar:1;background:#2A8FE6 url('fotos/caldero1.svg') 0 0/78px auto repeat"></div>
+    <div class="t mk" style="--g:4/6/7/10;--mc:3;--mar:1"><img src="fotos/mockup02.png" alt="Mockup Oreja de Caldero"></div>
+    <div class="t ty tf" style="--g:3/4/5/6;--mc:6;--mar:auto;font-family:var(--f1);background:#fff;color:#520E00"><b>Aa</b><small>Tipografía de marca</small><span class="al">ABCDEFGHIJKLMNÑ abcdefghijklmnñ 0123456789</span></div>
+    <div class="t tri tg" style="--g:5/1/7/6;--mc:6;--mar:3/1.05"><div style="background:#2A8FE6"><span class="lg"><img src="fotos/caldero1.svg" alt="" draggable="false" onerror="this.style.display='none'"></span></div><div style="background:#2A8FE6"><span class="lg"><img src="fotos/caldero1.svg" alt="" draggable="false" onerror="this.style.display='none'"></span></div><div style="background:#2A8FE6"><span class="lg"><img src="fotos/caldero1.svg" alt="" draggable="false" onerror="this.style.display='none'"></span></div></div>
+    <div class="t rep ti" style="--g:3/6/4/10;--mc:6;--mar:5/1;background:#2A8FE6"><img src="fotos/caldero1.svg" alt="" draggable="false" onerror="this.style.display='none'"><img src="fotos/caldero1.svg" alt="" draggable="false" onerror="this.style.display='none'"><img src="fotos/caldero1.svg" alt="" draggable="false" onerror="this.style.display='none'"><img src="fotos/caldero1.svg" alt="" draggable="false" onerror="this.style.display='none'"><img src="fotos/caldero1.svg" alt="" draggable="false" onerror="this.style.display='none'"></div>
   </section>
   <div class="mb-div" aria-hidden="true" style="--p:#FFFF93;--n:#006E7F;--nt:#FFDE94"><span>Mood board 02 / 04</span><b>Andén diseñadores</b><span class="arr">↓</span></div>
   <section class="mb"  aria-label="Mood board Andén" style="--bg:#FFFFFF;--ink:#006E7F;--a:#F41300;--b:#14C97D;--c:#F8CB30;--r:6px;--f1:'BrandAnden','Big Shoulders Display',sans-serif">
-    <div class="t ta" style="--g:1/8/4/13;background:#006E7F;color:#FFDE94"><span class="cap lbl">Mood board 02 / 04</span><span class="lg"><img src="fotos/logo anden.png" alt="Logotipo Andén Diseñadores" draggable="false" onerror="this.parentNode.classList.add('nofile')"><b class="fb" style="font-family:var(--f1);font-weight:900;color:#F8CB30">ANDÉN</b></span></div>
-    <div class="t tb rot-r ph" style="--g:1/5/5/8;--pc:var(--a);clip-path:url(#cp-sole);border-radius:0;--ar:3/4"><img src="fotos/mockup04.png" alt="Mockup Andén"></div>
-    <div class="t tc" style="--g:1/1/3/5"><div class="sws col"><div style="background:#F41300;color:#fff"><span>#F41300</span><span>Rojo</span></div><div style="background:#B2272A;color:#fff"><span>#B2272A</span><span>Rojo oscuro</span></div><div style="background:#F04F07;color:#fff"><span>#F04F07</span><span>Naranja</span></div><div style="background:#F8CB30;color:#006E7F"><span>#F8CB30</span><span>Amarillo</span></div></div></div>
-    <div class="t td" style="--g:3/1/5/5;background:#FFDE94 url('fotos/logo anden.png') 0 0/84px auto repeat"></div>
-    <div class="t te rot-l ph" style="--g:4/10/7/13;--pc:var(--a);clip-path:polygon(0 0,100% 6%,100% 100%,0 94%);border-radius:0"><img src="fotos/mockup05.png" alt="Mockup Andén"></div>
-    <div class="t ty tf" style="--g:4/8/6/10;font-family:var(--f1);background:#F8CB30;color:#006E7F"><b>Aa</b><small>Tipografía de marca</small><span class="al">ABCDEFGHIJKLMNÑ abcdefghijklmnñ 0123456789</span></div>
-    <div class="t tri tg" style="--g:5/4/7/8"><div style="background:#F41300;"><span class="lg"><img src="fotos/logo anden.png" alt="" draggable="false" onerror="this.style.display='none'"></span></div><div style="background:#14C97D;"><span class="lg"><img src="fotos/logo anden.png" alt="" draggable="false" onerror="this.style.display='none'"></span></div><div style="background:#006E7F;"><span class="lg"><img src="fotos/logo anden.png" alt="" draggable="false" onerror="this.style.display='none'"></span></div></div>
-    <div class="t th ph" style="--g:5/1/7/4;--pc:var(--a);clip-path:polygon(0 8%,100% 0,100% 92%,0 100%);border-radius:0"><img src="fotos/mockup06.png" alt="Mockup Andén"></div>
-    <div class="t rep ti" style="--g:6/8/7/10;background:#FFDE94"><img src="fotos/logo anden.png" alt="" draggable="false" onerror="this.style.display='none'"><img src="fotos/logo anden.png" alt="" draggable="false" onerror="this.style.display='none'"><img src="fotos/logo anden.png" alt="" draggable="false" onerror="this.style.display='none'"><img src="fotos/logo anden.png" alt="" draggable="false" onerror="this.style.display='none'"><img src="fotos/logo anden.png" alt="" draggable="false" onerror="this.style.display='none'"></div>
+    <div class="t ta" style="--g:1/1/3/6;--mc:6;--mar:1/.8;background:#006E7F;color:#FFDE94"><span class="lg"><img src="fotos/logo anden.png" alt="Logotipo Andén Diseñadores" draggable="false" onerror="this.parentNode.classList.add('nofile')"><b class="fb" style="font-family:var(--f1);font-weight:900;color:#F8CB30">ANDÉN</b></span><span class="cap lbl">Mood board 02 / 04</span></div>
+    <div class="t mk" style="--g:1/6/4/10;--mc:6;--mar:4/3;--s:1.1"><img src="fotos/mockup04.png" alt="Mockup Andén Diseñadores"></div>
+    <div class="t tc" style="--g:1/10/4/13;--mc:6;--mar:auto"><div class="sws list"><div class="row"><i style="background:#F41300"></i><span>#F41300</span><span>Rojo</span></div><div class="row"><i style="background:#B2272A"></i><span>#B2272A</span><span>Rojo oscuro</span></div><div class="row"><i style="background:#F04F07"></i><span>#F04F07</span><span>Naranja</span></div><div class="row"><i style="background:#F8CB30"></i><span>#F8CB30</span><span>Amarillo</span></div><div class="row"><i style="background:#006E7F"></i><span>#006E7F</span><span>Teal</span></div><div class="row"><i style="background:#14C97D"></i><span>#14C97D</span><span>Verde</span></div></div></div>
+    <div class="t td" style="--g:3/1/5/4;--mc:3;--mar:1;background:#FFDE94 url('fotos/logo anden.png') 0 0/84px auto repeat"></div>
+    <div class="t mk" style="--g:4/6/7/9;--mc:3;--mar:1"><img src="fotos/mockup05.png" alt="Mockup Andén Diseñadores"></div>
+    <div class="t mk" style="--g:4/9/7/13;--mc:6;--mar:4/3;--s:1.08"><img src="fotos/mockup06.png" alt="Mockup Andén Diseñadores"></div>
+    <div class="t ty tf" style="--g:3/4/5/6;--mc:6;--mar:auto;font-family:var(--f1);background:#F8CB30;color:#006E7F"><b>Aa</b><small>Tipografía de marca</small><span class="al">ABCDEFGHIJKLMNÑ abcdefghijklmnñ 0123456789</span></div>
+    <div class="t tri tg" style="--g:5/1/6/6;--mc:6;--mar:3/1.05"><div style="background:#fff;box-shadow:inset 0 0 0 5px #F41300"><span class="lg"><img src="fotos/logo anden.png" alt="" draggable="false" onerror="this.style.display='none'"></span></div><div style="background:#14C97D"><span class="lg"><img src="fotos/logo anden.png" alt="" draggable="false" onerror="this.style.display='none'"></span></div><div style="background:#006E7F"><span class="lg"><img src="fotos/logo anden.png" alt="" draggable="false" onerror="this.style.display='none'"></span></div></div>
+    <div class="t rep ti" style="--g:6/1/7/6;--mc:6;--mar:5/1;background:#FFDE94"><img src="fotos/logo anden.png" alt="" draggable="false" onerror="this.style.display='none'"><img src="fotos/logo anden.png" alt="" draggable="false" onerror="this.style.display='none'"><img src="fotos/logo anden.png" alt="" draggable="false" onerror="this.style.display='none'"><img src="fotos/logo anden.png" alt="" draggable="false" onerror="this.style.display='none'"><img src="fotos/logo anden.png" alt="" draggable="false" onerror="this.style.display='none'"></div>
   </section>
   <div class="mb-div" aria-hidden="true" style="--p:#006E7F;--n:#5C0A0A;--nt:#F2B705"><span>Mood board 03 / 04</span><b>Cañaña</b><span class="arr">↓</span></div>
   <section class="mb"  aria-label="Mood board Cañaña" style="--bg:#5C0A0A;--ink:#F2B705;--a:#F2B705;--b:#5C0A0A;--c:#FFFFFF;--r:26px;--f1:'MarvinSlab','Alfa Slab One',serif;--f2:'Thicker','Rajdhani',sans-serif">
-    <div class="t ta" style="--g:1/1/4/6;background:#F2B705;color:#5C0A0A"><span class="cap lbl">Mood board 03 / 04</span><span class="lg nofile"><img src="fotos/logo_cañaña.png" alt="Logotipo Cañaña" draggable="false" onload="this.parentNode.classList.remove('nofile')" onerror="this.parentNode.classList.add('nofile')"><b class="fb" style="font-family:var(--f1);color:#5C0A0A;font-size:clamp(2.4rem,7vw,7.4rem)">CAÑAÑA</b></span></div>
-    <div class="t tb rot-l ph" style="--g:1/6/5/9;--pc:var(--a);clip-path:url(#cp-flame);border-radius:0;--ar:3/4"><img src="fotos/mockup07.png" alt="Mockup Cañaña"></div>
-    <div class="t tc" style="--g:1/9/3/13"><div class="sws col"><div style="background:#F2B705;color:#5C0A0A"><span>#F2B705</span><span>Mostaza</span></div><div style="background:#5C0A0A;color:#F2B705;box-shadow:inset 0 0 0 2px #F2B705"><span>#5C0A0A</span><span>Burdeos</span></div></div></div>
-    <div class="t td" style="--g:3/9/5/13;background:#5C0A0A url('fotos/imagotipo_cañaña.png') 0 0/72px auto repeat;box-shadow:inset 0 0 0 2px rgba(242,183,5,.35)"></div>
-    <div class="t te rot-r ph" style="--g:4/1/7/4;--pc:var(--a);border-radius:999px 999px 0 0"><img src="fotos/mockup08.png" alt="Mockup Cañaña"></div>
-    <div class="t ty tf" style="--g:4/4/6/6;font-family:var(--f1);background:#F2B705;color:#5C0A0A"><b>Aa</b><small>Marvin Slab · Thicker</small><span class="al">ABCDEFGHIJKLMNÑ abcdefghijklmnñ 0123456789</span></div>
-    <div class="t tri tg" style="--g:5/6/7/10"><div style="background:#F2B705;"><span class="lg ring" style="color:#5C0A0A"><img src="fotos/imagotipo_cañaña.png" alt="Imagotipo Cañaña" draggable="false" onerror="this.parentNode.classList.add('nofile')"></span></div><div style="background:#5C0A0A;box-shadow:inset 0 0 0 2px #F2B705"><span class="lg ring" style="color:#5C0A0A"><img src="fotos/imagotipo_cañaña.png" alt="Imagotipo Cañaña" draggable="false" onerror="this.parentNode.classList.add('nofile')"></span></div><div style="background:#FFFFFF;"><span class="lg ring" style="color:#5C0A0A"><img src="fotos/imagotipo_cañaña.png" alt="Imagotipo Cañaña" draggable="false" onerror="this.parentNode.classList.add('nofile')"></span></div></div>
-    <div class="t th ph" style="--g:5/10/7/13;--pc:var(--a);border-radius:999px"><img src="fotos/mockup09.png" alt="Mockup Cañaña"></div>
-    <div class="t rep ti" style="--g:6/4/7/6;background:#F2B705"><span class="lg ring" style="color:#5C0A0A"><img src="fotos/imagotipo_cañaña.png" alt="" draggable="false" onerror="this.parentNode.classList.add('nofile')"></span><span class="lg ring" style="color:#5C0A0A"><img src="fotos/imagotipo_cañaña.png" alt="" draggable="false" onerror="this.parentNode.classList.add('nofile')"></span><span class="lg ring" style="color:#5C0A0A"><img src="fotos/imagotipo_cañaña.png" alt="" draggable="false" onerror="this.parentNode.classList.add('nofile')"></span><span class="lg ring" style="color:#5C0A0A"><img src="fotos/imagotipo_cañaña.png" alt="" draggable="false" onerror="this.parentNode.classList.add('nofile')"></span><span class="lg ring" style="color:#5C0A0A"><img src="fotos/imagotipo_cañaña.png" alt="" draggable="false" onerror="this.parentNode.classList.add('nofile')"></span></div>
+    <div class="t ta" style="--g:1/4/3/9;--mc:6;--mar:1/.8;background:#F2B705;color:#5C0A0A"><span class="lg nofile"><img src="fotos/logo_cañaña.png" alt="Logotipo Cañaña" draggable="false" onload="this.parentNode.classList.remove('nofile')" onerror="this.parentNode.classList.add('nofile')"><b class="fb" style="font-family:var(--f1);color:#5C0A0A;font-size:clamp(2.4rem,7vw,7.4rem)">CAÑAÑA</b></span><span class="cap lbl">Mood board 03 / 04</span></div>
+    <div class="t tc" style="--g:1/9/3/13;--mc:2;--mar:auto"><div class="sws col"><div style="background:#F2B705;color:#5C0A0A"><span>#F2B705</span><span>Mostaza</span></div><div style="background:#5C0A0A;color:#F2B705;box-shadow:inset 0 0 0 2px #F2B705"><span>#5C0A0A</span><span>Burdeos</span></div></div></div>
+    <div class="t mk" style="--g:1/1/7/4;--mc:4;--mar:2/3.2"><img src="fotos/mockup08.png" alt="Mockup Cañaña, modelo de cuerpo completo"></div>
+    <div class="t mk" style="--g:3/10/7/13;--mc:6;--mar:4/3;--s:1.1"><img src="fotos/mockup07.png" alt="Mockup Cañaña"></div>
+    <div class="t td pat-c" style="--g:3/4/5/7;--mc:3;--mar:1;background:#5C0A0A url('fotos/imagotipo_cañaña.png') 0 0/72px auto space"></div>
+    <div class="t mk" style="--g:5/8/7/10;--mc:3;--mar:1"><img src="fotos/mockup09.png" alt="Mockup Cañaña"></div>
+    <div class="t ty tf" style="--g:3/7/5/10;--mc:6;--mar:auto;font-family:var(--f1);background:#F2B705;color:#5C0A0A"><b>Aa</b><small>Marvin Slab · Thicker</small><span class="al">ABCDEFGHIJKLMNÑ abcdefghijklmnñ 0123456789</span></div>
+    <div class="t tri tg noclip" style="--g:5/4/6/8;--mc:6;--mar:3/1.05"><div style="background:#F2B705"><span class="lg"><img src="fotos/imagotipo_cañaña.png" alt="Imagotipo Cañaña" draggable="false"></span></div><div style="background:#5C0A0A"><span class="lg"><img src="fotos/imagotipo_cañaña.png" alt="Imagotipo Cañaña" draggable="false"></span></div><div style="background:#FFFFFF"><span class="lg"><img src="fotos/imagotipo_cañaña.png" alt="Imagotipo Cañaña" draggable="false"></span></div></div>
+    <div class="t rep ti noclip" style="--g:6/4/7/8;--mc:6;--mar:5/1;background:#F2B705"><span class="lg"><img src="fotos/imagotipo_cañaña.png" alt="" draggable="false"></span><span class="lg"><img src="fotos/imagotipo_cañaña.png" alt="" draggable="false"></span><span class="lg"><img src="fotos/imagotipo_cañaña.png" alt="" draggable="false"></span><span class="lg"><img src="fotos/imagotipo_cañaña.png" alt="" draggable="false"></span><span class="lg"><img src="fotos/imagotipo_cañaña.png" alt="" draggable="false"></span></div>
   </section>
   <div class="mb-div" aria-hidden="true" style="--p:#5C0A0A;--n:#1B1C1F;--nt:#FFFFFF"><span>Mood board 04 / 04</span><b>Código Sports</b><span class="arr">↓</span></div>
   <section class="mb"  aria-label="Mood board Código Sports" style="--bg:#1B1C1F;--ink:#fff;--a:#E10600;--b:#2C2E33;--c:#C9CCD1;--r:0px;--f1:'BrandCodigo','Abril Fatface',serif">
-    <div class="t ta" style="--g:1/8/4/13;background:#FFFFFF;color:#111111"><span class="cap lbl">Mood board 04 / 04</span><span class="lg"><img src="fotos/1.svg" alt="Logotipo Código Sports" draggable="false" onerror="this.parentNode.classList.add('nofile')"><b class="fb" style="font-family:var(--f1);color:#111">CÓDIGO SPORTS</b></span></div>
-    <div class="t tb rot-r ph" style="--g:1/5/5/8;--pc:var(--a);clip-path:url(#cp-flag);border-radius:0;--ar:4/3"><img src="fotos/mockup10.png" alt="Mockup Código"></div>
-    <div class="t tc" style="--g:1/1/3/5"><div class="sws"><div style="background:#E10600;color:#fff">#E10600</div><div style="background:#2C2E33;color:#fff">#2C2E33</div><div style="background:#C9CCD1;color:#111">#C9CCD1</div><div style="background:#fff;color:#111">#FFFFFF</div></div></div>
-    <div class="t td" style="--g:3/1/5/5;background:#2C2E33 url('fotos/1.svg') 0 0/80px auto repeat"></div>
-    <div class="t te rot-l ph" style="--g:4/10/7/13;--pc:var(--a);clip-path:circle(closest-side at 50% 50%);border-radius:0"><img src="fotos/mockup11.png" alt="Mockup Código"></div>
-    <div class="t ty tf" style="--g:4/8/6/10;font-family:var(--f1);background:#fff;color:#111"><b>Aa</b><small>Tipografía de marca</small><span class="al">ABCDEFGHIJKLMNÑ abcdefghijklmnñ 0123456789</span></div>
-    <div class="t tri tg" style="--g:5/4/7/8"><div style="background:#FFFFFF;"><span class="lg"><img src="fotos/1.svg" alt="" draggable="false" onerror="this.style.display='none'"></span></div><div style="background:#E10600;"><span class="lg"><img src="fotos/1.svg" alt="" draggable="false" onerror="this.style.display='none'"></span></div><div style="background:#2C2E33;"><span class="lg"><img src="fotos/1.svg" alt="" draggable="false" onerror="this.style.display='none'"></span></div></div>
-    <div class="t th ph" style="--g:5/1/7/4;--pc:var(--a);clip-path:polygon(0 8%,100% 0,100% 92%,0 100%);border-radius:0"><img src="fotos/mockup12.png" alt="Mockup Código"></div>
-    <div class="t rep ti" style="--g:6/8/7/10;background:#FFFFFF"><img src="fotos/1.svg" alt="" draggable="false" onerror="this.style.display='none'"><img src="fotos/1.svg" alt="" draggable="false" onerror="this.style.display='none'"><img src="fotos/1.svg" alt="" draggable="false" onerror="this.style.display='none'"><img src="fotos/1.svg" alt="" draggable="false" onerror="this.style.display='none'"><img src="fotos/1.svg" alt="" draggable="false" onerror="this.style.display='none'"></div>
+    <div class="t ta" style="--g:1/4/3/8;--mc:6;--mar:1/.8;background:#fff;color:#111"><span class="lg"><img src="fotos/1.svg" alt="Logotipo Código Sports" draggable="false" onerror="this.parentNode.classList.add('nofile')"><b class="fb" style="font-family:var(--f1);color:#111">CÓDIGO SPORTS</b></span><span class="cap lbl">Mood board 04 / 04</span></div>
+    <div class="t tc" style="--g:1/8/3/10;--mc:2;--mar:auto"><div class="sws"><div style="background:#E10600;color:#fff">#E10600</div><div style="background:#2C2E33;color:#fff">#2C2E33</div><div style="background:#C9CCD1;color:#111">#C9CCD1</div><div style="background:#fff;color:#111">#FFFFFF</div></div></div>
+    <div class="t mk" style="--g:1/1/7/4;--mc:4;--mar:2/3.2"><img src="fotos/mockup10.png" alt="Mockup Código Sports"></div>
+    <div class="t mk" style="--g:1/10/7/13;--mc:4;--mar:2/3.2"><img src="fotos/mockup11.png" alt="Mockup Código Sports"></div>
+    <div class="t td" style="--g:3/7/5/10;--mc:2;--mar:auto;background:#2C2E33 url('fotos/1.svg') 0 0/80px auto repeat"></div>
+    <div class="t mk" style="--g:5/7/7/10;--mc:6;--mar:4/3;--s:1.08"><img src="fotos/mockup12.png" alt="Mockup Código Sports"></div>
+    <div class="t ty tf" style="--g:3/4/5/7;--mc:6;--mar:auto;font-family:var(--f1);background:#fff;color:#111"><b>Aa</b><small>Tipografía de marca</small><span class="al">ABCDEFGHIJKLMNÑ abcdefghijklmnñ 0123456789</span></div>
+    <div class="t tri tg" style="--g:5/4/6/7;--mc:6;--mar:3/1.05"><div style="background:#FFFFFF"><span class="lg"><img src="fotos/1.svg" alt="" draggable="false" onerror="this.style.display='none'"></span></div><div style="background:#E10600"><span class="lg"><img src="fotos/1.svg" alt="" draggable="false" onerror="this.style.display='none'"></span></div><div style="background:#2C2E33"><span class="lg"><img src="fotos/1.svg" alt="" draggable="false" onerror="this.style.display='none'"></span></div></div>
+    <div class="t rep ti" style="--g:6/4/7/7;--mc:6;--mar:5/1;background:#fff"><img src="fotos/1.svg" alt="" draggable="false" onerror="this.style.display='none'"><img src="fotos/1.svg" alt="" draggable="false" onerror="this.style.display='none'"><img src="fotos/1.svg" alt="" draggable="false" onerror="this.style.display='none'"><img src="fotos/1.svg" alt="" draggable="false" onerror="this.style.display='none'"><img src="fotos/1.svg" alt="" draggable="false" onerror="this.style.display='none'"></div>
   </section>
 
   <!-- ==================== ABOUT EXPAND SECTION ==================== -->
@@ -886,20 +895,21 @@ html,body{overflow-x:hidden;touch-action:pan-y;}
         juandonei14@hotmail.com
       </a>
 
-      <div class="flex items-center justify-center gap-6 mt-12">
-        <a href="#" class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-white/40 hover:border-neon hover:text-neon hover:bg-neon/5 transition-all">
-          <i data-lucide="instagram" class="w-5 h-5"></i>
+      <!-- Enlaces inferiores: PEGA tus URLs en los href de Instagram, YouTube y LinkedIn -->
+      <nav class="social-row" aria-label="Redes y navegación">
+        <a class="social-link" href="#" target="_blank" rel="noopener" aria-label="Instagram" data-hover>
+          <span class="ic"><i data-lucide="instagram" class="w-5 h-5"></i></span><em>Instagram</em>
         </a>
-        <a href="#" class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-white/40 hover:border-coral hover:text-coral hover:bg-coral/5 transition-all">
-          <i data-lucide="dribbble" class="w-5 h-5"></i>
+        <a class="social-link" href="#" target="_blank" rel="noopener" aria-label="YouTube" data-hover>
+          <span class="ic"><i data-lucide="youtube" class="w-5 h-5"></i></span><em>YouTube</em>
         </a>
-        <a href="#" class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-white/40 hover:border-electric hover:text-electric hover:bg-electric/5 transition-all">
-          <i data-lucide="linkedin" class="w-5 h-5"></i>
+        <a class="social-link" href="#" target="_blank" rel="noopener" aria-label="LinkedIn" data-hover>
+          <span class="ic"><i data-lucide="linkedin" class="w-5 h-5"></i></span><em>LinkedIn</em>
         </a>
-        <a href="#" class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-white/40 hover:border-sun hover:text-sun hover:bg-sun/5 transition-all">
-          <i data-lucide="twitter" class="w-5 h-5"></i>
+        <a class="social-link social-home" href="https://juan-domingo-vila-cortes.github.io/home/" aria-label="Volver a HOME" data-hover>
+          <span class="ic"><i data-lucide="arrow-left" class="w-5 h-5"></i></span><em>HOME</em>
         </a>
-      </div>
+      </nav>
     </div>
   </section>
 
@@ -927,6 +937,83 @@ html,body{overflow-x:hidden;touch-action:pan-y;}
       <!-- Dynamic content -->
     </div>
   </div>
+
+  <!-- Botón flotante HOME (componente independiente: ver home-back-button.html) -->
+  <home-back-button href="https://juan-domingo-vila-cortes.github.io/home/"></home-back-button>
+  <script>
+(function () {
+  if (window.customElements.get('home-back-button')) return;
+
+  var CSS = '\
+  :host{all:initial;position:fixed;z-index:2147483000;left:calc(16px + env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--hbb-accent:#00FF88;}\
+  :host([position="bottom-right"]){left:auto;right:calc(16px + env(safe-area-inset-right,0px));}\
+  :host([position="top-left"]){bottom:auto;top:calc(16px + env(safe-area-inset-top,0px));}\
+  :host([position="top-right"]){bottom:auto;left:auto;top:calc(16px + env(safe-area-inset-top,0px));right:calc(16px + env(safe-area-inset-right,0px));}\
+  :host([variant="inline"]){position:static;display:inline-block;z-index:auto;}\
+  :host([hidden]){display:none;}\
+  .btn{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px 0 6px;border-radius:999px;text-decoration:none;color:#fff;background:rgba(12,12,18,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 0 0 1.5px rgba(255,255,255,.14),0 10px 30px rgba(0,0,0,.35);cursor:var(--hbb-cursor,pointer);-webkit-tap-highlight-color:transparent;overflow:hidden;transition:padding .35s cubic-bezier(.23,1,.32,1),gap .35s cubic-bezier(.23,1,.32,1),box-shadow .25s ease,transform .25s ease;animation:hbb-in .6s cubic-bezier(.23,1,.32,1) both;}\
+  .btn:hover{box-shadow:0 0 0 1.5px var(--hbb-accent),0 12px 34px rgba(0,0,0,.45);transform:translateY(-2px);}\
+  .btn:focus-visible{outline:3px solid var(--hbb-accent);outline-offset:3px;}\
+  .arrow{position:relative;flex:none;width:36px;height:36px;border-radius:50%;background:var(--hbb-accent);color:#0A0A0F;display:grid;place-items:center;transition:transform .3s ease;}\
+  .arrow::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--hbb-accent);animation:hbb-pulse 2.6s ease-out infinite;}\
+  .arrow svg{width:18px;height:18px;transition:transform .3s ease;}\
+  .btn:hover .arrow svg{transform:translateX(-3px);}\
+  .txt{display:flex;flex-direction:column;line-height:1;white-space:nowrap;max-width:140px;overflow:hidden;transition:max-width .35s cubic-bezier(.23,1,.32,1),opacity .25s ease;}\
+  .txt b{font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;}\
+  .txt small{margin-top:4px;font-size:9px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.55);}\
+  :host(.hbb-compact:not(:hover):not(:focus-within)) .btn{padding-right:6px;gap:0;}\
+  :host(.hbb-compact:not(:hover):not(:focus-within)) .txt{max-width:0;opacity:0;}\
+  :host([variant="inline"]) .btn{min-height:36px;padding:0 14px 0 4px;gap:8px;animation:none;background:transparent;box-shadow:0 0 0 1.5px rgba(255,255,255,.18);}\
+  :host([variant="inline"]) .arrow{width:28px;height:28px;}\
+  :host([variant="inline"]) .arrow svg{width:15px;height:15px;}\
+  :host([variant="inline"]) .arrow::after{animation:none;display:none;}\
+  :host([variant="inline"]) .txt small{display:none;}\
+  :host([variant="inline"]) .txt b{font-size:11px;}\
+  @keyframes hbb-in{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}\
+  @keyframes hbb-pulse{0%{transform:scale(1);opacity:.7}70%,100%{transform:scale(1.7);opacity:0}}\
+  @media (max-width:480px){.btn{min-height:46px;}}\
+  @media (prefers-reduced-motion:reduce){.btn,.arrow svg,.txt{transition:none;animation:none;}.arrow::after{animation:none;display:none;}}';
+
+  var ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg>';
+
+  function HomeBackButton() { return Reflect.construct(HTMLElement, [], HomeBackButton); }
+  HomeBackButton.prototype = Object.create(HTMLElement.prototype, { constructor: { value: HomeBackButton } });
+  Object.setPrototypeOf(HomeBackButton, HTMLElement);
+  HomeBackButton.observedAttributes = ['href', 'label', 'accent'];
+
+  HomeBackButton.prototype.connectedCallback = function () {
+    if (!this.shadowRoot) this.attachShadow({ mode: 'open' });
+    this._render();
+    if (this.getAttribute('variant') === 'inline') return;
+    var self = this, ticking = false;
+    this._onScroll = function () {
+      if (ticking) return; ticking = true;
+      requestAnimationFrame(function () {
+        self.classList.toggle('hbb-compact', (window.pageYOffset || document.documentElement.scrollTop) > 160);
+        ticking = false;
+      });
+    };
+    window.addEventListener('scroll', this._onScroll, { passive: true });
+    this._onScroll();
+  };
+  HomeBackButton.prototype.disconnectedCallback = function () {
+    if (this._onScroll) window.removeEventListener('scroll', this._onScroll);
+  };
+  HomeBackButton.prototype.attributeChangedCallback = function () { if (this.shadowRoot) this._render(); };
+  HomeBackButton.prototype._render = function () {
+    var href = this.getAttribute('href') || '/';
+    var label = this.getAttribute('label') || 'HOME';
+    var accent = this.getAttribute('accent');
+    if (accent) this.style.setProperty('--hbb-accent', accent);
+    this.shadowRoot.innerHTML = '<style>' + CSS + '</style>' +
+      '<a class="btn" part="button" href="' + href.replace(/"/g, '&quot;') + '" aria-label="Volver a ' + label.replace(/"/g, '') + '" title="Volver a ' + label.replace(/"/g, '') + '">' +
+      '<span class="arrow">' + ARROW + '</span>' +
+      '<span class="txt"><b></b><small>Volver al inicio</small></span></a>';
+    this.shadowRoot.querySelector('b').textContent = label;
+  };
+  window.customElements.define('home-back-button', HomeBackButton);
+})();
+</script>
 
   <!-- ==================== SCRIPTS ==================== -->
   <script>
@@ -1285,7 +1372,7 @@ html,body{overflow-x:hidden;touch-action:pan-y;}
     const cursorDot = document.getElementById('cursorDot');
     if (window.matchMedia('(pointer: fine)').matches) {
       let shown = false, isHover = false;
-      const hoverSel = 'a, button, .gallery-item, .filter-btn, .tool-tag, .cat-tag, [data-hover]';
+      const hoverSel = 'a, button, home-back-button, .gallery-item, .filter-btn, .tool-tag, .cat-tag, [data-hover]';
       document.addEventListener('pointermove', (e) => {
         if (e.pointerType === 'touch') return;
         const t = 'translate3d(' + e.clientX + 'px,' + e.clientY + 'px,0)';
@@ -1650,6 +1737,7 @@ html,body{overflow-x:hidden;touch-action:pan-y;}
 
       modalBackdrop.classList.add('active');
       modalPanel.classList.add('active');
+      document.querySelectorAll('home-back-button:not([variant])').forEach(function (b) { b.hidden = true; });
       document.body.style.overflow = 'hidden';
 
       // Re-init icons
@@ -1662,6 +1750,7 @@ html,body{overflow-x:hidden;touch-action:pan-y;}
     }
 
     function closeModal() {
+      document.querySelectorAll('home-back-button:not([variant])').forEach(function (b) { b.hidden = false; });
       modalBackdrop.classList.remove('active');
       modalPanel.classList.remove('active');
       document.body.style.overflow = '';

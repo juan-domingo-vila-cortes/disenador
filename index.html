@@ -298,6 +298,7 @@ addEventListener('mousemove',e=>{cur.style.left=e.clientX+'px';cur.style.top=e.c
 const bg=$('#burger'),nv=$('#nav');
 bg.onclick=()=>{const o=nv.classList.toggle('open');bg.setAttribute('aria-expanded',o)};
 $$('#nav a').forEach(a=>a.onclick=()=>{nv.classList.remove('open');bg.setAttribute('aria-expanded','false')});
+<script src="logos-gota.js"></script>
 </script>
 </body>
 </html>

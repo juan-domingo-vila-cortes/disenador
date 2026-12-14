@@ -50,10 +50,19 @@
   };
   // Oscurece un color hasta que se lea sobre el fondo hueso
   const legible = h => {
-    let c = rgb(h);
-    while ((luz([244, 241, 236]) + .05) / (luz(c) + .05) < 4.5) c = c.map(v => v * .9);
-    return hex(c);
-  };
+  let c = rgb(h);
+  let factor = 1;
+
+  while (
+    (luz([244, 241, 236]) + .05) / (luz(c) + .05) < 4.5 &&
+    factor > 0.35
+  ) {
+    factor -= 0.05;
+    c = rgb(h).map(v => v * factor);
+  }
+
+  return hex(c);
+};
 
   // Toma los colores dominantes del logo
   const detectar = ruta => new Promise((ok, mal) => {

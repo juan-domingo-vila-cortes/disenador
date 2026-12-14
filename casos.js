@@ -1,4 +1,4 @@
-/* Diseño único para la ventana "Ver caso": 2 imágenes 16:4, paleta en código y texto a color.
+/* Diseño único para la ventana "Ver caso": 2 imágenes 16:9, paleta en código y texto a color.
    Se carga DESPUÉS del </script> principal: <script src="casos.js"></script> */
 (() => {
   /* PALETAS: corrige o agrega aquí los HEX (por id de proyecto).
@@ -9,6 +9,21 @@
     14: ['#2A8FE6', '#FFFF93', '#520E00', '#FFFFFF'],   // Oreja de Caldero
     15: ['#F2B705', '#5C0A0A', '#FFFFFF']               // Cañaña
   };
+  /* FONDO de la foto principal de cada marca. Escribe un HEX para personalizarlo;
+     si queda vacío (''), se usa el color más oscuro de su paleta. */
+  const FONDOS = {
+    1: '#006E7F',   // Andén
+    16: '',         // Ñapa
+    15: '#5C0A0A',  // Cañaña
+    2: '',          // Narval
+    4: '',          // La Orilla Médica
+    5: '#1B1C1F',   // Código Sports
+    6: '',          // Circles Of The Self
+    8: '',          // Vaivén
+    9: '',          // Tákim
+    12: '',         // FLUSH
+    14: '#520E00'   // Oreja de Caldero
+  };
   const CLAVES = ['identidad', 'marca', 'logotipo', 'logo', 'imagotipo', 'tipografía',
     'paleta', 'concepto', 'diseño', 'confianza', 'cultura', 'movimiento', 'color'];
 
@@ -16,7 +31,7 @@
     .mod .hero-i{aspect-ratio:16/9;min-height:0;grid-template:minmax(0,1fr)/minmax(0,1fr)}
     .mod .hero-i img{width:100%;height:100%;max-height:none;object-fit:contain}
     .duo{display:grid;gap:16px}
-    .duo img{width:100%;aspect-ratio:16/4;object-fit:cover;border:3px solid var(--ink)}
+    .duo img{width:100%;aspect-ratio:16/9;object-fit:cover;border:3px solid var(--ink)}
     .mod h2,.mod h3{color:var(--t,var(--ink))}
     .mod mark{background:none;font-weight:600;color:var(--k,inherit)}
     .pal{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));border:3px solid var(--ink);margin-top:12px}
@@ -74,7 +89,7 @@
 
     mod.innerHTML = `
       <button class="btn fill" id="cx" style="justify-self:end">Cerrar ✕</button>
-      <div class="hero-i" style="--c:#F4F1EC">${foto(portada, p.title)}</div>
+      <div class="hero-i" style="--c:${FONDOS[p.id] || '#111111'}">${foto(portada, p.title)}</div>
       <div><h2 style="margin-bottom:8px">${p.title}</h2><p>${p.subtitle} · ${p.year}</p></div>
       <div><h3>Descripción</h3><p>${resaltar(p.description)}</p></div>
       <div><h3>Concepto</h3><p>${resaltar(p.concept)}</p></div>
@@ -96,6 +111,12 @@
 
     const colores = PALETAS[p.id] || await detectar(p.image).catch(() => ['#C4572F', '#111111']);
     if (actual !== turno) return;
+
+    if (!FONDOS[p.id]) {
+      let c = rgb([...colores].sort((a, b) => luz(rgb(a)) - luz(rgb(b)))[0]);
+      while (luz(c) > .06) c = c.map(v => v * .9);
+      mod.querySelector('.hero-i').style.setProperty('--c', hex(c));
+    }
 
     pal.innerHTML = colores.map(c =>
       `<div style="background:${c};color:${luz(rgb(c)) > .35 ? '#111' : '#fff'}">${c}</div>`).join('');

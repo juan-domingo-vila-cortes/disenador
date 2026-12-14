@@ -1,14 +1,16 @@
-/* Efecto "gota de vidrio" para logos. Agrega data-gota a cada logo:
-   <img src="logo.svg" data-gota>   y antes de </body>:
-   <script src="logos-gota.js"></script>                              */
+/* Efecto "gota de vidrio" para los logos del portafolio (hero, tarjetas y mood boards).
+   Se carga en su propia línea, DESPUÉS del </script> principal:
+   <script src="logos-gota.js"></script>                                        */
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  const logos = document.querySelectorAll('[data-gota]');
+  const logos = document.querySelectorAll(
+    '.f1 img, .f2 img, .f3 img, .card .im img, .mb .t1 img, [data-gota]');
 
   logos.forEach((logo, i) => {
     const caja = document.createElement('span');
-    caja.style.cssText = 'display:grid;place-items:center;isolation:isolate';
+    caja.style.cssText = 'display:grid;place-items:center;isolation:isolate;width:100%;height:100%;' +
+      'min-height:0;grid-template:minmax(0,1fr)/minmax(0,1fr)';
     logo.before(caja);
 
     const vidrio = document.createElement('span');
@@ -28,6 +30,8 @@
     const animar = async (espera = 0) => {
       if (activa) return;
       activa = true;
+      logo.loading = 'eager';
+      if (logo.decode) await logo.decode().catch(() => {});
       // El vidrio toma el tamaño real del logo
       for (const capa of [vidrio, onda]) {
         capa.style.width = logo.clientWidth + 'px';
@@ -60,10 +64,10 @@
     // Se activa al aparecer en pantalla y al pasar el cursor o tocar
     new IntersectionObserver(([e], obs) => {
       if (!e.isIntersecting) return;
-      animar(i * 200);
+      animar((i % 3) * 200);
       obs.disconnect();
     }, { threshold: .5 }).observe(caja);
 
-    caja.addEventListener('pointerenter', () => animar());
+    (logo.closest('.card, .mb') || caja).addEventListener('pointerenter', () => animar());
   });
 })();

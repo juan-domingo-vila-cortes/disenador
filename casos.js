@@ -5,22 +5,23 @@
      Las marcas que no estén se detectan automáticamente desde su logo. */
   const PALETAS = {
     1:  ['#F41300', '#14C97D', '#F8CB30', '#006E7F'],   // Andén
-    5:  ['#E10600', '#2C2E33', '#C9CCD1', '#FFFFFF'],   // Código Sports
+    5:  ['#E02322', '#333332', '#C9CCD1', '#FFFFFF'],   // Código Sports
     6: ['#F9C64D', '#BD3B02', '#F87A0B', '#F6D527'],     // Circles Of The Self
     9: ['#DFDE3B', '#FCBA3B', '#FF3C82', '#2FD4A7', '#FC5B3A'],  // Tákim
     12: ['#012840', '#91CDF2', '#D9CD23', '#8C851F', '#F2F2F2'],  // FLUSH
     14: ['#2A8FE6', '#FFFF93', '#520E00', '#FFFFFF'],   // Oreja de Caldero
-    15: ['#F2B705', '#5C0A0A', '#FFFFFF']               // Cañaña
+    15: ['#F2B705', '#5C0A0A', '#FFFFFF'],            // Cañaña
+    16: ['#F92D1A', '#2E4C8C', '#FFF3E1', 'FFFFFF', 'FF8E00']  // Ñapa
   };
   /* FONDO de la foto principal de cada marca. Escribe un HEX para personalizarlo;
      si queda vacío (''), se usa el color más oscuro de su paleta. */
   const FONDOS = {
-    1: '#006E7F',   // Andén
+    1: '#F8CB30',   // Andén
     16: '#FFF3E1',  // Ñapa
     15: '#5C0A0A',  // Cañaña
     2: '',          // Narval
     4: '#B0AF46',   // La Orilla Médica
-    5: '#E10600',   // Código Sports
+    5: '#E02322',   // Código Sports
     6: '#F87A0B',   // Circles Of The Self
     8: '#012F36',   // Vaivén
     9: '#FF3C82',   // Tákim

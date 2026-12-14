@@ -11,7 +11,7 @@
     12: ['#012840', '#91CDF2', '#D9CD23', '#8C851F', '#F2F2F2'],  // FLUSH
     14: ['#2A8FE6', '#FFFF93', '#520E00', '#FFFFFF'],   // Oreja de Caldero
     15: ['#F2B705', '#5C0A0A', '#FFFFFF'],            // Cañaña
-    16: ['#F92D1A', '#2E4C8C', '#FFF3E1', 'FFFFFF', 'FF8E00']  // Ñapa
+    16: ['#F92D1A', '#2E4C8C', '#FFF3E1', '#FFFFFF', '#FF8E00']  // Ñapa
   };
   /* FONDO de la foto principal de cada marca. Escribe un HEX para personalizarlo;
      si queda vacío (''), se usa el color más oscuro de su paleta. */

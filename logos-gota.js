@@ -2,6 +2,16 @@
    Se carga en su propia línea, DESPUÉS del </script> principal:
    <script src="logos-gota.js"></script>                                        */
 (() => {
+  // Versiones en negro para las tarjetas (por id de proyecto), dentro de fotos/
+  const NEGROS = { 1: 'anden', 16: 'napa', 15: 'canana', 2: 'narval', 4: 'orilla', 5: 'codigo',
+    6: 'circles', 8: 'vaiven', 9: 'takim', 12: 'flush', 14: 'caldero' };
+  document.querySelectorAll('.card .im img').forEach((img, i) => {
+    const ruta = `fotos/negro-${NEGROS[P[i].id]}.png`;
+    const prueba = new Image();
+    prueba.onload = () => { img.src = ruta; }; // si falta el archivo, queda el logo actual
+    prueba.src = ruta;
+  });
+
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   const logos = document.querySelectorAll(

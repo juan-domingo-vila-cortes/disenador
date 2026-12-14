@@ -3,7 +3,8 @@
 (() => {
   document.head.insertAdjacentHTML('beforeend', `<style>
     img.an{animation:none!important}
-    .card .im{background:#fff}
+    .card .im{background:#fff;grid-template:minmax(0,1fr)/minmax(0,1fr)}
+    .card .im img{width:100%;height:100%;min-width:0;min-height:0;object-fit:contain}
     /* Carrusel: cambia aquí el fondo y el color de los cuadrados */
     #logos{background:#F4F1EC;color:#111}
     .strip div{background:#2A2A2A;border-color:#2A2A2A}

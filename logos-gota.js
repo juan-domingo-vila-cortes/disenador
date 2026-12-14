@@ -1,11 +1,11 @@
-/* Efecto "gota de vidrio" para los logos del portafolio (hero, tarjetas y mood boards).
+/* Efecto "gota de vidrio" para los logos del portafolio (solo tarjetas).
    Se carga en su propia línea, DESPUÉS del </script> principal:
    <script src="logos-gota.js"></script>                                        */
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   const logos = document.querySelectorAll(
-    '.f1 img, .f2 img, .f3 img, .card .im img, .mb .t1 img, [data-gota]');
+    '.card .im img');
 
   logos.forEach((logo, i) => {
     const caja = document.createElement('span');
@@ -18,8 +18,7 @@
     vidrio.style.cssText =
       'grid-area:1/1;z-index:1;pointer-events:none;opacity:0;' +
       'border:1px solid #fff9;background:linear-gradient(135deg,#fff5,#fff0 45%,#7df3);' +
-      'box-shadow:inset 2px 2px 8px #fff8,inset -4px -6px 14px #6cf6,0 8px 30px #0008;' +
-      '-webkit-backdrop-filter:blur(2px) saturate(1.8);backdrop-filter:blur(2px) saturate(1.8)';
+      'box-shadow:inset 2px 2px 8px #fff8,inset -4px -6px 14px #6cf6,0 8px 30px #0008';
     onda.style.cssText =
       'grid-area:1/1;border-radius:50%;border:1px solid #9df;' +
       'pointer-events:none;opacity:0';
@@ -53,10 +52,10 @@
       ], t);
 
       await logo.animate([
-        { opacity: 0, filter: 'blur(10px)', transform: 'scale(.4)' },
-        { opacity: 0, filter: 'blur(10px)', transform: 'scale(.4)', offset: .25 },
-        { opacity: 1, filter: 'blur(1px)', transform: 'scale(1.1)', offset: .6 },
-        { opacity: 1, filter: 'blur(0)', transform: 'scale(1)' }
+        { opacity: 0, transform: 'scale(.4)' },
+        { opacity: 0, transform: 'scale(.4)', offset: .25 },
+        { opacity: 1, transform: 'scale(1.1)', offset: .6 },
+        { opacity: 1, transform: 'scale(1)' }
       ], t).finished;
       activa = false;
     };
@@ -68,6 +67,6 @@
       obs.disconnect();
     }, { threshold: .5 }).observe(caja);
 
-    (logo.closest('.card, .mb') || caja).addEventListener('pointerenter', () => animar());
+    (logo.closest('.card') || caja).addEventListener('pointerenter', () => animar());
   });
 })();
